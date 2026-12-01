@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.appfactory.plumbarc.domain.model.LevelMode
 import io.appfactory.plumbarc.ui.theme.LocalPlumbArcColors
+import io.appfactory.plumbarc.ui.theme.PlumbArcColors
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -78,12 +79,7 @@ fun LevelVialCanvas(
                     pitch = animatedPitch,
                     isLocked = isDetentLocked,
                     isHeld = isHeld,
-                    vialFluid = extras.vialFluid,
-                    vialBubble = extras.vialBubble,
-                    bezel = extras.vialBezel,
-                    plumbLaser = extras.plumbLaser,
-                    brass = extras.etchedBrass,
-                    detentGlow = extras.detentGlow,
+                    extras = extras,
                     wellColor = surfaceVariant,
                 )
             LevelMode.HORIZONTAL ->
@@ -92,11 +88,7 @@ fun LevelVialCanvas(
                     isVertical = false,
                     isLocked = isDetentLocked,
                     isHeld = isHeld,
-                    vialFluid = extras.vialFluid,
-                    vialBubble = extras.vialBubble,
-                    bezel = extras.vialBezel,
-                    brass = extras.etchedBrass,
-                    detentGlow = extras.detentGlow,
+                    extras = extras,
                     outline = outline,
                 )
             LevelMode.VERTICAL ->
@@ -105,11 +97,7 @@ fun LevelVialCanvas(
                     isVertical = true,
                     isLocked = isDetentLocked,
                     isHeld = isHeld,
-                    vialFluid = extras.vialFluid,
-                    vialBubble = extras.vialBubble,
-                    bezel = extras.vialBezel,
-                    brass = extras.etchedBrass,
-                    detentGlow = extras.detentGlow,
+                    extras = extras,
                     outline = outline,
                 )
         }
@@ -121,14 +109,15 @@ private fun DrawScope.drawBullseyeGauge(
     pitch: Float,
     isLocked: Boolean,
     isHeld: Boolean,
-    vialFluid: Color,
-    vialBubble: Color,
-    bezel: Color,
-    plumbLaser: Color,
-    brass: Color,
-    detentGlow: Color,
+    extras: PlumbArcColors,
     wellColor: Color,
 ) {
+    val vialFluid = extras.vialFluid
+    val vialBubble = extras.vialBubble
+    val bezel = extras.vialBezel
+    val plumbLaser = extras.plumbLaser
+    val brass = extras.etchedBrass
+    val detentGlow = extras.detentGlow
     val radius = (size.minDimension / 2f) * 0.88f
     val center = Offset(size.width / 2f, size.height / 2f)
 
@@ -220,13 +209,14 @@ private fun DrawScope.drawLinearVial(
     isVertical: Boolean,
     isLocked: Boolean,
     isHeld: Boolean,
-    vialFluid: Color,
-    vialBubble: Color,
-    bezel: Color,
-    brass: Color,
-    detentGlow: Color,
+    extras: PlumbArcColors,
     outline: Color,
 ) {
+    val vialFluid = extras.vialFluid
+    val vialBubble = extras.vialBubble
+    val bezel = extras.vialBezel
+    val brass = extras.etchedBrass
+    val detentGlow = extras.detentGlow
     val tubeW = if (isVertical) size.width * 0.30f else size.width * 0.90f
     val tubeH = if (isVertical) size.height * 0.88f else size.height * 0.56f
     val left = (size.width - tubeW) / 2f

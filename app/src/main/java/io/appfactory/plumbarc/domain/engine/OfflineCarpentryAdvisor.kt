@@ -108,7 +108,12 @@ object OfflineCarpentryAdvisor {
             warnings += "Layout violates IRC R311.7 limits — adjust riser count or tread depth before cutting."
         }
         if (stair.pitchDeg > 37.5) {
-            warnings += String.format(Locale.US, "Pitch %.1f° is steep — verify 6'8\" minimum headroom.", stair.pitchDeg)
+            warnings +=
+                String.format(
+                    Locale.US,
+                    "Pitch %.1f° is steep — verify 6'8\" minimum headroom.",
+                    stair.pitchDeg,
+                )
         }
         val steps =
             listOf(
@@ -131,7 +136,8 @@ object OfflineCarpentryAdvisor {
             )
         val verdict =
             if (stair.isIrcCompliant) {
-                "PASS — IRC R311.7 compliant (${stair.riserCount} risers, ${String.format(Locale.US, "%.1f°", stair.pitchDeg)} pitch)"
+                val pitchLabel = String.format(Locale.US, "%.1f°", stair.pitchDeg)
+                "PASS — IRC R311.7 compliant (${stair.riserCount} risers, $pitchLabel pitch)"
             } else {
                 "CHECK REQUIRED — Outside IRC R311.7 tolerances"
             }

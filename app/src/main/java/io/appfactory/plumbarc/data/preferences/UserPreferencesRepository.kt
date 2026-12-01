@@ -119,10 +119,6 @@ class UserPreferencesRepository(
         }
     }
 
-    suspend fun resetCalibration() {
-        setCalibration(CalibrationOffset())
-    }
-
     suspend fun dismissOnboarding() {
         dataStore.edit { it[Keys.ONBOARDING_DISMISSED] = true }
     }

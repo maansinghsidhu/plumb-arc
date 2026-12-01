@@ -141,7 +141,6 @@ object SlopeMathEngine {
         unit: SlopeUnit,
         calibration: CalibrationOffset,
         tare: RelativeTare,
-        isHeld: Boolean = false,
     ): LevelReading {
         val rawRoll = sanitizeAngle(sample.rollDeg)
         val rawPitch = sanitizeAngle(sample.pitchDeg)
@@ -163,7 +162,7 @@ object SlopeMathEngine {
             formattedPrimary = formatReading(activeAngle, unit),
             secondarySummary = formatSecondarySummary(activeAngle),
             detent = detent,
-            isHeld = isHeld,
+            isHeld = false,
             isTareActive = tare.isActive,
             isSimulated = sample.source == TiltSource.SIMULATED,
         )

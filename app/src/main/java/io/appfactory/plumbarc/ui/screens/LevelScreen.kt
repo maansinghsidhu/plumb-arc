@@ -98,11 +98,17 @@ fun LevelScreen(
             OnboardingQuickTipCard(onDismiss = { onAction(PlumbArcAction.DismissOnboarding) })
         }
 
-        ModeSelectorRow(selectedMode = uiState.preferences.levelMode, onSelect = { onAction(PlumbArcAction.SelectMode(it)) })
+        ModeSelectorRow(
+            selectedMode = uiState.preferences.levelMode,
+            onSelect = { onAction(PlumbArcAction.SelectMode(it)) },
+        )
 
         ReadoutAndVialCard(uiState = uiState)
 
-        UnitSwitcherRow(selectedUnit = uiState.preferences.selectedUnit, onSelect = { onAction(PlumbArcAction.SelectUnit(it)) })
+        UnitSwitcherRow(
+            selectedUnit = uiState.preferences.selectedUnit,
+            onSelect = { onAction(PlumbArcAction.SelectUnit(it)) },
+        )
 
         InstrumentControlsRow(
             uiState = uiState,
@@ -188,7 +194,8 @@ private fun OnboardingQuickTipCard(onDismiss: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Use 2-Point Calibrate (flip 180°) on any flat surface, and Tare to compare relative slopes.",
+                    text =
+                        "Use 2-Point Calibrate (flip 180°) on any flat surface, and Tare to compare relative slopes.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     maxLines = 3,
@@ -267,46 +274,7 @@ private fun ReadoutAndVialCard(uiState: PlumbArcUiState) {
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("primary_angle_readout"),
                 )
-                Column(horizontalAlignment = Alignment.End) {
-                    val badgeText =
-                        when {
-                            reading.isHeld -> "HOLD"
-                            reading.detent.isLocked -> "LOCK ${reading.detent.detentAngleDeg ?: 0}°"
-                            else -> reading.unit.shortLabel.uppercase(Locale.US)
-                        }
-                    Surface(
-                        color =
-                            if (reading.detent.isLocked) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerHigh
-                            },
-                        shape = MaterialTheme.shapes.small,
-                    ) {
-                        Text(
-                            text = badgeText,
-                            style = MaterialTheme.typography.labelMedium,
-                            color =
-                                if (reading.detent.isLocked) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp).testTag("detent_badge"),
-                        )
-                    }
-                    if (reading.isTareActive) {
-                        Text(
-                            text = "TARE ACTIVE",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.secondary,
-                            maxLines = 1,
-                            modifier = Modifier.padding(top = 4.dp).testTag("tare_active_label"),
-                        )
-                    }
-                }
+                DetentStatusColumn(uiState = uiState)
             }
 
             Text(
@@ -343,6 +311,51 @@ private fun ReadoutAndVialCard(uiState: PlumbArcUiState) {
                     maxLines = 1,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun DetentStatusColumn(uiState: PlumbArcUiState) {
+    val reading = uiState.reading
+    Column(horizontalAlignment = Alignment.End) {
+        val badgeText =
+            when {
+                reading.isHeld -> "HOLD"
+                reading.detent.isLocked -> "LOCK ${reading.detent.detentAngleDeg ?: 0}°"
+                else -> reading.unit.shortLabel.uppercase(Locale.US)
+            }
+        Surface(
+            color =
+                if (reading.detent.isLocked) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
+            shape = MaterialTheme.shapes.small,
+        ) {
+            Text(
+                text = badgeText,
+                style = MaterialTheme.typography.labelMedium,
+                color =
+                    if (reading.detent.isLocked) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp).testTag("detent_badge"),
+            )
+        }
+        if (reading.isTareActive) {
+            Text(
+                text = "TARE ACTIVE",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.secondary,
+                maxLines = 1,
+                modifier = Modifier.padding(top = 4.dp).testTag("tare_active_label"),
+            )
         }
     }
 }

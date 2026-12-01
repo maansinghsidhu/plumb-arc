@@ -18,6 +18,7 @@ import io.appfactory.plumbarc.platform.LocalPreviewEntitlementRepository
 import io.appfactory.plumbarc.platform.PlatformAccountAuthRepository
 import io.appfactory.plumbarc.platform.PlatformAiAdvisorRepository
 import io.appfactory.plumbarc.ui.AppRoot
+import io.appfactory.plumbarc.ui.PlumbArcDependencies
 import io.appfactory.plumbarc.ui.PlumbArcViewModel
 import java.io.File
 import java.nio.file.Files
@@ -111,13 +112,15 @@ class AppRootUiTest {
                 .build()
         val viewModel =
             PlumbArcViewModel(
-                preferencesRepository = UserPreferencesRepository(prefsDataStore),
-                entitlementRepository = LocalPreviewEntitlementRepository(entitlementDataStore, dsScope),
-                accountAuthRepository = PlatformAccountAuthRepository(context),
-                aiAdvisorRepository = PlatformAiAdvisorRepository(context),
-                surfaceLogDao = database.surfaceLogDao(),
-                tiltSensorRepository = TiltSensorRepository(context),
-                specSheetExporter = SpecSheetExporter(context),
+                PlumbArcDependencies(
+                    preferencesRepository = UserPreferencesRepository(prefsDataStore),
+                    entitlementRepository = LocalPreviewEntitlementRepository(entitlementDataStore, dsScope),
+                    accountAuthRepository = PlatformAccountAuthRepository(context),
+                    aiAdvisorRepository = PlatformAiAdvisorRepository(context),
+                    surfaceLogDao = database.surfaceLogDao(),
+                    tiltSensorRepository = TiltSensorRepository(context),
+                    specSheetExporter = SpecSheetExporter(context),
+                ),
             )
         return TestHarness(
             viewModel = viewModel,

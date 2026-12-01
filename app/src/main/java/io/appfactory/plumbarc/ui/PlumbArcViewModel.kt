@@ -14,6 +14,7 @@ import io.appfactory.plumbarc.domain.engine.CarpentryMathEngine
 import io.appfactory.plumbarc.domain.engine.SlopeMathEngine
 import io.appfactory.plumbarc.domain.model.AdvisorQueryType
 import io.appfactory.plumbarc.domain.model.AdvisorRequest
+import io.appfactory.plumbarc.domain.model.CalibrationOffset
 import io.appfactory.plumbarc.domain.model.LevelReading
 import io.appfactory.plumbarc.domain.model.RelativeTare
 import io.appfactory.plumbarc.domain.model.TiltSample
@@ -29,16 +30,31 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+data class PlumbArcDependencies(
+    val preferencesRepository: UserPreferencesRepository,
+    val entitlementRepository: EntitlementRepository,
+    val accountAuthRepository: AccountAuthRepository,
+    val aiAdvisorRepository: AiAdvisorRepository,
+    val surfaceLogDao: SurfaceLogDao,
+    val tiltSensorRepository: TiltSensorRepository,
+    val specSheetExporter: SpecSheetExporter,
+)
+
 class PlumbArcViewModel(
-    private val preferencesRepository: UserPreferencesRepository,
-    private val entitlementRepository: EntitlementRepository,
-    private val accountAuthRepository: AccountAuthRepository,
-    private val aiAdvisorRepository: AiAdvisorRepository,
-    private val surfaceLogDao: SurfaceLogDao,
-    private val tiltSensorRepository: TiltSensorRepository,
-    private val specSheetExporter: SpecSheetExporter,
+    private val deps: PlumbArcDependencies,
 ) : ViewModel() {
-    private val localState = MutableStateFlow(PlumbArcUiState(hasHardwareSensor = tiltSensorRepository.hasHardwareSensor))
+    private val preferencesRepository = deps.preferencesRepository
+    private val entitlementRepository = deps.entitlementRepository
+    private val accountAuthRepository = deps.accountAuthRepository
+    private val aiAdvisorRepository = deps.aiAdvisorRepository
+    private val surfaceLogDao = deps.surfaceLogDao
+    private val tiltSensorRepository = deps.tiltSensorRepository
+    private val specSheetExporter = deps.specSheetExporter
+
+    private val localState =
+        MutableStateFlow(
+            PlumbArcUiState(hasHardwareSensor = tiltSensorRepository.hasHardwareSensor),
+        )
     private val latestSample = MutableStateFlow(TiltSample())
     private val tareState = MutableStateFlow(RelativeTare())
     private val heldReading = MutableStateFlow<LevelReading?>(null)
@@ -86,7 +102,6 @@ class PlumbArcViewModel(
                     unit = prefs.selectedUnit,
                     calibration = prefs.calibration,
                     tare = tare,
-                    isHeld = false,
                 )
             val displayedReading = held?.copy(isHeld = true) ?: liveReading
 
@@ -178,7 +193,7 @@ class PlumbArcViewModel(
             PlumbArcAction.ResetCalibration -> {
                 calibrationStepASample = null
                 localState.update { it.copy(calibrationStepPending = false) }
-                viewModelScope.launch { preferencesRepository.resetCalibration() }
+                viewModelScope.launch { preferencesRepository.setCalibration(CalibrationOffset()) }
                 postStatus("Calibration reset to factory 0.0°.")
             }
             PlumbArcAction.DismissOnboarding -> viewModelScope.launch { preferencesRepository.dismissOnboarding() }
@@ -360,13 +375,15 @@ class PlumbArcViewModel(
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T =
                     PlumbArcViewModel(
-                        preferencesRepository = container.preferencesRepository,
-                        entitlementRepository = container.entitlementRepository,
-                        accountAuthRepository = container.accountAuthRepository,
-                        aiAdvisorRepository = container.aiAdvisorRepository,
-                        surfaceLogDao = container.surfaceLogDao,
-                        tiltSensorRepository = container.tiltSensorRepository,
-                        specSheetExporter = container.specSheetExporter,
+                        PlumbArcDependencies(
+                            preferencesRepository = container.preferencesRepository,
+                            entitlementRepository = container.entitlementRepository,
+                            accountAuthRepository = container.accountAuthRepository,
+                            aiAdvisorRepository = container.aiAdvisorRepository,
+                            surfaceLogDao = container.surfaceLogDao,
+                            tiltSensorRepository = container.tiltSensorRepository,
+                            specSheetExporter = container.specSheetExporter,
+                        ),
                     ) as T
             }
     }

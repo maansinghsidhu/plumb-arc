@@ -192,41 +192,51 @@ private fun MiterCalculatorCard(
                 }
             }
 
-            Text(
-                text = String.format(Locale.US, "Wall Corner Angle: %.1f°", input.wallCornerDeg),
-                style = MaterialTheme.typography.labelLarge,
-            )
-            Slider(
-                value = input.wallCornerDeg.toFloat(),
-                onValueChange = { onAction(PlumbArcAction.UpdateWallCorner(it.toDouble())) },
-                valueRange = 45f..170f,
-                modifier = Modifier.testTag("wall_corner_slider"),
-            )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(88.5, 90.0, 120.0, 135.0).forEach { corner ->
-                    AssistChip(
-                        onClick = { onAction(PlumbArcAction.UpdateWallCorner(corner)) },
-                        label = { Text("${corner}°") },
-                        modifier = Modifier.testTag("corner_preset_${corner.toInt()}"),
-                    )
-                }
-            }
+            MiterAngleControls(uiState = uiState, onAction = onAction)
+        }
+    }
+}
 
-            if (input.mode == MiterMode.COMPOUND_CROWN) {
-                Text(
-                    text = String.format(Locale.US, "Crown Spring Angle: %.0f°", input.springAngleDeg),
-                    style = MaterialTheme.typography.labelLarge,
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MiterAngleControls(
+    uiState: PlumbArcUiState,
+    onAction: (PlumbArcAction) -> Unit,
+) {
+    val input = uiState.miterInput
+    Text(
+        text = String.format(Locale.US, "Wall Corner Angle: %.1f°", input.wallCornerDeg),
+        style = MaterialTheme.typography.labelLarge,
+    )
+    Slider(
+        value = input.wallCornerDeg.toFloat(),
+        onValueChange = { onAction(PlumbArcAction.UpdateWallCorner(it.toDouble())) },
+        valueRange = 45f..170f,
+        modifier = Modifier.testTag("wall_corner_slider"),
+    )
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(88.5, 90.0, 120.0, 135.0).forEach { corner ->
+            AssistChip(
+                onClick = { onAction(PlumbArcAction.UpdateWallCorner(corner)) },
+                label = { Text("${corner}°") },
+                modifier = Modifier.testTag("corner_preset_${corner.toInt()}"),
+            )
+        }
+    }
+
+    if (input.mode == MiterMode.COMPOUND_CROWN) {
+        Text(
+            text = String.format(Locale.US, "Crown Spring Angle: %.0f°", input.springAngleDeg),
+            style = MaterialTheme.typography.labelLarge,
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(38.0, 45.0, 52.0).forEach { spring ->
+                FilterChip(
+                    selected = abs(input.springAngleDeg - spring) < 0.5,
+                    onClick = { onAction(PlumbArcAction.UpdateSpringAngle(spring)) },
+                    label = { Text("${spring.toInt()}° Spring") },
+                    modifier = Modifier.testTag("spring_preset_${spring.toInt()}"),
                 )
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(38.0, 45.0, 52.0).forEach { spring ->
-                        FilterChip(
-                            selected = abs(input.springAngleDeg - spring) < 0.5,
-                            onClick = { onAction(PlumbArcAction.UpdateSpringAngle(spring)) },
-                            label = { Text("${spring.toInt()}° Spring") },
-                            modifier = Modifier.testTag("spring_preset_${spring.toInt()}"),
-                        )
-                    }
-                }
             }
         }
     }
@@ -436,39 +446,46 @@ private fun AiAdvisorCard(
             }
 
             uiState.advisorResponse?.let { response ->
-                Surface(
-                    color = MaterialTheme.colorScheme.surface,
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.fillMaxWidth().testTag("ai_response_card"),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(text = response.headline, style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            text = response.verdict,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        response.steps.forEachIndexed { index, step ->
-                            Text(text = "${index + 1}. $step", style = MaterialTheme.typography.bodySmall)
-                        }
-                        response.warnings.forEach { warn ->
-                            Text(
-                                text = "Warning: $warn",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.error,
-                            )
-                        }
-                        Text(
-                            text = "Engine: ${response.engineLabel}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+                AiAdvisorResponseCard(response = response)
             }
+        }
+    }
+}
+
+@Composable
+private fun AiAdvisorResponseCard(
+    response: io.appfactory.plumbarc.domain.model.AdvisorResponse,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surface,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth().testTag("ai_response_card"),
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(text = response.headline, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = response.verdict,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            response.steps.forEachIndexed { index, step ->
+                Text(text = "${index + 1}. $step", style = MaterialTheme.typography.bodySmall)
+            }
+            response.warnings.forEach { warn ->
+                Text(
+                    text = "Warning: $warn",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            Text(
+                text = "Engine: ${response.engineLabel}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

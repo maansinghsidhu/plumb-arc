@@ -80,12 +80,9 @@ class SpecSheetExporter(
             }
         }
 
-    private fun drawSpecSheet(
+    private fun drawSpecHeader(
         canvas: Canvas,
         width: Float,
-        logs: List<SurfaceLogEntity>,
-        miter: MiterResult?,
-        stair: StairResult?,
     ) {
         canvas.drawColor(Color.parseColor("#F6F8FA"))
         val headerPaint =
@@ -109,7 +106,16 @@ class SpecSheetExporter(
                 textSize = 11f
             }
         canvas.drawText("Calibrated Surface Angles, Miter Cut Table & Stair Layout", 28f, 66f, subPaint)
+    }
 
+    private fun drawSpecSheet(
+        canvas: Canvas,
+        width: Float,
+        logs: List<SurfaceLogEntity>,
+        miter: MiterResult?,
+        stair: StairResult?,
+    ) {
+        drawSpecHeader(canvas, width)
         val sectionPaint =
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.parseColor("#12161A")
@@ -178,6 +184,17 @@ class SpecSheetExporter(
             y += 28f
         }
 
+        drawLoggedAnglesSection(canvas, y, logs, sectionPaint, bodyPaint)
+    }
+
+    private fun drawLoggedAnglesSection(
+        canvas: Canvas,
+        startY: Float,
+        logs: List<SurfaceLogEntity>,
+        sectionPaint: Paint,
+        bodyPaint: Paint,
+    ) {
+        var y = startY
         canvas.drawText("LOGGED SURFACE ANGLES (${logs.size})", 28f, y, sectionPaint)
         y += 22f
         if (logs.isEmpty()) {

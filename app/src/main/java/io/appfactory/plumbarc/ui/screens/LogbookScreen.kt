@@ -101,38 +101,12 @@ fun LogbookScreen(
             },
         )
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            FilledTonalButton(
-                onClick = { onAction(PlumbArcAction.ExportPdf) },
-                modifier = Modifier.weight(1f).testTag("btn_export_pdf"),
-            ) {
-                Icon(Icons.Default.PictureAsPdf, contentDescription = null)
-                Text(" Export PDF", maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            OutlinedButton(
-                onClick = { onAction(PlumbArcAction.ExportPng) },
-                modifier = Modifier.weight(1f).testTag("btn_export_png"),
-            ) {
-                Icon(Icons.Default.Image, contentDescription = null)
-                Text(" Export PNG", maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-        }
-
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            LOG_TAGS.forEach { tag ->
-                FilterChip(
-                    selected = uiState.selectedLogTag == tag,
-                    onClick = { onAction(PlumbArcAction.SelectLogTag(tag)) },
-                    label = { Text(tag, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                )
-            }
-        }
+        ExportAndFilterSection(
+            selectedTag = uiState.selectedLogTag,
+            onExportPdf = { onAction(PlumbArcAction.ExportPdf) },
+            onExportPng = { onAction(PlumbArcAction.ExportPng) },
+            onSelectTag = { onAction(PlumbArcAction.SelectLogTag(it)) },
+        )
 
         val items = uiState.filteredLogs
         if (items.isEmpty()) {
@@ -146,7 +120,8 @@ fun LogbookScreen(
                 ) {
                     Text("No logged surface angles yet", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        text = "Capture your first surface reading above to track roof pitches, stairs, and delta checks.",
+                        text =
+                            "Capture your first surface reading above to track roof pitches, stairs, and delta checks.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -163,6 +138,48 @@ fun LogbookScreen(
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ExportAndFilterSection(
+    selectedTag: String,
+    onExportPdf: () -> Unit,
+    onExportPng: () -> Unit,
+    onSelectTag: (String) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilledTonalButton(
+            onClick = onExportPdf,
+            modifier = Modifier.weight(1f).testTag("btn_export_pdf"),
+        ) {
+            Icon(Icons.Default.PictureAsPdf, contentDescription = null)
+            Text(" Export PDF", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        OutlinedButton(
+            onClick = onExportPng,
+            modifier = Modifier.weight(1f).testTag("btn_export_png"),
+        ) {
+            Icon(Icons.Default.Image, contentDescription = null)
+            Text(" Export PNG", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        LOG_TAGS.forEach { tag ->
+            FilterChip(
+                selected = selectedTag == tag,
+                onClick = { onSelectTag(tag) },
+                label = { Text(tag, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            )
+        }
     }
 }
 

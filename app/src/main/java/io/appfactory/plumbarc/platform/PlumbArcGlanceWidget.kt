@@ -2,6 +2,7 @@ package io.appfactory.plumbarc.platform
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -72,70 +73,87 @@ class PlumbArcGlanceWidget : GlanceAppWidget() {
             }
 
         provideContent {
-            Column(
+            GlanceWidgetBody(
+                angleText = angleText,
+                pitchRef = pitchRef,
+                labelText = labelText,
+                levelIntent = levelIntent,
+                miterIntent = miterIntent,
+            )
+        }
+    }
+}
+
+@Composable
+private fun GlanceWidgetBody(
+    angleText: String,
+    pitchRef: String,
+    labelText: String,
+    levelIntent: Intent,
+    miterIntent: Intent,
+) {
+    Column(
+        modifier =
+            GlanceModifier
+                .fillMaxSize()
+                .background(Color(0xFF101316))
+                .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = "PLUMBARC · PITCH REF",
+            style =
+                TextStyle(
+                    color = ColorProvider(Color(0xFF84CC16)),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+        )
+        Spacer(modifier = GlanceModifier.height(4.dp))
+        Text(
+            text = "$angleText  ($pitchRef)",
+            style =
+                TextStyle(
+                    color = ColorProvider(Color(0xFFE8EDF2)),
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+        )
+        Text(
+            text = labelText,
+            style = TextStyle(color = ColorProvider(Color(0xFFA6B3C0)), fontSize = 12.sp),
+        )
+        Spacer(modifier = GlanceModifier.height(10.dp))
+        Row(modifier = GlanceModifier.fillMaxWidth()) {
+            Text(
+                text = "Open Level",
+                style =
+                    TextStyle(
+                        color = ColorProvider(Color(0xFF132200)),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
                 modifier =
                     GlanceModifier
-                        .fillMaxSize()
-                        .background(Color(0xFF101316))
-                        .padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "PLUMBARC · PITCH REF",
-                    style =
-                        TextStyle(
-                            color = ColorProvider(Color(0xFF84CC16)),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                        ),
-                )
-                Spacer(modifier = GlanceModifier.height(4.dp))
-                Text(
-                    text = "$angleText  ($pitchRef)",
-                    style =
-                        TextStyle(
-                            color = ColorProvider(Color(0xFFE8EDF2)),
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                        ),
-                )
-                Text(
-                    text = labelText,
-                    style = TextStyle(color = ColorProvider(Color(0xFFA6B3C0)), fontSize = 12.sp),
-                )
-                Spacer(modifier = GlanceModifier.height(10.dp))
-                Row(modifier = GlanceModifier.fillMaxWidth()) {
-                    Text(
-                        text = "Open Level",
-                        style =
-                            TextStyle(
-                                color = ColorProvider(Color(0xFF132200)),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        modifier =
-                            GlanceModifier
-                                .background(Color(0xFF84CC16))
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                                .clickable(actionStartActivity(levelIntent)),
-                    )
-                    Spacer(modifier = GlanceModifier.width(8.dp))
-                    Text(
-                        text = "Miter Calc",
-                        style =
-                            TextStyle(
-                                color = ColorProvider(Color(0xFFA5F3FC)),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        modifier =
-                            GlanceModifier
-                                .background(Color(0xFF063B47))
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                                .clickable(actionStartActivity(miterIntent)),
-                    )
-                }
-            }
+                        .background(Color(0xFF84CC16))
+                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                        .clickable(actionStartActivity(levelIntent)),
+            )
+            Spacer(modifier = GlanceModifier.width(8.dp))
+            Text(
+                text = "Miter Calc",
+                style =
+                    TextStyle(
+                        color = ColorProvider(Color(0xFFA5F3FC)),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
+                modifier =
+                    GlanceModifier
+                        .background(Color(0xFF063B47))
+                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                        .clickable(actionStartActivity(miterIntent)),
+            )
         }
     }
 }

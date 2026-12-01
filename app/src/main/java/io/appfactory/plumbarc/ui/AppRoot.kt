@@ -5,11 +5,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.Carpenter
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -22,13 +17,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -41,18 +36,6 @@ import io.appfactory.plumbarc.ui.screens.LevelScreen
 import io.appfactory.plumbarc.ui.screens.LogbookScreen
 import io.appfactory.plumbarc.ui.screens.SettingsScreen
 import io.appfactory.plumbarc.ui.theme.PlumbArcTheme
-
-enum class PlumbArcDestination(
-    val route: String,
-    val label: String,
-    val icon: ImageVector,
-    val navTag: String,
-) {
-    LEVEL("level", "Level", Icons.Default.Explore, "nav_level"),
-    CARPENTRY("carpentry", "Carpentry", Icons.Default.Carpenter, "nav_carpentry"),
-    LOGBOOK("logbook", "Logbook", Icons.Default.Book, "nav_logbook"),
-    SETTINGS("settings", "Settings", Icons.Default.Settings, "nav_settings"),
-}
 
 @Composable
 fun AppRoot(
@@ -73,15 +56,11 @@ fun AppRoot(
             viewModel.onAction(PlumbArcAction.SelectUnit(initialUnit))
         }
     }
-
     LaunchedEffect(initialRoute) {
         if (initialRoute != PlumbArcDestination.LEVEL.route) {
-            navController.navigate(initialRoute) {
-                launchSingleTop = true
-            }
+            navController.navigate(initialRoute) { launchSingleTop = true }
         }
     }
-
     LaunchedEffect(uiState.statusMessage) {
         val message = uiState.statusMessage
         if (message != null) {
@@ -108,54 +87,71 @@ fun AppRoot(
             modifier = modifier.fillMaxSize(),
             contentWindowInsets = WindowInsets.safeDrawing,
             snackbarHost = { SnackbarHost(snackbarHostState) },
-            bottomBar = {
-                NavigationBar {
-                    PlumbArcDestination.entries.forEach { dest ->
-                        NavigationBarItem(
-                            selected = currentRoute == dest.route,
-                            onClick = {
-                                navController.navigate(dest.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(dest.icon, contentDescription = dest.label) },
-                            label = { Text(dest.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                            modifier = Modifier.testTag(dest.navTag),
-                        )
-                    }
-                }
-            },
+            bottomBar = { PlumbArcBottomBar(currentRoute = currentRoute, navController = navController) },
         ) { innerPadding ->
-            NavHost(
+            PlumbArcNavHost(
                 navController = navController,
-                startDestination = PlumbArcDestination.LEVEL.route,
+                uiState = uiState,
+                onAction = viewModel::onAction,
                 modifier = Modifier.fillMaxSize().padding(innerPadding),
-            ) {
-                composable(PlumbArcDestination.LEVEL.route) {
-                    LevelScreen(
-                        uiState = uiState,
-                        onAction = viewModel::onAction,
-                        onNavigateToLogbook = {
-                            navController.navigate(PlumbArcDestination.LOGBOOK.route) {
-                                launchSingleTop = true
-                            }
-                        },
-                    )
-                }
-                composable(PlumbArcDestination.CARPENTRY.route) {
-                    CarpentryScreen(uiState = uiState, onAction = viewModel::onAction)
-                }
-                composable(PlumbArcDestination.LOGBOOK.route) {
-                    LogbookScreen(uiState = uiState, onAction = viewModel::onAction)
-                }
-                composable(PlumbArcDestination.SETTINGS.route) {
-                    SettingsScreen(uiState = uiState, onAction = viewModel::onAction)
-                }
-            }
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlumbArcBottomBar(
+    currentRoute: String,
+    navController: NavHostController,
+) {
+    NavigationBar {
+        PlumbArcDestination.entries.forEach { dest ->
+            NavigationBarItem(
+                selected = currentRoute == dest.route,
+                onClick = {
+                    navController.navigate(dest.route) {
+                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                icon = { Icon(dest.icon, contentDescription = dest.label) },
+                label = { Text(dest.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag(dest.navTag),
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlumbArcNavHost(
+    navController: NavHostController,
+    uiState: PlumbArcUiState,
+    onAction: (PlumbArcAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    NavHost(
+        navController = navController,
+        startDestination = PlumbArcDestination.LEVEL.route,
+        modifier = modifier,
+    ) {
+        composable(PlumbArcDestination.LEVEL.route) {
+            LevelScreen(
+                uiState = uiState,
+                onAction = onAction,
+                onNavigateToLogbook = {
+                    navController.navigate(PlumbArcDestination.LOGBOOK.route) { launchSingleTop = true }
+                },
+            )
+        }
+        composable(PlumbArcDestination.CARPENTRY.route) {
+            CarpentryScreen(uiState = uiState, onAction = onAction)
+        }
+        composable(PlumbArcDestination.LOGBOOK.route) {
+            LogbookScreen(uiState = uiState, onAction = onAction)
+        }
+        composable(PlumbArcDestination.SETTINGS.route) {
+            SettingsScreen(uiState = uiState, onAction = onAction)
         }
     }
 }
