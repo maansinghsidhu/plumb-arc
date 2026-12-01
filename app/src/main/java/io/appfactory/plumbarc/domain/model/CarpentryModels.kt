@@ -1,0 +1,64 @@
+package io.appfactory.plumbarc.domain.model
+
+enum class MiterMode(val label: String) {
+    SIMPLE_MITER("Simple Miter"),
+    COMPOUND_CROWN("Compound Crown"),
+}
+
+data class MiterInput(
+    val wallCornerDeg: Double = 90.0,
+    val springAngleDeg: Double = 38.0,
+    val mode: MiterMode = MiterMode.COMPOUND_CROWN,
+)
+
+data class MiterResult(
+    val wallCornerDeg: Double,
+    val springAngleDeg: Double,
+    val mode: MiterMode,
+    val miterAngleDeg: Double,
+    val bevelAngleDeg: Double,
+    val complementAngleDeg: Double,
+    val sawTableSettingLabel: String,
+    val summary: String,
+)
+
+enum class StairRampMode(val label: String) {
+    STAIR_STRINGER("Stair Stringer"),
+    ADA_RAMP("ADA Ramp"),
+}
+
+data class StairInput(
+    val totalRiseIn: Double = 108.0,
+    val desiredTreadRunIn: Double = 10.5,
+    val maxRiserIn: Double = 7.75,
+)
+
+data class StairResult(
+    val riserCount: Int,
+    val treadCount: Int,
+    val actualRiserIn: Double,
+    val treadRunIn: Double,
+    val totalRunIn: Double,
+    val stringerLengthIn: Double,
+    val pitchDeg: Double,
+    val heelCutDeg: Double,
+    val plumbCutDeg: Double,
+    val comfortIndex: Double,
+    val isIrcCompliant: Boolean,
+    val complianceNotes: List<String>,
+)
+
+data class RampInput(val totalRiseIn: Double = 24.0, val targetRatioRunPerRise: Double = 12.0)
+
+data class RampResult(
+    val totalRiseIn: Double,
+    val slopeRatio: Double,
+    val slopePercent: Double,
+    val slopeDeg: Double,
+    val totalRunIn: Double,
+    val rampLengthIn: Double,
+    val landingsRequired: Int,
+    val handrailsRequired: Boolean,
+    val isAdaCompliant: Boolean,
+    val complianceNotes: List<String>,
+)

@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PlumbArc</string>
+    <string name="tile_instant_level">Bubble Level</string>
+    <string name="widget_description">Saved surface angles and roof pitch quick reference</string>
+    <string name="shortcut_level_short">Spirit Level</string>
+    <string name="shortcut_level_long">Open Calibrated Spirit Level</string>
+    <string name="shortcut_pitch_short">Roof Pitch</string>
+    <string name="shortcut_pitch_long">Measure Roof Pitch (X:12)</string>
+    <string name="shortcut_miter_short">Miter Calc</string>
+    <string name="shortcut_miter_long">Open Miter &amp; Crown Saw Calculator</string>
 </resources>

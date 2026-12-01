@@ -1,1 +1,1 @@
-Initial release of PlumbArc.
+Initial v1.0.0 release of PlumbArc. Features calibrated bubble level, inclinometer, roof pitch calculator, miter saw angles, surface logbook, and Material 3 design with zero ads and FOSS privacy guarantee.

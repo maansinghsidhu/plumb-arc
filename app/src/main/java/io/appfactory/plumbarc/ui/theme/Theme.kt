@@ -3,33 +3,14 @@ package io.appfactory.plumbarc.ui.theme
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
 
-// Replace these starter tokens with your bespoke palette from docs/DESIGN_IDENTITY.md
-private val LightColors =
-    lightColorScheme(
-        primary = Color(0xFF1F5E5B),
-        onPrimary = Color(0xFFFFFFFF),
-        surface = Color(0xFFFBF9F5),
-        onSurface = Color(0xFF191C1B),
-    )
-
-private val DarkColors =
-    darkColorScheme(
-        primary = Color(0xFF7FD5CE),
-        onPrimary = Color(0xFF003734),
-        surface = Color(0xFF111413),
-        onSurface = Color(0xFFE1E3E1),
-    )
-
 @Composable
-fun AppFactoryTheme(
+fun PlumbArcTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
@@ -40,12 +21,30 @@ fun AppFactoryTheme(
                 val context = LocalContext.current
                 if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
             }
-            darkTheme -> DarkColors
-            else -> LightColors
+            darkTheme -> PlumbArcDarkColorScheme
+            else -> PlumbArcLightColorScheme
         }
+    val extraColors = if (darkTheme) DarkPlumbArcColors else LightPlumbArcColors
 
-    MaterialTheme(
-        colorScheme = colorScheme,
+    CompositionLocalProvider(LocalPlumbArcColors provides extraColors) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = PlumbArcTypography,
+            shapes = PlumbArcShapes,
+            content = content,
+        )
+    }
+}
+
+@Composable
+fun AppFactoryTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    PlumbArcTheme(
+        darkTheme = darkTheme,
+        dynamicColor = dynamicColor,
         content = content,
     )
 }
