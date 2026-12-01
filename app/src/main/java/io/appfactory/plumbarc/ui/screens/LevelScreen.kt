@@ -266,7 +266,11 @@ private fun ReadoutAndVialCard(uiState: PlumbArcUiState) {
                     },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.testTag("primary_angle_readout"),
+                    modifier =
+                    Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp)
+                        .testTag("primary_angle_readout"),
                 )
                 DetentStatusColumn(uiState = uiState)
             }

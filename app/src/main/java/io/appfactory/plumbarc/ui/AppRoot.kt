@@ -16,9 +16,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -37,6 +40,7 @@ import io.appfactory.plumbarc.ui.screens.LogbookScreen
 import io.appfactory.plumbarc.ui.screens.SettingsScreen
 import io.appfactory.plumbarc.ui.theme.PlumbArcTheme
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun AppRoot(
     modifier: Modifier = Modifier,
@@ -84,7 +88,7 @@ fun AppRoot(
         val currentRoute = backStackEntry?.destination?.route ?: PlumbArcDestination.LEVEL.route
 
         Scaffold(
-            modifier = modifier.fillMaxSize(),
+            modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
             contentWindowInsets = WindowInsets.safeDrawing,
             snackbarHost = { SnackbarHost(snackbarHostState) },
             bottomBar = { PlumbArcBottomBar(currentRoute = currentRoute, navController = navController) },

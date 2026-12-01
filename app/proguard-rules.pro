@@ -1,6 +1,7 @@
 # R8 / ProGuard keep rules for PlumbArc (io.appfactory.plumbarc)
 -keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
 -dontwarn kotlin.annotations.jvm.**
+-dontwarn javax.annotation.**
 
 # kotlinx.serialization
 -keepattributes RuntimeVisibleAnnotations,AnnotationDefault
@@ -23,10 +24,30 @@
     static <1>$Companion Companion;
 }
 
-# Room & domain models
--keep class * extends androidx.room.RoomDatabase
+# Room entities, DAOs & generated database implementations
+-keep class * extends androidx.room.RoomDatabase { *; }
 -keep @androidx.room.Entity class * { *; }
 -keep @androidx.room.Dao class * { *; }
+-keep class io.appfactory.plumbarc.data.local.db.** { *; }
 
-# Coroutines
+# Glance AppWidget, Quick Settings Tile & Android entrypoints
+-keep class io.appfactory.plumbarc.platform.PlumbArcGlanceWidgetReceiver { *; }
+-keep class io.appfactory.plumbarc.platform.PlumbArcGlanceWidget { *; }
+-keep class io.appfactory.plumbarc.platform.InstantLevelTileService { *; }
+-keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver { *; }
+-keep class * extends androidx.glance.appwidget.GlanceAppWidget { *; }
+
+# Domain & UI enums / state models used via valueOf()
+-keepclassmembers enum io.appfactory.plumbarc.** {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+# Coroutines & DataStore
 -dontwarn kotlinx.coroutines.debug.**
+-dontwarn org.codehaus.mojo.animal_sniffer.**
+
+# Play-flavor optional Firebase / Credential Manager safety (no-op in FOSS)
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**
+-dontwarn androidx.credentials.**

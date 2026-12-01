@@ -1,0 +1,41 @@
+appId: io.appfactory.plumbarc
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_settings"
+- assertVisible: "Instrument Settings"
+- tapOn:
+    id: "pro_preview_switch"
+- assertVisible: "Active tier: PRO.*"
+- tapOn:
+    id: "nav_carpentry"
+- assertVisible: "Carpentry & Saw Lab"
+- assertVisible:
+    id: "miter_result_card"
+- scrollUntilVisible:
+    element:
+      id: "spring_preset_45"
+    direction: DOWN
+- tapOn:
+    id: "spring_preset_45"
+- takeScreenshot: "05-pro-miter-calc"
+- scrollUntilVisible:
+    element:
+      id: "ai_audit_crown_btn"
+    direction: DOWN
+- tapOn:
+    id: "ai_audit_crown_btn"
+- scrollUntilVisible:
+    element:
+      id: "ai_response_card"
+    direction: DOWN
+- assertVisible:
+    id: "ai_response_card"
+- takeScreenshot: "06-ai-troubleshooter"
+- tapOn:
+    id: "nav_logbook"
+- assertVisible: "Jobsite Angle Logbook"
+- tapOn:
+    id: "logbook_save_btn"
+- takeScreenshot: "07-logbook-saved"
