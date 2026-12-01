@@ -1,0 +1,64 @@
+appId: io.appfactory.plumbarc
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "primary_angle_readout"
+- tapOn:
+    id: "dismiss_onboarding_btn"
+- tapOn:
+    id: "btn_toggle_sim"
+- scrollUntilVisible:
+    element:
+      id: "sim_preset_roof"
+    direction: DOWN
+- tapOn:
+    id: "sim_preset_roof"
+- scrollUntilVisible:
+    element:
+      id: "unit_pitch"
+    direction: UP
+- tapOn:
+    id: "unit_pitch"
+- scrollUntilVisible:
+    element:
+      id: "primary_angle_readout"
+    direction: UP
+- assertVisible: ".*:12"
+- takeScreenshot: "03-roof-pitch-unit"
+- scrollUntilVisible:
+    element:
+      id: "unit_percent"
+    direction: DOWN
+- tapOn:
+    id: "unit_percent"
+- scrollUntilVisible:
+    element:
+      id: "primary_angle_readout"
+    direction: UP
+- assertVisible: ".*%"
+- scrollUntilVisible:
+    element:
+      id: "unit_degrees"
+    direction: DOWN
+- tapOn:
+    id: "unit_degrees"
+- scrollUntilVisible:
+    element:
+      id: "btn_tare"
+    direction: DOWN
+- tapOn:
+    id: "btn_tare"
+- scrollUntilVisible:
+    element:
+      id: "tare_active_label"
+    direction: UP
+- assertVisible:
+    id: "tare_active_label"
+- scrollUntilVisible:
+    element:
+      id: "btn_hold"
+    direction: DOWN
+- tapOn:
+    id: "btn_hold"
+- takeScreenshot: "04-tare-and-hold"

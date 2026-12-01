@@ -1,0 +1,34 @@
+appId: io.appfactory.plumbarc
+---
+- launchApp:
+    clearState: true
+- assertVisible: "PlumbArc"
+- assertVisible:
+    id: "primary_angle_readout"
+- assertVisible:
+    id: "level_vial_canvas"
+- takeScreenshot: "01-launch-level"
+- tapOn:
+    id: "dismiss_onboarding_btn"
+- tapOn:
+    id: "btn_toggle_sim"
+- scrollUntilVisible:
+    element:
+      id: "sim_preset_roof"
+    direction: DOWN
+- tapOn:
+    id: "sim_preset_roof"
+- scrollUntilVisible:
+    element:
+      id: "btn_calibrate"
+    direction: UP
+- tapOn:
+    id: "btn_calibrate"
+- tapOn:
+    id: "btn_calibrate"
+- scrollUntilVisible:
+    element:
+      text: "2-Point Calibrated.*"
+    direction: UP
+- assertVisible: "2-Point Calibrated.*"
+- takeScreenshot: "02-calibrated-level"
