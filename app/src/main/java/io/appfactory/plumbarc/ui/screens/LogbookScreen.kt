@@ -110,23 +110,7 @@ fun LogbookScreen(
 
         val items = uiState.filteredLogs
         if (items.isEmpty()) {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                modifier = Modifier.fillMaxWidth().testTag("logbook_empty_state"),
-            ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text("No logged surface angles yet", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text =
-                            "Capture your first surface reading above to track roof pitches, stairs, and delta checks.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            LogbookEmptyCard()
         } else {
             val referenceAngle = items.first().activeAngleDeg
             items.forEach { entry ->
@@ -138,6 +122,27 @@ fun LogbookScreen(
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun LogbookEmptyCard() {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        modifier = Modifier.fillMaxWidth().testTag("logbook_empty_state"),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text("No logged surface angles yet", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text =
+                    "Capture your first surface reading above to track roof pitches, stairs, and delta checks.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

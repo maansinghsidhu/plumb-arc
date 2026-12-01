@@ -30,6 +30,15 @@ import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 
+private data class VialDrawSpec(
+    val roll: Float,
+    val pitch: Float,
+    val isLocked: Boolean,
+    val isHeld: Boolean,
+    val extras: PlumbArcColors,
+    val surfaceAccent: Color,
+)
+
 /**
  * Signature interactive Canvas Dual-Axis Liquid Vial & 360° Bullseye Tilt Gauge
  * with spring-damped bubble physics, brushed bezel rings, and chartreuse detent glow.
@@ -72,61 +81,33 @@ fun LevelVialCanvas(
                     contentDescription = "Spirit level gauge in ${mode.label} mode"
                 },
     ) {
+        val spec =
+            VialDrawSpec(
+                roll = animatedRoll,
+                pitch = animatedPitch,
+                isLocked = isDetentLocked,
+                isHeld = isHeld,
+                extras = extras,
+                surfaceAccent = if (mode == LevelMode.BULLSEYE) surfaceVariant else outline,
+            )
         when (mode) {
-            LevelMode.BULLSEYE ->
-                drawBullseyeGauge(
-                    roll = animatedRoll,
-                    pitch = animatedPitch,
-                    isLocked = isDetentLocked,
-                    isHeld = isHeld,
-                    extras = extras,
-                    wellColor = surfaceVariant,
-                )
-            LevelMode.HORIZONTAL ->
-                drawLinearVial(
-                    angleDeg = animatedRoll,
-                    isVertical = false,
-                    isLocked = isDetentLocked,
-                    isHeld = isHeld,
-                    extras = extras,
-                    outline = outline,
-                )
-            LevelMode.VERTICAL ->
-                drawLinearVial(
-                    angleDeg = animatedPitch,
-                    isVertical = true,
-                    isLocked = isDetentLocked,
-                    isHeld = isHeld,
-                    extras = extras,
-                    outline = outline,
-                )
+            LevelMode.BULLSEYE -> drawBullseyeGauge(spec)
+            LevelMode.HORIZONTAL -> drawLinearVial(spec, isVertical = false)
+            LevelMode.VERTICAL -> drawLinearVial(spec, isVertical = true)
         }
     }
 }
 
-private fun DrawScope.drawBullseyeGauge(
-    roll: Float,
-    pitch: Float,
-    isLocked: Boolean,
-    isHeld: Boolean,
-    extras: PlumbArcColors,
-    wellColor: Color,
-) {
-    val vialFluid = extras.vialFluid
-    val vialBubble = extras.vialBubble
-    val bezel = extras.vialBezel
-    val plumbLaser = extras.plumbLaser
-    val brass = extras.etchedBrass
-    val detentGlow = extras.detentGlow
+private fun DrawScope.drawBullseyeGauge(spec: VialDrawSpec) {
+    val extras = spec.extras
     val radius = (size.minDimension / 2f) * 0.88f
     val center = Offset(size.width / 2f, size.height / 2f)
 
-    // Machined anodized outer bezel
-    drawCircle(color = bezel, radius = radius * 1.07f, center = center)
+    drawCircle(color = extras.vialBezel, radius = radius * 1.07f, center = center)
     drawCircle(
         brush =
             Brush.radialGradient(
-                colors = listOf(vialFluid.copy(alpha = 0.95f), wellColor),
+                colors = listOf(extras.vialFluid.copy(alpha = 0.95f), spec.surfaceAccent),
                 center = center,
                 radius = radius,
             ),
@@ -134,45 +115,36 @@ private fun DrawScope.drawBullseyeGauge(
         center = center,
     )
 
-    // Degree tick ring around bezel
-    for (deg in 0 until 360 step 15) {
-        val rad = deg * PI / 180.0
-        val isMajor = deg % 45 == 0
-        val inner = radius * if (isMajor) 0.86f else 0.92f
-        val outer = radius * 0.99f
-        drawLine(
-            color = if (isMajor) brass else brass.copy(alpha = 0.55f),
-            start = Offset(center.x + (cos(rad) * inner).toFloat(), center.y + (sin(rad) * inner).toFloat()),
-            end = Offset(center.x + (cos(rad) * outer).toFloat(), center.y + (sin(rad) * outer).toFloat()),
-            strokeWidth = if (isMajor) 3f else 1.5f,
-        )
-    }
+    drawDegreeTicks(center = center, radius = radius, brass = extras.etchedBrass)
 
-    // Concentric reticle rings & plumb-line cyan crosshair
-    drawCircle(color = plumbLaser.copy(alpha = 0.45f), radius = radius * 0.62f, center = center, style = Stroke(2f))
     drawCircle(
-        color = if (isLocked) detentGlow else plumbLaser,
+        color = extras.plumbLaser.copy(alpha = 0.45f),
+        radius = radius * 0.62f,
+        center = center,
+        style = Stroke(2f),
+    )
+    drawCircle(
+        color = if (spec.isLocked) extras.detentGlow else extras.plumbLaser,
         radius = radius * 0.24f,
         center = center,
-        style = Stroke(if (isLocked) 4f else 2.5f),
+        style = Stroke(if (spec.isLocked) 4f else 2.5f),
     )
     drawLine(
-        color = plumbLaser.copy(alpha = 0.4f),
+        color = extras.plumbLaser.copy(alpha = 0.4f),
         start = Offset(center.x - radius * 0.8f, center.y),
         end = Offset(center.x + radius * 0.8f, center.y),
         strokeWidth = 2f,
     )
     drawLine(
-        color = plumbLaser.copy(alpha = 0.4f),
+        color = extras.plumbLaser.copy(alpha = 0.4f),
         start = Offset(center.x, center.y - radius * 0.8f),
         end = Offset(center.x, center.y + radius * 0.8f),
         strokeWidth = 2f,
     )
 
-    // Bubble position clamped within inner circle
     val maxTravel = radius * 0.68f
-    var dx = (roll / 30f) * maxTravel
-    var dy = (-pitch / 30f) * maxTravel
+    var dx = (spec.roll / 30f) * maxTravel
+    var dy = (-spec.pitch / 30f) * maxTravel
     val dist = hypot(dx, dy)
     if (dist > maxTravel && dist > 0f) {
         val scale = maxTravel / dist
@@ -187,8 +159,8 @@ private fun DrawScope.drawBullseyeGauge(
             Brush.radialGradient(
                 colors =
                     listOf(
-                        vialBubble,
-                        if (isLocked) detentGlow else detentGlow.copy(alpha = 0.72f),
+                        extras.vialBubble,
+                        if (spec.isLocked) extras.detentGlow else extras.detentGlow.copy(alpha = 0.72f),
                     ),
                 center = Offset(bubbleCenter.x - bubbleRadius * 0.28f, bubbleCenter.y - bubbleRadius * 0.28f),
                 radius = bubbleRadius * 1.25f,
@@ -197,41 +169,52 @@ private fun DrawScope.drawBullseyeGauge(
         center = bubbleCenter,
     )
     drawCircle(
-        color = if (isHeld) brass else bezel.copy(alpha = 0.6f),
+        color = if (spec.isHeld) extras.etchedBrass else extras.vialBezel.copy(alpha = 0.6f),
         radius = bubbleRadius,
         center = bubbleCenter,
-        style = Stroke(if (isHeld) 4f else 2.5f),
+        style = Stroke(if (spec.isHeld) 4f else 2.5f),
     )
 }
 
-private fun DrawScope.drawLinearVial(
-    angleDeg: Float,
-    isVertical: Boolean,
-    isLocked: Boolean,
-    isHeld: Boolean,
-    extras: PlumbArcColors,
-    outline: Color,
+private fun DrawScope.drawDegreeTicks(
+    center: Offset,
+    radius: Float,
+    brass: Color,
 ) {
-    val vialFluid = extras.vialFluid
-    val vialBubble = extras.vialBubble
-    val bezel = extras.vialBezel
-    val brass = extras.etchedBrass
-    val detentGlow = extras.detentGlow
+    for (deg in 0 until 360 step 15) {
+        val rad = deg * PI / 180.0
+        val isMajor = deg % 45 == 0
+        val inner = radius * if (isMajor) 0.86f else 0.92f
+        val outer = radius * 0.99f
+        drawLine(
+            color = if (isMajor) brass else brass.copy(alpha = 0.55f),
+            start = Offset(center.x + (cos(rad) * inner).toFloat(), center.y + (sin(rad) * inner).toFloat()),
+            end = Offset(center.x + (cos(rad) * outer).toFloat(), center.y + (sin(rad) * outer).toFloat()),
+            strokeWidth = if (isMajor) 3f else 1.5f,
+        )
+    }
+}
+
+private fun DrawScope.drawLinearVial(
+    spec: VialDrawSpec,
+    isVertical: Boolean,
+) {
+    val extras = spec.extras
+    val angleDeg = if (isVertical) spec.pitch else spec.roll
     val tubeW = if (isVertical) size.width * 0.30f else size.width * 0.90f
     val tubeH = if (isVertical) size.height * 0.88f else size.height * 0.56f
     val left = (size.width - tubeW) / 2f
     val top = (size.height - tubeH) / 2f
     val corner = CornerRadius(minOf(tubeW, tubeH) / 2f)
 
-    // Bezel frame
     drawRoundRect(
-        color = bezel,
+        color = extras.vialBezel,
         topLeft = Offset(left - 8f, top - 8f),
         size = Size(tubeW + 16f, tubeH + 16f),
         cornerRadius = CornerRadius(corner.x + 8f),
     )
     drawRoundRect(
-        color = vialFluid,
+        color = extras.vialFluid,
         topLeft = Offset(left, top),
         size = Size(tubeW, tubeH),
         cornerRadius = corner,
@@ -254,7 +237,11 @@ private fun DrawScope.drawLinearVial(
     drawCircle(
         brush =
             Brush.radialGradient(
-                colors = listOf(vialBubble, if (isLocked) detentGlow else detentGlow.copy(alpha = 0.7f)),
+                colors =
+                    listOf(
+                        extras.vialBubble,
+                        if (spec.isLocked) extras.detentGlow else extras.detentGlow.copy(alpha = 0.7f),
+                    ),
                 center = Offset(bubblePos.x - bubbleR * 0.25f, bubblePos.y - bubbleR * 0.25f),
                 radius = bubbleR * 1.3f,
             ),
@@ -262,14 +249,13 @@ private fun DrawScope.drawLinearVial(
         center = bubblePos,
     )
     drawCircle(
-        color = if (isHeld) brass else outline,
+        color = if (spec.isHeld) extras.etchedBrass else spec.surfaceAccent,
         radius = bubbleR,
         center = bubblePos,
-        style = Stroke(if (isHeld) 4f else 2f),
+        style = Stroke(if (spec.isHeld) 4f else 2f),
     )
 
-    // Hairline double center reticles
-    val reticleColor = if (isLocked) detentGlow else bezel
+    val reticleColor = if (spec.isLocked) extras.detentGlow else extras.vialBezel
     val offset = bubbleR * 1.15f
     if (isVertical) {
         drawLine(reticleColor, Offset(left + 6f, centerY - offset), Offset(left + tubeW - 6f, centerY - offset), 3f)
