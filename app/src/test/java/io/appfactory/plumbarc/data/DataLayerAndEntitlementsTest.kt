@@ -17,7 +17,6 @@ import io.appfactory.plumbarc.platform.LocalPreviewEntitlementRepository
 import io.appfactory.plumbarc.platform.PlatformAiAdvisorRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
@@ -46,7 +45,7 @@ class DataLayerAndEntitlementsTest {
                     File(tempDir, "entitlements.preferences_pb")
                 }
             val repo1 = LocalPreviewEntitlementRepository(dataStore = dataStore, scope = scope)
-            scope.coroutineContext[Job]?.children?.forEach { it.join() }
+            repo1.refreshEntitlements()
 
             assertEquals(AppTier.FREE, repo1.tier.value)
             assertEquals(EntitlementSource.DEFAULT_FREE, repo1.source.value)
@@ -56,7 +55,7 @@ class DataLayerAndEntitlementsTest {
             assertEquals(EntitlementSource.LOCAL_PREVIEW_UNLOCK, repo1.source.value)
 
             val repo2 = LocalPreviewEntitlementRepository(dataStore = dataStore, scope = scope)
-            scope.coroutineContext[Job]?.children?.forEach { it.join() }
+            repo2.refreshEntitlements()
 
             assertEquals(AppTier.PRO, repo2.tier.value)
             assertEquals(EntitlementSource.LOCAL_PREVIEW_UNLOCK, repo2.source.value)
