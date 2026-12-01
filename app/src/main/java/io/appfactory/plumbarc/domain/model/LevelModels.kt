@@ -1,19 +1,12 @@
 package io.appfactory.plumbarc.domain.model
 
-enum class LevelMode(
-    val label: String,
-    val shortLabel: String,
-) {
+enum class LevelMode(val label: String, val shortLabel: String) {
     BULLSEYE("360° Bullseye", "Bullseye"),
     HORIZONTAL("Horizontal Vial", "Horizontal"),
     VERTICAL("Vertical Plumb", "Vertical"),
 }
 
-enum class SlopeUnit(
-    val label: String,
-    val shortLabel: String,
-    val symbol: String,
-) {
+enum class SlopeUnit(val label: String, val shortLabel: String, val symbol: String) {
     DEGREES("Degrees", "Deg", "°"),
     PERCENT_GRADE("Percent Grade", "% Grade", "%"),
     ROOF_PITCH("Roof Pitch", "Pitch", ":12"),
@@ -37,11 +30,7 @@ data class CalibrationOffset(
     val isTwoPointCalibrated: Boolean = false,
 )
 
-data class RelativeTare(
-    val rollZeroDeg: Double = 0.0,
-    val pitchZeroDeg: Double = 0.0,
-    val isActive: Boolean = false,
-)
+data class RelativeTare(val rollZeroDeg: Double = 0.0, val pitchZeroDeg: Double = 0.0, val isActive: Boolean = false)
 
 data class DetentState(
     val isLocked: Boolean = false,

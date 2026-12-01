@@ -16,9 +16,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.plumbArcPrefsDataStore by preferencesDataStore(name = "plumb_arc_prefs")
 
-enum class ThemeMode(
-    val label: String,
-) {
+enum class ThemeMode(val label: String) {
     SYSTEM("System"),
     LIGHT("Light"),
     DARK("Dark"),
@@ -38,9 +36,7 @@ data class UserPreferences(
     val simulatedPitchDeg: Double = 0.0,
 )
 
-class UserPreferencesRepository(
-    private val dataStore: DataStore<Preferences>,
-) {
+class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
     constructor(context: Context) : this(context.applicationContext.plumbArcPrefsDataStore)
 
     private object Keys {
@@ -63,23 +59,23 @@ class UserPreferencesRepository(
         dataStore.data.map { prefs ->
             UserPreferences(
                 selectedUnit =
-                    runCatching { SlopeUnit.valueOf(prefs[Keys.SELECTED_UNIT] ?: SlopeUnit.DEGREES.name) }
-                        .getOrDefault(SlopeUnit.DEGREES),
+                runCatching { SlopeUnit.valueOf(prefs[Keys.SELECTED_UNIT] ?: SlopeUnit.DEGREES.name) }
+                    .getOrDefault(SlopeUnit.DEGREES),
                 levelMode =
-                    runCatching { LevelMode.valueOf(prefs[Keys.LEVEL_MODE] ?: LevelMode.BULLSEYE.name) }
-                        .getOrDefault(LevelMode.BULLSEYE),
+                runCatching { LevelMode.valueOf(prefs[Keys.LEVEL_MODE] ?: LevelMode.BULLSEYE.name) }
+                    .getOrDefault(LevelMode.BULLSEYE),
                 hapticDetentsEnabled = prefs[Keys.HAPTIC_DETENTS] ?: true,
                 audioToneEnabled = prefs[Keys.AUDIO_TONE] ?: false,
                 dynamicColorEnabled = prefs[Keys.DYNAMIC_COLOR] ?: false,
                 themeMode =
-                    runCatching { ThemeMode.valueOf(prefs[Keys.THEME_MODE] ?: ThemeMode.SYSTEM.name) }
-                        .getOrDefault(ThemeMode.SYSTEM),
+                runCatching { ThemeMode.valueOf(prefs[Keys.THEME_MODE] ?: ThemeMode.SYSTEM.name) }
+                    .getOrDefault(ThemeMode.SYSTEM),
                 calibration =
-                    CalibrationOffset(
-                        rollOffsetDeg = prefs[Keys.CAL_ROLL] ?: 0.0,
-                        pitchOffsetDeg = prefs[Keys.CAL_PITCH] ?: 0.0,
-                        isTwoPointCalibrated = prefs[Keys.CAL_TWO_POINT] ?: false,
-                    ),
+                CalibrationOffset(
+                    rollOffsetDeg = prefs[Keys.CAL_ROLL] ?: 0.0,
+                    pitchOffsetDeg = prefs[Keys.CAL_PITCH] ?: 0.0,
+                    isTwoPointCalibrated = prefs[Keys.CAL_TWO_POINT] ?: false,
+                ),
                 onboardingDismissed = prefs[Keys.ONBOARDING_DISMISSED] ?: false,
                 simulationModeEnabled = prefs[Keys.SIM_ENABLED] ?: false,
                 simulatedRollDeg = prefs[Keys.SIM_ROLL] ?: 0.0,
@@ -127,10 +123,7 @@ class UserPreferencesRepository(
         dataStore.edit { it[Keys.SIM_ENABLED] = enabled }
     }
 
-    suspend fun setSimulatedAngles(
-        rollDeg: Double,
-        pitchDeg: Double,
-    ) {
+    suspend fun setSimulatedAngles(rollDeg: Double, pitchDeg: Double) {
         dataStore.edit {
             it[Keys.SIM_ROLL] = rollDeg.coerceIn(-90.0, 90.0)
             it[Keys.SIM_PITCH] = pitchDeg.coerceIn(-90.0, 90.0)

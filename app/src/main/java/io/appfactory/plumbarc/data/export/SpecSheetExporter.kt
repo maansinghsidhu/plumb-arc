@@ -18,72 +18,61 @@ import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
 
-data class SpecSheetExportResult(
-    val file: File,
-    val mimeType: String,
-    val summary: String,
-)
+data class SpecSheetExportResult(val file: File, val mimeType: String, val summary: String)
 
 /**
  * Generates printable Jobsite Angle & Stair Spec Sheets as PDF or PNG using Android's
  * built-in PdfDocument and Bitmap Canvas — zero external dependencies, 100% offline.
  */
-class SpecSheetExporter(
-    private val context: Context,
-) {
+class SpecSheetExporter(private val context: Context) {
     suspend fun exportPdf(
         logs: List<SurfaceLogEntity>,
         miter: MiterResult?,
         stair: StairResult?,
-    ): Result<SpecSheetExportResult> =
-        withContext(Dispatchers.IO) {
-            runCatching {
-                val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
-                val outFile = File(exportDir, "plumbarc-spec-sheet-${System.currentTimeMillis()}.pdf")
-                val document = PdfDocument()
-                val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-                val page = document.startPage(pageInfo)
-                drawSpecSheet(page.canvas, 595f, logs, miter, stair)
-                document.finishPage(page)
-                FileOutputStream(outFile).use { document.writeTo(it) }
-                document.close()
-                SpecSheetExportResult(
-                    file = outFile,
-                    mimeType = "application/pdf",
-                    summary = "Exported PDF spec sheet (${outFile.name}, ${logs.size} logged surfaces).",
-                )
-            }
+    ): Result<SpecSheetExportResult> = withContext(Dispatchers.IO) {
+        runCatching {
+            val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
+            val outFile = File(exportDir, "plumbarc-spec-sheet-${System.currentTimeMillis()}.pdf")
+            val document = PdfDocument()
+            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+            val page = document.startPage(pageInfo)
+            drawSpecSheet(page.canvas, 595f, logs, miter, stair)
+            document.finishPage(page)
+            FileOutputStream(outFile).use { document.writeTo(it) }
+            document.close()
+            SpecSheetExportResult(
+                file = outFile,
+                mimeType = "application/pdf",
+                summary = "Exported PDF spec sheet (${outFile.name}, ${logs.size} logged surfaces).",
+            )
         }
+    }
 
     suspend fun exportPng(
         logs: List<SurfaceLogEntity>,
         miter: MiterResult?,
         stair: StairResult?,
-    ): Result<SpecSheetExportResult> =
-        withContext(Dispatchers.IO) {
-            runCatching {
-                val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
-                val outFile = File(exportDir, "plumbarc-spec-sheet-${System.currentTimeMillis()}.png")
-                val bitmap = Bitmap.createBitmap(1080, 1520, Bitmap.Config.ARGB_8888)
-                val canvas = Canvas(bitmap)
-                canvas.scale(1080f / 595f, 1520f / 842f)
-                drawSpecSheet(canvas, 595f, logs, miter, stair)
-                FileOutputStream(outFile).use { stream ->
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
-                }
-                bitmap.recycle()
-                SpecSheetExportResult(
-                    file = outFile,
-                    mimeType = "image/png",
-                    summary = "Exported PNG spec sheet (${outFile.name}, ${logs.size} logged surfaces).",
-                )
+    ): Result<SpecSheetExportResult> = withContext(Dispatchers.IO) {
+        runCatching {
+            val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
+            val outFile = File(exportDir, "plumbarc-spec-sheet-${System.currentTimeMillis()}.png")
+            val bitmap = Bitmap.createBitmap(1080, 1520, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            canvas.scale(1080f / 595f, 1520f / 842f)
+            drawSpecSheet(canvas, 595f, logs, miter, stair)
+            FileOutputStream(outFile).use { stream ->
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
             }
+            bitmap.recycle()
+            SpecSheetExportResult(
+                file = outFile,
+                mimeType = "image/png",
+                summary = "Exported PNG spec sheet (${outFile.name}, ${logs.size} logged surfaces).",
+            )
         }
+    }
 
-    private fun drawSpecHeader(
-        canvas: Canvas,
-        width: Float,
-    ) {
+    private fun drawSpecHeader(canvas: Canvas, width: Float) {
         canvas.drawColor(Color.parseColor("#F6F8FA"))
         val headerPaint =
             Paint(Paint.ANTI_ALIAS_FLAG).apply {

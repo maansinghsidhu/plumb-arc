@@ -39,10 +39,7 @@ import kotlinx.coroutines.withContext
  * Jetpack Glance Home Screen Widget ('Saved Surface Angles & Pitch Reference').
  */
 class PlumbArcGlanceWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(
-        context: Context,
-        id: GlanceId,
-    ) {
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
         val latest =
             withContext(Dispatchers.IO) {
                 runCatching { AppContainer.getInstance(context).surfaceLogDao.getLatest() }.getOrNull()
@@ -94,30 +91,30 @@ private fun GlanceWidgetBody(
 ) {
     Column(
         modifier =
-            GlanceModifier
-                .fillMaxSize()
-                .background(Color(0xFF101316))
-                .padding(14.dp),
+        GlanceModifier
+            .fillMaxSize()
+            .background(Color(0xFF101316))
+            .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = "PLUMBARC · PITCH REF",
             style =
-                TextStyle(
-                    color = ColorProvider(Color(0xFF84CC16)),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
+            TextStyle(
+                color = ColorProvider(Color(0xFF84CC16)),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+            ),
         )
         Spacer(modifier = GlanceModifier.height(4.dp))
         Text(
             text = "$angleText  ($pitchRef)",
             style =
-                TextStyle(
-                    color = ColorProvider(Color(0xFFE8EDF2)),
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
+            TextStyle(
+                color = ColorProvider(Color(0xFFE8EDF2)),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+            ),
         )
         Text(
             text = labelText,
@@ -128,31 +125,31 @@ private fun GlanceWidgetBody(
             Text(
                 text = "Open Level",
                 style =
-                    TextStyle(
-                        color = ColorProvider(Color(0xFF132200)),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
+                TextStyle(
+                    color = ColorProvider(Color(0xFF132200)),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
                 modifier =
-                    GlanceModifier
-                        .background(Color(0xFF84CC16))
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
-                        .clickable(actionStartActivity(levelIntent)),
+                GlanceModifier
+                    .background(Color(0xFF84CC16))
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .clickable(actionStartActivity(levelIntent)),
             )
             Spacer(modifier = GlanceModifier.width(8.dp))
             Text(
                 text = "Miter Calc",
                 style =
-                    TextStyle(
-                        color = ColorProvider(Color(0xFFA5F3FC)),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
+                TextStyle(
+                    color = ColorProvider(Color(0xFFA5F3FC)),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
                 modifier =
-                    GlanceModifier
-                        .background(Color(0xFF063B47))
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
-                        .clickable(actionStartActivity(miterIntent)),
+                GlanceModifier
+                    .background(Color(0xFF063B47))
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .clickable(actionStartActivity(miterIntent)),
             )
         }
     }

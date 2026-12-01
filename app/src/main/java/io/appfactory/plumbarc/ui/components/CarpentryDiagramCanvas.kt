@@ -28,23 +28,20 @@ import kotlin.math.sin
  * Interactive blueprint Canvas rendering the miter saw blade kerf & bevel arc.
  */
 @Composable
-fun MiterCutDiagramCanvas(
-    result: MiterResult,
-    modifier: Modifier = Modifier,
-) {
+fun MiterCutDiagramCanvas(result: MiterResult, modifier: Modifier = Modifier) {
     val extras = LocalPlumbArcColors.current
     val surface = MaterialTheme.colorScheme.surfaceVariant
     val onSurface = MaterialTheme.colorScheme.onSurfaceVariant
 
     Canvas(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .height(172.dp)
-                .testTag("miter_diagram_canvas")
-                .semantics {
-                    contentDescription = "Miter saw cut diagram: ${result.sawTableSettingLabel}"
-                },
+        modifier
+            .fillMaxWidth()
+            .height(172.dp)
+            .testTag("miter_diagram_canvas")
+            .semantics {
+                contentDescription = "Miter saw cut diagram: ${result.sawTableSettingLabel}"
+            },
     ) {
         drawRect(color = surface)
         val cx = size.width * 0.5f
@@ -123,11 +120,7 @@ fun MiterCutDiagramCanvas(
  * Stepped stair stringer or ADA ramp slope blueprint Canvas.
  */
 @Composable
-fun StairRampDiagramCanvas(
-    stairResult: StairResult?,
-    rampResult: RampResult?,
-    modifier: Modifier = Modifier,
-) {
+fun StairRampDiagramCanvas(stairResult: StairResult?, rampResult: RampResult?, modifier: Modifier = Modifier) {
     val extras = LocalPlumbArcColors.current
     val surface = MaterialTheme.colorScheme.surfaceVariant
     val errorColor = MaterialTheme.colorScheme.error
@@ -135,13 +128,13 @@ fun StairRampDiagramCanvas(
 
     Canvas(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .height(160.dp)
-                .testTag("stair_ramp_diagram_canvas")
-                .semantics {
-                    contentDescription = if (stairResult != null) "Stair stringer diagram" else "ADA ramp slope diagram"
-                },
+        modifier
+            .fillMaxWidth()
+            .height(160.dp)
+            .testTag("stair_ramp_diagram_canvas")
+            .semantics {
+                contentDescription = if (stairResult != null) "Stair stringer diagram" else "ADA ramp slope diagram"
+            },
     ) {
         drawRect(color = surface)
         val pad = 28f

@@ -75,11 +75,11 @@ fun LevelVialCanvas(
 
     Canvas(
         modifier =
-            canvasModifier
-                .testTag("level_vial_canvas")
-                .semantics {
-                    contentDescription = "Spirit level gauge in ${mode.label} mode"
-                },
+        canvasModifier
+            .testTag("level_vial_canvas")
+            .semantics {
+                contentDescription = "Spirit level gauge in ${mode.label} mode"
+            },
     ) {
         val spec =
             VialDrawSpec(
@@ -106,11 +106,11 @@ private fun DrawScope.drawBullseyeGauge(spec: VialDrawSpec) {
     drawCircle(color = extras.vialBezel, radius = radius * 1.07f, center = center)
     drawCircle(
         brush =
-            Brush.radialGradient(
-                colors = listOf(extras.vialFluid.copy(alpha = 0.95f), spec.surfaceAccent),
-                center = center,
-                radius = radius,
-            ),
+        Brush.radialGradient(
+            colors = listOf(extras.vialFluid.copy(alpha = 0.95f), spec.surfaceAccent),
+            center = center,
+            radius = radius,
+        ),
         radius = radius,
         center = center,
     )
@@ -156,15 +156,15 @@ private fun DrawScope.drawBullseyeGauge(spec: VialDrawSpec) {
 
     drawCircle(
         brush =
-            Brush.radialGradient(
-                colors =
-                    listOf(
-                        extras.vialBubble,
-                        if (spec.isLocked) extras.detentGlow else extras.detentGlow.copy(alpha = 0.72f),
-                    ),
-                center = Offset(bubbleCenter.x - bubbleRadius * 0.28f, bubbleCenter.y - bubbleRadius * 0.28f),
-                radius = bubbleRadius * 1.25f,
+        Brush.radialGradient(
+            colors =
+            listOf(
+                extras.vialBubble,
+                if (spec.isLocked) extras.detentGlow else extras.detentGlow.copy(alpha = 0.72f),
             ),
+            center = Offset(bubbleCenter.x - bubbleRadius * 0.28f, bubbleCenter.y - bubbleRadius * 0.28f),
+            radius = bubbleRadius * 1.25f,
+        ),
         radius = bubbleRadius,
         center = bubbleCenter,
     )
@@ -176,11 +176,7 @@ private fun DrawScope.drawBullseyeGauge(spec: VialDrawSpec) {
     )
 }
 
-private fun DrawScope.drawDegreeTicks(
-    center: Offset,
-    radius: Float,
-    brass: Color,
-) {
+private fun DrawScope.drawDegreeTicks(center: Offset, radius: Float, brass: Color) {
     for (deg in 0 until 360 step 15) {
         val rad = deg * PI / 180.0
         val isMajor = deg % 45 == 0
@@ -195,10 +191,7 @@ private fun DrawScope.drawDegreeTicks(
     }
 }
 
-private fun DrawScope.drawLinearVial(
-    spec: VialDrawSpec,
-    isVertical: Boolean,
-) {
+private fun DrawScope.drawLinearVial(spec: VialDrawSpec, isVertical: Boolean) {
     val extras = spec.extras
     val angleDeg = if (isVertical) spec.pitch else spec.roll
     val tubeW = if (isVertical) size.width * 0.30f else size.width * 0.90f
@@ -236,15 +229,15 @@ private fun DrawScope.drawLinearVial(
 
     drawCircle(
         brush =
-            Brush.radialGradient(
-                colors =
-                    listOf(
-                        extras.vialBubble,
-                        if (spec.isLocked) extras.detentGlow else extras.detentGlow.copy(alpha = 0.7f),
-                    ),
-                center = Offset(bubblePos.x - bubbleR * 0.25f, bubblePos.y - bubbleR * 0.25f),
-                radius = bubbleR * 1.3f,
+        Brush.radialGradient(
+            colors =
+            listOf(
+                extras.vialBubble,
+                if (spec.isLocked) extras.detentGlow else extras.detentGlow.copy(alpha = 0.7f),
             ),
+            center = Offset(bubblePos.x - bubbleR * 0.25f, bubblePos.y - bubbleR * 0.25f),
+            radius = bubbleR * 1.3f,
+        ),
         radius = bubbleR,
         center = bubblePos,
     )

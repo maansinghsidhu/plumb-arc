@@ -37,18 +37,14 @@ import io.appfactory.plumbarc.ui.PlumbArcUiState
 import java.util.Locale
 
 @Composable
-fun SettingsScreen(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun SettingsScreen(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit, modifier: Modifier = Modifier) {
     val activity = LocalContext.current as? Activity
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
@@ -67,10 +63,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun TierPreviewCard(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun TierPreviewCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
         modifier = Modifier.fillMaxWidth(),
@@ -109,10 +102,7 @@ private fun TierPreviewCard(
 }
 
 @Composable
-private fun CalibrationAndFeedbackCard(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun CalibrationAndFeedbackCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     val prefs = uiState.preferences
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -125,12 +115,12 @@ private fun CalibrationAndFeedbackCard(
             Text("Sensor & Feedback", style = MaterialTheme.typography.titleMedium)
             Text(
                 text =
-                    String.format(
-                        Locale.US,
-                        "Calibration Offset — Roll: %.2f° · Pitch: %.2f°",
-                        prefs.calibration.rollOffsetDeg,
-                        prefs.calibration.pitchOffsetDeg,
-                    ),
+                String.format(
+                    Locale.US,
+                    "Calibration Offset — Roll: %.2f° · Pitch: %.2f°",
+                    prefs.calibration.rollOffsetDeg,
+                    prefs.calibration.pitchOffsetDeg,
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -167,10 +157,7 @@ private fun CalibrationAndFeedbackCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AppearanceCard(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun AppearanceCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     val prefs = uiState.preferences
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -203,11 +190,7 @@ private fun AppearanceCard(
 }
 
 @Composable
-private fun AccountAndPrivacyCard(
-    uiState: PlumbArcUiState,
-    activity: Activity?,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun AccountAndPrivacyCard(uiState: PlumbArcUiState, activity: Activity?, onAction: (PlumbArcAction) -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         modifier = Modifier.fillMaxWidth(),

@@ -100,10 +100,7 @@ fun AppRoot(
 }
 
 @Composable
-private fun PlumbArcBottomBar(
-    currentRoute: String,
-    navController: NavHostController,
-) {
+private fun PlumbArcBottomBar(currentRoute: String, navController: NavHostController) {
     NavigationBar {
         PlumbArcDestination.entries.forEach { dest ->
             NavigationBarItem(

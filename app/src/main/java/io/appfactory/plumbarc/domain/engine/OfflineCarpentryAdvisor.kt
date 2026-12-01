@@ -12,21 +12,14 @@ import java.util.Locale
  * local preview fallback in `src/play/` when Firebase AI Logic is unprovisioned or offline.
  */
 object OfflineCarpentryAdvisor {
-    fun advise(
-        request: AdvisorRequest,
-        engineLabel: String,
-    ): AdvisorResponse =
-        when (request.queryType) {
-            AdvisorQueryType.CROWN_MITER_SETUP -> adviseMiter(request, engineLabel)
-            AdvisorQueryType.STAIR_CODE_AUDIT -> adviseStair(request, engineLabel)
-            AdvisorQueryType.ADA_RAMP_AUDIT -> adviseRamp(request, engineLabel)
-            AdvisorQueryType.CUSTOM_QUESTION -> adviseCustom(request, engineLabel)
-        }
+    fun advise(request: AdvisorRequest, engineLabel: String): AdvisorResponse = when (request.queryType) {
+        AdvisorQueryType.CROWN_MITER_SETUP -> adviseMiter(request, engineLabel)
+        AdvisorQueryType.STAIR_CODE_AUDIT -> adviseStair(request, engineLabel)
+        AdvisorQueryType.ADA_RAMP_AUDIT -> adviseRamp(request, engineLabel)
+        AdvisorQueryType.CUSTOM_QUESTION -> adviseCustom(request, engineLabel)
+    }
 
-    private fun adviseMiter(
-        request: AdvisorRequest,
-        engineLabel: String,
-    ): AdvisorResponse {
+    private fun adviseMiter(request: AdvisorRequest, engineLabel: String): AdvisorResponse {
         val result = request.miterResult
         if (result == null) {
             return AdvisorResponse(
@@ -88,10 +81,7 @@ object OfflineCarpentryAdvisor {
         )
     }
 
-    private fun adviseStair(
-        request: AdvisorRequest,
-        engineLabel: String,
-    ): AdvisorResponse {
+    private fun adviseStair(request: AdvisorRequest, engineLabel: String): AdvisorResponse {
         val stair = request.stairResult
         if (stair == null) {
             return AdvisorResponse(
@@ -151,10 +141,7 @@ object OfflineCarpentryAdvisor {
         )
     }
 
-    private fun adviseRamp(
-        request: AdvisorRequest,
-        engineLabel: String,
-    ): AdvisorResponse {
+    private fun adviseRamp(request: AdvisorRequest, engineLabel: String): AdvisorResponse {
         val ramp = request.rampResult
         if (ramp == null) {
             return AdvisorResponse(
@@ -201,10 +188,7 @@ object OfflineCarpentryAdvisor {
         )
     }
 
-    private fun adviseCustom(
-        request: AdvisorRequest,
-        engineLabel: String,
-    ): AdvisorResponse {
+    private fun adviseCustom(request: AdvisorRequest, engineLabel: String): AdvisorResponse {
         val q = request.userQuestion.lowercase(Locale.US)
         val steps =
             when {

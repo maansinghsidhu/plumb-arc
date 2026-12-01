@@ -8,14 +8,11 @@ import io.appfactory.plumbarc.domain.model.AdvisorResponse
 /**
  * 100% offline FOSS Smart Heuristic Engine — zero Firebase, zero GMS, zero network calls.
  */
-class PlatformAiAdvisorRepository(
-    @Suppress("UNUSED_PARAMETER") context: Context,
-) : AiAdvisorRepository {
+class PlatformAiAdvisorRepository(@Suppress("UNUSED_PARAMETER") context: Context) : AiAdvisorRepository {
     override val isCloudAiAvailable: Boolean = false
 
-    override suspend fun advise(request: AdvisorRequest): AdvisorResponse =
-        OfflineCarpentryAdvisor.advise(
-            request = request,
-            engineLabel = "PlumbArc Offline Heuristic (FOSS)",
-        )
+    override suspend fun advise(request: AdvisorRequest): AdvisorResponse = OfflineCarpentryAdvisor.advise(
+        request = request,
+        engineLabel = "PlumbArc Offline Heuristic (FOSS)",
+    )
 }

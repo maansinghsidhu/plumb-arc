@@ -1,8 +1,6 @@
 package io.appfactory.plumbarc.domain.model
 
-enum class MiterMode(
-    val label: String,
-) {
+enum class MiterMode(val label: String) {
     SIMPLE_MITER("Simple Miter"),
     COMPOUND_CROWN("Compound Crown"),
 }
@@ -24,9 +22,7 @@ data class MiterResult(
     val summary: String,
 )
 
-enum class StairRampMode(
-    val label: String,
-) {
+enum class StairRampMode(val label: String) {
     STAIR_STRINGER("Stair Stringer"),
     ADA_RAMP("ADA Ramp"),
 }
@@ -52,10 +48,7 @@ data class StairResult(
     val complianceNotes: List<String>,
 )
 
-data class RampInput(
-    val totalRiseIn: Double = 24.0,
-    val targetRatioRunPerRise: Double = 12.0,
-)
+data class RampInput(val totalRiseIn: Double = 24.0, val targetRatioRunPerRise: Double = 12.0)
 
 data class RampResult(
     val totalRiseIn: Double,

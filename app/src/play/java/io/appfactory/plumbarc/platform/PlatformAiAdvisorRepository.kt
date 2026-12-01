@@ -14,9 +14,7 @@ import io.appfactory.plumbarc.domain.model.AdvisorResponse
  * Automatically falls back to the deterministic local heuristic preview engine when
  * `src/play/google-services.json` is not provisioned or when the device is offline.
  */
-class PlatformAiAdvisorRepository(
-    private val context: Context,
-) : AiAdvisorRepository {
+class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepository {
     companion object {
         private const val GEMINI_MODEL_NAME = "gemini-3.8-flash"
     }
@@ -58,24 +56,20 @@ class PlatformAiAdvisorRepository(
         }.getOrElse { fallback }
     }
 
-    private fun buildPrompt(request: AdvisorRequest): String =
-        buildString {
-            appendLine("You are PlumbArc, an expert master carpenter and building code inspector.")
-            appendLine("Task: ${request.queryType.label}")
-            appendLine("Layout context: ${request.summaryContext}")
-            if (request.userQuestion.isNotBlank()) {
-                appendLine("User question: ${request.userQuestion}")
-            }
-            appendLine("Reply concisely with:")
-            appendLine("VERDICT: <one crisp line>")
-            appendLine("STEP: <3 to 4 actionable saw/code steps, each starting with STEP:>")
-            appendLine("WARN: <0 to 2 code/safety warnings starting with WARN:>")
+    private fun buildPrompt(request: AdvisorRequest): String = buildString {
+        appendLine("You are PlumbArc, an expert master carpenter and building code inspector.")
+        appendLine("Task: ${request.queryType.label}")
+        appendLine("Layout context: ${request.summaryContext}")
+        if (request.userQuestion.isNotBlank()) {
+            appendLine("User question: ${request.userQuestion}")
         }
+        appendLine("Reply concisely with:")
+        appendLine("VERDICT: <one crisp line>")
+        appendLine("STEP: <3 to 4 actionable saw/code steps, each starting with STEP:>")
+        appendLine("WARN: <0 to 2 code/safety warnings starting with WARN:>")
+    }
 
-    private fun parseGeminiResponse(
-        text: String,
-        fallback: AdvisorResponse,
-    ): AdvisorResponse {
+    private fun parseGeminiResponse(text: String, fallback: AdvisorResponse): AdvisorResponse {
         val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
         val verdict =
             lines

@@ -86,10 +86,10 @@ fun LevelScreen(
 
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         LevelHeaderRow(uiState = uiState, onAction = onAction)
@@ -137,10 +137,7 @@ fun LevelScreen(
 }
 
 @Composable
-private fun LevelHeaderRow(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun LevelHeaderRow(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -155,11 +152,11 @@ private fun LevelHeaderRow(
             )
             Text(
                 text =
-                    if (uiState.preferences.calibration.isTwoPointCalibrated) {
-                        "2-Point Calibrated · Offline Instrument"
-                    } else {
-                        "Factory Zero · Tap Calibrate for 2-Point"
-                    },
+                if (uiState.preferences.calibration.isTwoPointCalibrated) {
+                    "2-Point Calibrated · Offline Instrument"
+                } else {
+                    "Factory Zero · Tap Calibrate for 2-Point"
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -195,7 +192,7 @@ private fun OnboardingQuickTipCard(onDismiss: () -> Unit) {
                 )
                 Text(
                     text =
-                        "Use 2-Point Calibrate (flip 180°) on any flat surface, and Tare to compare relative slopes.",
+                    "Use 2-Point Calibrate (flip 180°) on any flat surface, and Tare to compare relative slopes.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     maxLines = 3,
@@ -218,10 +215,7 @@ private fun OnboardingQuickTipCard(onDismiss: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ModeSelectorRow(
-    selectedMode: LevelMode,
-    onSelect: (LevelMode) -> Unit,
-) {
+private fun ModeSelectorRow(selectedMode: LevelMode, onSelect: (LevelMode) -> Unit) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -265,11 +259,11 @@ private fun ReadoutAndVialCard(uiState: PlumbArcUiState) {
                     text = reading.formattedPrimary,
                     style = NumericReadoutStyle,
                     color =
-                        if (reading.detent.isLocked) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
+                    if (reading.detent.isLocked) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("primary_angle_readout"),
@@ -327,22 +321,22 @@ private fun DetentStatusColumn(uiState: PlumbArcUiState) {
             }
         Surface(
             color =
-                if (reading.detent.isLocked) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainerHigh
-                },
+            if (reading.detent.isLocked) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            },
             shape = MaterialTheme.shapes.small,
         ) {
             Text(
                 text = badgeText,
                 style = MaterialTheme.typography.labelMedium,
                 color =
-                    if (reading.detent.isLocked) {
-                        MaterialTheme.colorScheme.onPrimaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    },
+                if (reading.detent.isLocked) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp).testTag("detent_badge"),
@@ -362,10 +356,7 @@ private fun DetentStatusColumn(uiState: PlumbArcUiState) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun UnitSwitcherRow(
-    selectedUnit: SlopeUnit,
-    onSelect: (SlopeUnit) -> Unit,
-) {
+private fun UnitSwitcherRow(selectedUnit: SlopeUnit, onSelect: (SlopeUnit) -> Unit) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -458,10 +449,7 @@ private fun InstrumentControlsRow(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SimulationBenchCard(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun SimulationBenchCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     val roll = uiState.preferences.simulatedRollDeg
     val pitch = uiState.preferences.simulatedPitchDeg
     Card(

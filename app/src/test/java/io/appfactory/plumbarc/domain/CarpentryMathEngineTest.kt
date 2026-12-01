@@ -108,14 +108,14 @@ class CarpentryMathEngineTest {
             val response =
                 OfflineCarpentryAdvisor.advise(
                     request =
-                        AdvisorRequest(
-                            queryType = queryType,
-                            summaryContext = "90° corner, 108\" stair rise, 24\" ramp",
-                            userQuestion = "How do I check crown miter and roof slope?",
-                            miterResult = miter,
-                            stairResult = stair,
-                            rampResult = ramp,
-                        ),
+                    AdvisorRequest(
+                        queryType = queryType,
+                        summaryContext = "90° corner, 108\" stair rise, 24\" ramp",
+                        userQuestion = "How do I check crown miter and roof slope?",
+                        miterResult = miter,
+                        stairResult = stair,
+                        rampResult = ramp,
+                    ),
                     engineLabel = "Offline Test Engine",
                 )
             assertTrue(response.headline.isNotBlank())

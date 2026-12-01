@@ -1,8 +1,6 @@
 package io.appfactory.plumbarc.domain.model
 
-enum class AdvisorQueryType(
-    val label: String,
-) {
+enum class AdvisorQueryType(val label: String) {
     CROWN_MITER_SETUP("Crown & Miter Setup"),
     STAIR_CODE_AUDIT("Stair IRC Audit"),
     ADA_RAMP_AUDIT("ADA Ramp Audit"),

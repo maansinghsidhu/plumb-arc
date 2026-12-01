@@ -40,9 +40,7 @@ data class PlumbArcDependencies(
     val specSheetExporter: SpecSheetExporter,
 )
 
-class PlumbArcViewModel(
-    private val deps: PlumbArcDependencies,
-) : ViewModel() {
+class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
     private val preferencesRepository = deps.preferencesRepository
     private val entitlementRepository = deps.entitlementRepository
     private val accountAuthRepository = deps.accountAuthRepository
@@ -272,8 +270,8 @@ class PlumbArcViewModel(
             AdvisorRequest(
                 queryType = queryType,
                 summaryContext =
-                    "${current.miterResult.summary} | Stair: ${current.stairResult.riserCount} risers @ " +
-                        "${current.stairResult.pitchDeg}° | Ramp: 1:${current.rampResult.slopeRatio}",
+                "${current.miterResult.summary} | Stair: ${current.stairResult.riserCount} risers @ " +
+                    "${current.stairResult.pitchDeg}° | Ramp: 1:${current.rampResult.slopeRatio}",
                 userQuestion = current.advisorQuestion,
                 miterResult = current.miterResult,
                 stairResult = current.stairResult,
@@ -371,21 +369,19 @@ class PlumbArcViewModel(
     }
 
     companion object {
-        fun factory(container: AppContainer): ViewModelProvider.Factory =
-            object : ViewModelProvider.Factory {
-                @Suppress("UNCHECKED_CAST")
-                override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                    PlumbArcViewModel(
-                        PlumbArcDependencies(
-                            preferencesRepository = container.preferencesRepository,
-                            entitlementRepository = container.entitlementRepository,
-                            accountAuthRepository = container.accountAuthRepository,
-                            aiAdvisorRepository = container.aiAdvisorRepository,
-                            surfaceLogDao = container.surfaceLogDao,
-                            tiltSensorRepository = container.tiltSensorRepository,
-                            specSheetExporter = container.specSheetExporter,
-                        ),
-                    ) as T
-            }
+        fun factory(container: AppContainer): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = PlumbArcViewModel(
+                PlumbArcDependencies(
+                    preferencesRepository = container.preferencesRepository,
+                    entitlementRepository = container.entitlementRepository,
+                    accountAuthRepository = container.accountAuthRepository,
+                    aiAdvisorRepository = container.aiAdvisorRepository,
+                    surfaceLogDao = container.surfaceLogDao,
+                    tiltSensorRepository = container.tiltSensorRepository,
+                    specSheetExporter = container.specSheetExporter,
+                ),
+            ) as T
+        }
     }
 }

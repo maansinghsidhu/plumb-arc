@@ -13,9 +13,7 @@ import io.appfactory.plumbarc.platform.LocalPreviewEntitlementRepository
 import io.appfactory.plumbarc.platform.PlatformAccountAuthRepository
 import io.appfactory.plumbarc.platform.PlatformAiAdvisorRepository
 
-class AppContainer(
-    context: Context,
-) {
+class AppContainer(context: Context) {
     private val appContext = context.applicationContext
 
     val database: PlumbArcDatabase by lazy { PlumbArcDatabase.create(appContext) }
@@ -31,9 +29,8 @@ class AppContainer(
         @Volatile
         private var instance: AppContainer? = null
 
-        fun getInstance(context: Context): AppContainer =
-            instance ?: synchronized(this) {
-                instance ?: AppContainer(context).also { instance = it }
-            }
+        fun getInstance(context: Context): AppContainer = instance ?: synchronized(this) {
+            instance ?: AppContainer(context).also { instance = it }
+        }
     }
 }

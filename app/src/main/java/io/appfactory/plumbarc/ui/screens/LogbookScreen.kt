@@ -50,21 +50,17 @@ private val SAVE_TAGS = listOf("Roof", "Stairs", "Trim", "Deck", "General")
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun LogbookScreen(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun LogbookScreen(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit, modifier: Modifier = Modifier) {
     var titleInput by rememberSaveable { mutableStateOf("") }
     var notesInput by rememberSaveable { mutableStateOf("") }
     var chosenTag by rememberSaveable { mutableStateOf("Roof") }
 
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
@@ -78,8 +74,8 @@ fun LogbookScreen(
             ProFeatureGateCard(
                 title = "Unlock Room Logbook & Spec Sheet Export",
                 description =
-                    "Enable Pro Preview to log calibrated surface measurements by room/project tag, compare " +
-                        "angle deltas, and export printable PDF/PNG jobsite spec sheets.",
+                "Enable Pro Preview to log calibrated surface measurements by room/project tag, compare " +
+                    "angle deltas, and export printable PDF/PNG jobsite spec sheets.",
                 buttonTag = "logbook_unlock_pro_btn",
                 onEnablePro = { onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO)) },
             )
@@ -138,7 +134,7 @@ private fun LogbookEmptyCard() {
             Text("No logged surface angles yet", style = MaterialTheme.typography.titleMedium)
             Text(
                 text =
-                    "Capture your first surface reading above to track roof pitches, stairs, and delta checks.",
+                "Capture your first surface reading above to track roof pitches, stairs, and delta checks.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -246,11 +242,7 @@ private fun SaveReadingFormCard(
 }
 
 @Composable
-private fun LogEntryCard(
-    entry: SurfaceLogEntity,
-    deltaFromLatest: Double,
-    onDelete: () -> Unit,
-) {
+private fun LogEntryCard(entry: SurfaceLogEntity, deltaFromLatest: Double, onDelete: () -> Unit) {
     val unit = runCatching { SlopeUnit.valueOf(entry.unitName) }.getOrDefault(SlopeUnit.DEGREES)
     val primary = SlopeMathEngine.formatReading(entry.activeAngleDeg, unit)
     Card(
@@ -270,14 +262,14 @@ private fun LogEntryCard(
                 )
                 Text(
                     text =
-                        String.format(
-                            Locale.US,
-                            "%s (Roll %.1f° · Pitch %.1f° · Δ %.1f°)",
-                            primary,
-                            entry.rollDeg,
-                            entry.pitchDeg,
-                            deltaFromLatest,
-                        ),
+                    String.format(
+                        Locale.US,
+                        "%s (Roll %.1f° · Pitch %.1f° · Δ %.1f°)",
+                        primary,
+                        entry.rollDeg,
+                        entry.pitchDeg,
+                        deltaFromLatest,
+                    ),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,

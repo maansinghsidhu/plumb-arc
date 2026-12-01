@@ -24,18 +24,13 @@ object SlopeMathEngine {
     private const val DEFAULT_DETENT_TOLERANCE_DEG = 0.3
     private val CARDINAL_DETENTS = listOf(-90, -45, 0, 45, 90)
 
-    fun sanitizeAngle(angleDeg: Double): Double =
-        if (angleDeg.isNaN() || angleDeg.isInfinite()) {
-            0.0
-        } else {
-            angleDeg.coerceIn(-180.0, 180.0)
-        }
+    fun sanitizeAngle(angleDeg: Double): Double = if (angleDeg.isNaN() || angleDeg.isInfinite()) {
+        0.0
+    } else {
+        angleDeg.coerceIn(-180.0, 180.0)
+    }
 
-    fun applyLowPassFilter(
-        previous: TiltSample,
-        current: TiltSample,
-        alpha: Double = 0.22,
-    ): TiltSample {
+    fun applyLowPassFilter(previous: TiltSample, current: TiltSample, alpha: Double = 0.22): TiltSample {
         val clampedAlpha = alpha.coerceIn(0.05, 1.0)
         val filteredRoll = previous.rollDeg + clampedAlpha * (sanitizeAngle(current.rollDeg) - previous.rollDeg)
         val filteredPitch = previous.pitchDeg + clampedAlpha * (sanitizeAngle(current.pitchDeg) - previous.pitchDeg)
@@ -51,10 +46,7 @@ object SlopeMathEngine {
      * exact same surface for orientation B. Averaging A and B cancels the surface slope and
      * isolates the true zero bias of the accelerometer/IMU.
      */
-    fun computeTwoPointCalibration(
-        firstReading: TiltSample,
-        reversedReading: TiltSample,
-    ): CalibrationOffset {
+    fun computeTwoPointCalibration(firstReading: TiltSample, reversedReading: TiltSample): CalibrationOffset {
         val rollOffset = (sanitizeAngle(firstReading.rollDeg) + sanitizeAngle(reversedReading.rollDeg)) / 2.0
         val pitchOffset = (sanitizeAngle(firstReading.pitchDeg) + sanitizeAngle(reversedReading.pitchDeg)) / 2.0
         return CalibrationOffset(
@@ -64,28 +56,19 @@ object SlopeMathEngine {
         )
     }
 
-    fun computeSinglePointCalibration(sample: TiltSample): CalibrationOffset =
-        CalibrationOffset(
-            rollOffsetDeg = sanitizeAngle(sample.rollDeg),
-            pitchOffsetDeg = sanitizeAngle(sample.pitchDeg),
-            isTwoPointCalibrated = false,
-        )
+    fun computeSinglePointCalibration(sample: TiltSample): CalibrationOffset = CalibrationOffset(
+        rollOffsetDeg = sanitizeAngle(sample.rollDeg),
+        pitchOffsetDeg = sanitizeAngle(sample.pitchDeg),
+        isTwoPointCalibrated = false,
+    )
 
-    fun activeAngleForMode(
-        mode: LevelMode,
-        rollDeg: Double,
-        pitchDeg: Double,
-    ): Double =
-        when (mode) {
-            LevelMode.HORIZONTAL -> rollDeg
-            LevelMode.VERTICAL -> pitchDeg
-            LevelMode.BULLSEYE -> min(90.0, hypot(rollDeg, pitchDeg))
-        }
+    fun activeAngleForMode(mode: LevelMode, rollDeg: Double, pitchDeg: Double): Double = when (mode) {
+        LevelMode.HORIZONTAL -> rollDeg
+        LevelMode.VERTICAL -> pitchDeg
+        LevelMode.BULLSEYE -> min(90.0, hypot(rollDeg, pitchDeg))
+    }
 
-    fun convertDegreesToUnit(
-        angleDeg: Double,
-        unit: SlopeUnit,
-    ): Double {
+    fun convertDegreesToUnit(angleDeg: Double, unit: SlopeUnit): Double {
         val safeAngle = sanitizeAngle(angleDeg)
         val clampedForTan = safeAngle.coerceIn(-MAX_TAN_ANGLE_DEG, MAX_TAN_ANGLE_DEG)
         val radians = clampedForTan * PI / 180.0
@@ -98,10 +81,7 @@ object SlopeMathEngine {
         }
     }
 
-    fun formatReading(
-        angleDeg: Double,
-        unit: SlopeUnit,
-    ): String {
+    fun formatReading(angleDeg: Double, unit: SlopeUnit): String {
         val value = convertDegreesToUnit(angleDeg, unit)
         val normalized = if (abs(value) < 0.05) 0.0 else value
         return when (unit) {
@@ -120,10 +100,7 @@ object SlopeMathEngine {
         return "$deg · $pct · $pitch · $mm"
     }
 
-    fun detectDetent(
-        angleDeg: Double,
-        toleranceDeg: Double = DEFAULT_DETENT_TOLERANCE_DEG,
-    ): DetentState {
+    fun detectDetent(angleDeg: Double, toleranceDeg: Double = DEFAULT_DETENT_TOLERANCE_DEG): DetentState {
         val safe = sanitizeAngle(angleDeg)
         val nearest = CARDINAL_DETENTS.minByOrNull { abs(safe - it) } ?: 0
         val delta = safe - nearest

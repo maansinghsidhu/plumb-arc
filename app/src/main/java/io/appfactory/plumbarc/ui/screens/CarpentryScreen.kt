@@ -46,17 +46,13 @@ import java.util.Locale
 import kotlin.math.abs
 
 @Composable
-fun CarpentryScreen(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun CarpentryScreen(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text(
@@ -70,8 +66,8 @@ fun CarpentryScreen(
             ProFeatureGateCard(
                 title = "Unlock Miter, Stair & AI Troubleshooter",
                 description =
-                    "Enable Pro Preview (free local toggle, zero billing) to calculate compound crown-molding " +
-                        "cuts, IRC stair stringers, ADA ramps, and run the AI Carpentry Troubleshooter.",
+                "Enable Pro Preview (free local toggle, zero billing) to calculate compound crown-molding " +
+                    "cuts, IRC stair stringers, ADA ramps, and run the AI Carpentry Troubleshooter.",
                 buttonTag = "btn_unlock_pro_preview",
                 onEnablePro = { onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO)) },
             )
@@ -132,10 +128,7 @@ fun ProFeatureGateCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun MiterCalculatorCard(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun MiterCalculatorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     val input = uiState.miterInput
     val result = uiState.miterResult
     Card(
@@ -199,10 +192,7 @@ private fun MiterCalculatorCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun MiterAngleControls(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun MiterAngleControls(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     val input = uiState.miterInput
     Text(
         text = String.format(Locale.US, "Wall Corner Angle: %.1f°", input.wallCornerDeg),
@@ -244,10 +234,7 @@ private fun MiterAngleControls(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StairAndRampCard(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun StairAndRampCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = Modifier.fillMaxWidth().testTag("stair_ramp_card"),
@@ -284,35 +271,32 @@ private fun StairAndRampCard(
 }
 
 @Composable
-private fun StairLayoutSection(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun StairLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     val stair = uiState.stairResult
     StairRampDiagramCanvas(stairResult = stair, rampResult = null)
     Text(
         text =
-            String.format(
-                Locale.US,
-                "%d Risers @ %.2f\" · %d Treads @ %.1f\" · Stringer %.1f\"",
-                stair.riserCount,
-                stair.actualRiserIn,
-                stair.treadCount,
-                stair.treadRunIn,
-                stair.stringerLengthIn,
-            ),
+        String.format(
+            Locale.US,
+            "%d Risers @ %.2f\" · %d Treads @ %.1f\" · Stringer %.1f\"",
+            stair.riserCount,
+            stair.actualRiserIn,
+            stair.treadCount,
+            stair.treadRunIn,
+            stair.stringerLengthIn,
+        ),
         style = MaterialTheme.typography.labelLarge,
         color = if (stair.isIrcCompliant) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
     )
     Text(
         text =
-            String.format(
-                Locale.US,
-                "Pitch %.1f° · Plumb %.1f° · Heel %.1f°",
-                stair.pitchDeg,
-                stair.plumbCutDeg,
-                stair.heelCutDeg,
-            ),
+        String.format(
+            Locale.US,
+            "Pitch %.1f° · Plumb %.1f° · Heel %.1f°",
+            stair.pitchDeg,
+            stair.plumbCutDeg,
+            stair.heelCutDeg,
+        ),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -340,23 +324,20 @@ private fun StairLayoutSection(
 }
 
 @Composable
-private fun RampLayoutSection(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun RampLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     val ramp = uiState.rampResult
     StairRampDiagramCanvas(stairResult = null, rampResult = ramp)
     Text(
         text =
-            String.format(
-                Locale.US,
-                "1:%.1f (%.2f%% / %.1f°) · Run %.1f\" · Landings: %d",
-                ramp.slopeRatio,
-                ramp.slopePercent,
-                ramp.slopeDeg,
-                ramp.totalRunIn,
-                ramp.landingsRequired,
-            ),
+        String.format(
+            Locale.US,
+            "1:%.1f (%.2f%% / %.1f°) · Run %.1f\" · Landings: %d",
+            ramp.slopeRatio,
+            ramp.slopePercent,
+            ramp.slopeDeg,
+            ramp.totalRunIn,
+            ramp.landingsRequired,
+        ),
         style = MaterialTheme.typography.labelLarge,
         color = if (ramp.isAdaCompliant) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
     )
@@ -385,10 +366,7 @@ private fun RampLayoutSection(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AiAdvisorCard(
-    uiState: PlumbArcUiState,
-    onAction: (PlumbArcAction) -> Unit,
-) {
+private fun AiAdvisorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         modifier = Modifier.fillMaxWidth(),
