@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="spirit_level"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_level"
+        android:shortcutShortLabel="@string/shortcut_level_short"
+        android:shortcutLongLabel="@string/shortcut_level_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.plumbarc"
+            android:targetClass="io.appfactory.plumbarc.MainActivity"
+            android:data="plumbarc://level" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="roof_pitch"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_level"
+        android:shortcutShortLabel="@string/shortcut_pitch_short"
+        android:shortcutLongLabel="@string/shortcut_pitch_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.plumbarc"
+            android:targetClass="io.appfactory.plumbarc.MainActivity"
+            android:data="plumbarc://level?unit=pitch" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="miter_calc"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_level"
+        android:shortcutShortLabel="@string/shortcut_miter_short"
+        android:shortcutLongLabel="@string/shortcut_miter_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.plumbarc"
+            android:targetClass="io.appfactory.plumbarc.MainActivity"
+            android:data="plumbarc://carpentry" />
+    </shortcut>
+</shortcuts>

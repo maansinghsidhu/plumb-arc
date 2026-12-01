@@ -1,8 +1,14 @@
-PlumbArc is an open-source, offline-first Android app built for speed, clarity, and privacy.
+PlumbArc is a professional-grade digital bubble level, inclinometer, roof pitch finder, and miter saw calculator built for carpenters, builders, woodworkers, and DIY enthusiasts. 
 
-Features:
-- Works 100% offline with zero account required
-- Zero ads, zero analytics, zero tracking
-- Modern Material 3 design with dark mode
+Whether you are leveling appliances, hanging shelves, framing walls, calculating roof pitches, or cutting intricate crown molding, PlumbArc provides sub-degree precision and instantaneous haptic feedback in a clean, modern Material 3 interface.
 
-Open source under an OSI-approved license.
+KEY FEATURES:
+- Precision Spirit Level: Both horizontal vial, vertical plumb vial, and 360-degree bullseye surface level.
+- Inclinometer & Slope Meter: Measure precise angles in degrees, slope percentage, rise-over-run (in/ft), and mm/m.
+- Roof Pitch & Stair Calculator: Instant roof slope ratios, rafter lengths, and stair stringer angle calculations.
+- Miter Saw & Crown Angles: Precise compound miter saw settings for trim work and tight joints.
+- Surface Logbook: Save, tag, and organize leveling measurements locally using robust Room persistence.
+- Glance Widgets & Quick Tiles: Access instant bubble levels right from your home screen or quick settings.
+
+PRIVACY & FOSS GUARANTEE:
+PlumbArc is proudly open-source. The FOSS build contains zero ads, zero trackers, and requests zero internet permissions. Your measurements and calibration data remain 100% private on your device.
