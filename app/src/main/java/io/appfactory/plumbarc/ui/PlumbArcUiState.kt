@@ -57,9 +57,13 @@ data class PlumbArcUiState(
 }
 
 sealed interface PlumbArcAction {
-    data class SelectMode(val mode: LevelMode) : PlumbArcAction
+    data class SelectMode(
+        val mode: LevelMode,
+    ) : PlumbArcAction
 
-    data class SelectUnit(val unit: SlopeUnit) : PlumbArcAction
+    data class SelectUnit(
+        val unit: SlopeUnit,
+    ) : PlumbArcAction
 
     data object ToggleHold : PlumbArcAction
 
@@ -71,51 +75,96 @@ sealed interface PlumbArcAction {
 
     data object DismissOnboarding : PlumbArcAction
 
-    data class SetSimulationMode(val enabled: Boolean) : PlumbArcAction
+    data class SetSimulationMode(
+        val enabled: Boolean,
+    ) : PlumbArcAction
 
-    data class SetSimulatedAngles(val rollDeg: Double, val pitchDeg: Double) : PlumbArcAction
+    data class SetSimulatedAngles(
+        val rollDeg: Double,
+        val pitchDeg: Double,
+    ) : PlumbArcAction
 
-    data class SetHapticDetents(val enabled: Boolean) : PlumbArcAction
+    data class SetHapticDetents(
+        val enabled: Boolean,
+    ) : PlumbArcAction
 
-    data class SetAudioTone(val enabled: Boolean) : PlumbArcAction
+    data class SetAudioTone(
+        val enabled: Boolean,
+    ) : PlumbArcAction
 
-    data class SetThemeMode(val mode: ThemeMode) : PlumbArcAction
+    data class SetThemeMode(
+        val mode: ThemeMode,
+    ) : PlumbArcAction
 
-    data class SetDynamicColor(val enabled: Boolean) : PlumbArcAction
+    data class SetDynamicColor(
+        val enabled: Boolean,
+    ) : PlumbArcAction
 
-    data class SetPreviewTier(val tier: AppTier) : PlumbArcAction
+    data class SetPreviewTier(
+        val tier: AppTier,
+    ) : PlumbArcAction
 
-    data class SetMiterMode(val mode: MiterMode) : PlumbArcAction
+    data class SetMiterMode(
+        val mode: MiterMode,
+    ) : PlumbArcAction
 
-    data class UpdateWallCorner(val deg: Double) : PlumbArcAction
+    data class UpdateWallCorner(
+        val deg: Double,
+    ) : PlumbArcAction
 
-    data class UpdateSpringAngle(val deg: Double) : PlumbArcAction
+    data class UpdateSpringAngle(
+        val deg: Double,
+    ) : PlumbArcAction
 
-    data class SetStairRampMode(val mode: StairRampMode) : PlumbArcAction
+    data class SetStairRampMode(
+        val mode: StairRampMode,
+    ) : PlumbArcAction
 
-    data class UpdateStairRise(val inches: Double) : PlumbArcAction
+    data class UpdateStairRise(
+        val inches: Double,
+    ) : PlumbArcAction
 
-    data class UpdateStairTread(val inches: Double) : PlumbArcAction
+    data class UpdateStairTread(
+        val inches: Double,
+    ) : PlumbArcAction
 
-    data class UpdateRampRise(val inches: Double) : PlumbArcAction
+    data class UpdateRampRise(
+        val inches: Double,
+    ) : PlumbArcAction
 
-    data class UpdateRampRatio(val ratio: Double) : PlumbArcAction
+    data class UpdateRampRatio(
+        val ratio: Double,
+    ) : PlumbArcAction
 
-    data class UpdateAdvisorQuestion(val text: String) : PlumbArcAction
+    data class UpdateAdvisorQuestion(
+        val text: String,
+    ) : PlumbArcAction
 
-    data class RunAiAdvisor(val queryType: AdvisorQueryType) : PlumbArcAction
+    data class RunAiAdvisor(
+        val queryType: AdvisorQueryType,
+    ) : PlumbArcAction
 
-    data class SaveCurrentReading(val title: String, val projectTag: String, val notes: String) : PlumbArcAction
+    data class SaveCurrentReading(
+        val title: String,
+        val projectTag: String,
+        val notes: String,
+    ) : PlumbArcAction
 
-    data class DeleteLog(val id: Long) : PlumbArcAction
+    data class DeleteLog(
+        val id: Long,
+    ) : PlumbArcAction
 
-    data class SelectLogTag(val tag: String) : PlumbArcAction
+    data class SelectLogTag(
+        val tag: String,
+    ) : PlumbArcAction
 
     data object ExportPdf : PlumbArcAction
 
     data object ExportPng : PlumbArcAction
 
-    data class SignIn(val activity: Activity?) : PlumbArcAction
+    data class SignIn(
+        val activity: Activity?,
+    ) : PlumbArcAction
 
     data object SignOut : PlumbArcAction
 

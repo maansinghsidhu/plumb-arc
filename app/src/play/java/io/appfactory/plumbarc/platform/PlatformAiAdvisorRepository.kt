@@ -44,7 +44,12 @@ class PlatformAiAdvisorRepository(
                     .ai(backend = GenerativeBackend.googleAI())
                     .generativeModel(modelName = GEMINI_MODEL_NAME)
             val prompt = buildPrompt(request)
-            val responseText = model.generateContent(prompt).text?.trim().orEmpty()
+            val responseText =
+                model
+                    .generateContent(prompt)
+                    .text
+                    ?.trim()
+                    .orEmpty()
             if (responseText.isBlank()) {
                 fallback
             } else {
@@ -82,8 +87,13 @@ class PlatformAiAdvisorRepository(
         val steps =
             lines
                 .filter { it.startsWith("STEP:", ignoreCase = true) || it.startsWith("-") }
-                .map { it.removePrefix("STEP:").removePrefix("step:").removePrefix("-").trim() }
-                .filter { it.isNotEmpty() }
+                .map {
+                    it
+                        .removePrefix("STEP:")
+                        .removePrefix("step:")
+                        .removePrefix("-")
+                        .trim()
+                }.filter { it.isNotEmpty() }
                 .ifEmpty { listOf(text.take(400)) }
         val warnings =
             lines

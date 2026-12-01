@@ -77,6 +77,7 @@ class PlumbArcViewModel(
             val tier = values[2] as io.appfactory.plumbarc.platform.AppTier
             val source = values[3] as io.appfactory.plumbarc.platform.EntitlementSource
             val account = values[4] as io.appfactory.plumbarc.platform.AccountState
+
             @Suppress("UNCHECKED_CAST")
             val logs = values[5] as List<SurfaceLogEntity>
             val state = values[6] as PlumbArcUiState

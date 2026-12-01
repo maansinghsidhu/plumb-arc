@@ -218,7 +218,7 @@ private fun MiterAngleControls(
         listOf(88.5, 90.0, 120.0, 135.0).forEach { corner ->
             AssistChip(
                 onClick = { onAction(PlumbArcAction.UpdateWallCorner(corner)) },
-                label = { Text("${corner}°") },
+                label = { Text("$corner°") },
                 modifier = Modifier.testTag("corner_preset_${corner.toInt()}"),
             )
         }
@@ -453,9 +453,7 @@ private fun AiAdvisorCard(
 }
 
 @Composable
-private fun AiAdvisorResponseCard(
-    response: io.appfactory.plumbarc.domain.model.AdvisorResponse,
-) {
+private fun AiAdvisorResponseCard(response: io.appfactory.plumbarc.domain.model.AdvisorResponse) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
         shape = MaterialTheme.shapes.medium,

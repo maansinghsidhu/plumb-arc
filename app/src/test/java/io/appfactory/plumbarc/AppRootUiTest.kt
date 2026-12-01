@@ -20,8 +20,6 @@ import io.appfactory.plumbarc.platform.PlatformAiAdvisorRepository
 import io.appfactory.plumbarc.ui.AppRoot
 import io.appfactory.plumbarc.ui.PlumbArcDependencies
 import io.appfactory.plumbarc.ui.PlumbArcViewModel
-import java.io.File
-import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -32,6 +30,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import java.io.File
+import java.nio.file.Files
 
 @RunWith(RobolectricTestRunner::class)
 class AppRootUiTest {
