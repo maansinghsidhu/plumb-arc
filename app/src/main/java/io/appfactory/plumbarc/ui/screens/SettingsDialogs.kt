@@ -22,8 +22,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -31,10 +34,12 @@ import androidx.compose.ui.unit.dp
 import io.appfactory.plumbarc.platform.AuthProviderType
 import io.appfactory.plumbarc.platform.DeleteAccountResult
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Log Out of Cloud Sync?") },
         text = {
             Text(
@@ -55,10 +60,12 @@ fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit)
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onContinueToFinalConfirm: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Delete Cloud Account?") },
         text = {
             Text(
@@ -84,10 +91,12 @@ fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onContinueT
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DeleteAccountFinalConfirmDialog(isLoading: Boolean, onDismiss: () -> Unit, onConfirmDelete: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Confirm Permanent Deletion") },
         text = {
             Text(
@@ -113,6 +122,7 @@ fun DeleteAccountFinalConfirmDialog(isLoading: Boolean, onDismiss: () -> Unit, o
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DeleteAccountReauthDialog(
     requirement: DeleteAccountResult.RequiresRecentLogin,
@@ -129,6 +139,7 @@ fun DeleteAccountReauthDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Verify Your Sign-In") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -189,10 +200,12 @@ fun DeleteAccountReauthDialog(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ClearCacheConfirmDialog(onDismiss: () -> Unit, onConfirmClear: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Clear Export Cache?") },
         text = {
             Text(
