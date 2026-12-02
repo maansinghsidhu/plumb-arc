@@ -26,7 +26,7 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
         if (!isCloudAiAvailable) {
             return OfflineCarpentryAdvisor.advise(
                 request = request,
-                engineLabel = "Local Preview Heuristic (Provision Firebase for Gemini)",
+                engineLabel = "Local Workshop Heuristic (Offline)",
             )
         }
 

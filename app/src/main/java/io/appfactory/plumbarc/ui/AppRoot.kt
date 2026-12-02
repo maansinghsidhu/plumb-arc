@@ -1,5 +1,10 @@
 package io.appfactory.plumbarc.ui
 
+import android.content.Context
+import android.content.Intent
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,10 +14,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -23,6 +31,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -32,13 +41,17 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.appfactory.plumbarc.AppContainer
+import io.appfactory.plumbarc.data.export.SpecSheetExportResult
 import io.appfactory.plumbarc.data.preferences.ThemeMode
 import io.appfactory.plumbarc.domain.model.SlopeUnit
+import io.appfactory.plumbarc.ui.screens.AuthScreen
 import io.appfactory.plumbarc.ui.screens.CarpentryScreen
 import io.appfactory.plumbarc.ui.screens.LevelScreen
 import io.appfactory.plumbarc.ui.screens.LogbookScreen
 import io.appfactory.plumbarc.ui.screens.SettingsScreen
+import io.appfactory.plumbarc.ui.screens.SubscriptionScreen
 import io.appfactory.plumbarc.ui.theme.PlumbArcTheme
+import android.graphics.Color as AndroidColor
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -51,27 +64,20 @@ fun AppRoot(
             factory = PlumbArcViewModel.factory(AppContainer.getInstance(LocalContext.current)),
         ),
 ) {
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    LaunchedEffect(initialUnit) {
-        if (initialUnit != null) {
-            viewModel.onAction(PlumbArcAction.SelectUnit(initialUnit))
-        }
-    }
-    LaunchedEffect(initialRoute) {
-        if (initialRoute != PlumbArcDestination.LEVEL.route) {
-            navController.navigate(initialRoute) { launchSingleTop = true }
-        }
-    }
-    LaunchedEffect(uiState.statusMessage) {
-        val message = uiState.statusMessage
-        if (message != null) {
-            snackbarHostState.showSnackbar(message)
-            viewModel.onAction(PlumbArcAction.ClearStatusMessage)
-        }
-    }
+    AppRootEffects(
+        context = context,
+        initialRoute = initialRoute,
+        initialUnit = initialUnit,
+        uiState = uiState,
+        navController = navController,
+        snackbarHostState = snackbarHostState,
+        onAction = viewModel::onAction,
+    )
 
     val darkTheme =
         when (uiState.preferences.themeMode) {
@@ -80,26 +86,116 @@ fun AppRoot(
             ThemeMode.DARK -> true
         }
 
+    SyncSystemBarsWithTheme(context = context, darkTheme = darkTheme)
+
     PlumbArcTheme(
         darkTheme = darkTheme,
         dynamicColor = uiState.preferences.dynamicColorEnabled,
     ) {
         val backStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = backStackEntry?.destination?.route ?: PlumbArcDestination.LEVEL.route
+        val showBottomBar =
+            currentRoute != PlumbArcRoutes.AUTH && currentRoute != PlumbArcRoutes.SUBSCRIPTION
 
         Scaffold(
             modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
             contentWindowInsets = WindowInsets.safeDrawing,
             snackbarHost = { SnackbarHost(snackbarHostState) },
-            bottomBar = { PlumbArcBottomBar(currentRoute = currentRoute, navController = navController) },
+            bottomBar = {
+                if (showBottomBar) {
+                    PlumbArcBottomBar(currentRoute = currentRoute, navController = navController)
+                }
+            },
         ) { innerPadding ->
             PlumbArcNavHost(
                 navController = navController,
                 uiState = uiState,
                 onAction = viewModel::onAction,
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
+                modifier =
+                if (showBottomBar) {
+                    Modifier.fillMaxSize().padding(innerPadding)
+                } else {
+                    Modifier.fillMaxSize()
+                },
             )
         }
+    }
+}
+
+@Composable
+private fun AppRootEffects(
+    context: Context,
+    initialRoute: String,
+    initialUnit: SlopeUnit?,
+    uiState: PlumbArcUiState,
+    navController: NavHostController,
+    snackbarHostState: SnackbarHostState,
+    onAction: (PlumbArcAction) -> Unit,
+) {
+    LaunchedEffect(initialUnit) {
+        if (initialUnit != null) {
+            onAction(PlumbArcAction.SelectUnit(initialUnit))
+        }
+    }
+    LaunchedEffect(initialRoute) {
+        if (initialRoute != PlumbArcDestination.LEVEL.route) {
+            navController.navigate(initialRoute) { launchSingleTop = true }
+        }
+    }
+    LaunchedEffect(uiState.statusMessage, uiState.latestExportResult) {
+        val message = uiState.statusMessage ?: return@LaunchedEffect
+        val exportResult = uiState.latestExportResult
+        val result =
+            snackbarHostState.showSnackbar(
+                message = message,
+                actionLabel = if (exportResult != null) "Share" else null,
+                duration = SnackbarDuration.Short,
+            )
+        if (result == SnackbarResult.ActionPerformed && exportResult != null) {
+            shareExportedFile(context, exportResult)
+        }
+        onAction(PlumbArcAction.ClearStatusMessage)
+        if (exportResult != null) {
+            onAction(PlumbArcAction.ClearLatestExport)
+        }
+    }
+}
+
+@Composable
+private fun SyncSystemBarsWithTheme(context: Context, darkTheme: Boolean) {
+    DisposableEffect(context, darkTheme) {
+        val activity = context as? ComponentActivity
+        activity?.enableEdgeToEdge(
+            statusBarStyle =
+            SystemBarStyle.auto(
+                AndroidColor.TRANSPARENT,
+                AndroidColor.TRANSPARENT,
+            ) { darkTheme },
+            navigationBarStyle =
+            SystemBarStyle.auto(
+                AndroidColor.argb(0xe6, 0xFF, 0xFF, 0xFF),
+                AndroidColor.argb(0x80, 0x1b, 0x1b, 0x1b),
+            ) { darkTheme },
+        )
+        onDispose {}
+    }
+}
+
+private fun shareExportedFile(context: Context, exported: SpecSheetExportResult) {
+    runCatching {
+        val uri =
+            FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                exported.file,
+            )
+        val shareIntent =
+            Intent(Intent.ACTION_SEND).apply {
+                type = exported.mimeType
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        context.startActivity(Intent.createChooser(shareIntent, "Share ${exported.file.name}"))
     }
 }
 
@@ -146,13 +242,42 @@ private fun PlumbArcNavHost(
             )
         }
         composable(PlumbArcDestination.CARPENTRY.route) {
-            CarpentryScreen(uiState = uiState, onAction = onAction)
+            CarpentryScreen(
+                uiState = uiState,
+                onAction = onAction,
+                onOpenPlans = { navController.navigate(PlumbArcRoutes.SUBSCRIPTION) { launchSingleTop = true } },
+            )
         }
         composable(PlumbArcDestination.LOGBOOK.route) {
-            LogbookScreen(uiState = uiState, onAction = onAction)
+            LogbookScreen(
+                uiState = uiState,
+                onAction = onAction,
+                onOpenPlans = { navController.navigate(PlumbArcRoutes.SUBSCRIPTION) { launchSingleTop = true } },
+            )
         }
         composable(PlumbArcDestination.SETTINGS.route) {
-            SettingsScreen(uiState = uiState, onAction = onAction)
+            SettingsScreen(
+                uiState = uiState,
+                onAction = onAction,
+                onNavigateToAuth = { navController.navigate(PlumbArcRoutes.AUTH) { launchSingleTop = true } },
+                onNavigateToSubscription = {
+                    navController.navigate(PlumbArcRoutes.SUBSCRIPTION) { launchSingleTop = true }
+                },
+            )
+        }
+        composable(PlumbArcRoutes.AUTH) {
+            AuthScreen(
+                uiState = uiState,
+                onAction = onAction,
+                onNavigateBack = { navController.popBackStack() },
+            )
+        }
+        composable(PlumbArcRoutes.SUBSCRIPTION) {
+            SubscriptionScreen(
+                uiState = uiState,
+                onAction = onAction,
+                onNavigateBack = { navController.popBackStack() },
+            )
         }
     }
 }

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -50,7 +51,12 @@ private val SAVE_TAGS = listOf("Roof", "Stairs", "Trim", "Deck", "General")
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun LogbookScreen(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit, modifier: Modifier = Modifier) {
+fun LogbookScreen(
+    uiState: PlumbArcUiState,
+    onAction: (PlumbArcAction) -> Unit,
+    onOpenPlans: () -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
     var titleInput by rememberSaveable { mutableStateOf("") }
     var notesInput by rememberSaveable { mutableStateOf("") }
     var chosenTag by rememberSaveable { mutableStateOf("Roof") }
@@ -74,11 +80,13 @@ fun LogbookScreen(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit, 
             ProFeatureGateCard(
                 title = "Unlock Room Logbook & Spec Sheet Export",
                 description =
-                "Enable Pro Preview to log calibrated surface measurements by room/project tag, compare " +
+                "Preview PlumbArc Pro to log calibrated surface measurements by room/project tag, compare " +
                     "angle deltas, and export printable PDF/PNG jobsite spec sheets.",
                 buttonTag = "logbook_unlock_pro_btn",
                 onEnablePro = { onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO)) },
+                onComparePlans = onOpenPlans,
             )
+            Spacer(modifier = Modifier.height(8.dp))
             return@Column
         }
 
@@ -156,17 +164,17 @@ private fun ExportAndFilterSection(
     ) {
         FilledTonalButton(
             onClick = onExportPdf,
-            modifier = Modifier.weight(1f).testTag("btn_export_pdf"),
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_export_pdf"),
         ) {
             Icon(Icons.Default.PictureAsPdf, contentDescription = null)
-            Text(" Export PDF", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(" Export PDF", maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = onExportPng,
-            modifier = Modifier.weight(1f).testTag("btn_export_png"),
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_export_png"),
         ) {
             Icon(Icons.Default.Image, contentDescription = null)
-            Text(" Export PNG", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(" Export PNG", maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 
@@ -233,9 +241,9 @@ private fun SaveReadingFormCard(
             )
             Button(
                 onClick = onSave,
-                modifier = Modifier.fillMaxWidth().testTag("logbook_save_btn"),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("logbook_save_btn"),
             ) {
-                Text("Save Surface Angle", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("Save Surface Angle", maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -272,7 +280,7 @@ private fun LogEntryCard(entry: SurfaceLogEntity, deltaFromLatest: Double, onDel
                     ),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (entry.notes.isNotBlank()) {

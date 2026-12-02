@@ -1,6 +1,7 @@
 package io.appfactory.plumbarc.ui
 
 import android.app.Activity
+import io.appfactory.plumbarc.data.export.SpecSheetExportResult
 import io.appfactory.plumbarc.data.local.db.SurfaceLogEntity
 import io.appfactory.plumbarc.data.preferences.ThemeMode
 import io.appfactory.plumbarc.data.preferences.UserPreferences
@@ -20,6 +21,8 @@ import io.appfactory.plumbarc.domain.model.StairRampMode
 import io.appfactory.plumbarc.domain.model.StairResult
 import io.appfactory.plumbarc.platform.AccountState
 import io.appfactory.plumbarc.platform.AppTier
+import io.appfactory.plumbarc.platform.CloudSyncState
+import io.appfactory.plumbarc.platform.DeleteAccountResult
 import io.appfactory.plumbarc.platform.EntitlementSource
 
 data class PlumbArcUiState(
@@ -27,7 +30,16 @@ data class PlumbArcUiState(
     val reading: LevelReading = LevelReading(),
     val tier: AppTier = AppTier.FREE,
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
+    val isBillingLive: Boolean = false,
     val accountState: AccountState = AccountState.SignedOut,
+    val cloudSyncState: CloudSyncState = CloudSyncState(),
+    val supportsCloudAccount: Boolean = false,
+    val isFirebaseConfigured: Boolean = false,
+    val authLoading: Boolean = false,
+    val authError: String? = null,
+    val authInfoMessage: String? = null,
+    val authSucceededEvent: Boolean = false,
+    val deleteAccountReauthRequired: DeleteAccountResult.RequiresRecentLogin? = null,
     val hasHardwareSensor: Boolean = true,
     val calibrationStepPending: Boolean = false,
     val miterInput: MiterInput = MiterInput(),
@@ -42,6 +54,7 @@ data class PlumbArcUiState(
     val advisorQuestion: String = "",
     val logs: List<SurfaceLogEntity> = emptyList(),
     val selectedLogTag: String = "All",
+    val latestExportResult: SpecSheetExportResult? = null,
     val statusMessage: String? = null,
 ) {
     val isPro: Boolean
@@ -85,6 +98,8 @@ sealed interface PlumbArcAction {
 
     data class SetPreviewTier(val tier: AppTier) : PlumbArcAction
 
+    data object RefreshEntitlements : PlumbArcAction
+
     data class SetMiterMode(val mode: MiterMode) : PlumbArcAction
 
     data class UpdateWallCorner(val deg: Double) : PlumbArcAction
@@ -115,9 +130,36 @@ sealed interface PlumbArcAction {
 
     data object ExportPng : PlumbArcAction
 
+    data object ExportLocalBackup : PlumbArcAction
+
+    data object ClearExportCache : PlumbArcAction
+
+    data object ClearLatestExport : PlumbArcAction
+
     data class SignIn(val activity: Activity?) : PlumbArcAction
 
+    data class SignInWithEmail(val email: String, val password: String) : PlumbArcAction
+
+    data class CreateAccountWithEmail(val email: String, val password: String, val displayName: String) :
+        PlumbArcAction
+
+    data class SendPasswordReset(val email: String) : PlumbArcAction
+
+    data object ClearAuthMessages : PlumbArcAction
+
+    data object ConsumeAuthSuccessEvent : PlumbArcAction
+
+    data object SyncCloudNow : PlumbArcAction
+
     data object SignOut : PlumbArcAction
+
+    data object RequestDeleteAccount : PlumbArcAction
+
+    data class ReauthGoogleAndDelete(val activity: Activity?) : PlumbArcAction
+
+    data class ReauthPasswordAndDelete(val password: String) : PlumbArcAction
+
+    data object DismissDeleteAccountReauth : PlumbArcAction
 
     data object ClearStatusMessage : PlumbArcAction
 }

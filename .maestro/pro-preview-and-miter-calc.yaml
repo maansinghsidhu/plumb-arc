@@ -5,8 +5,23 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "nav_settings"
 - assertVisible: "Instrument Settings"
+- scrollUntilVisible:
+    element:
+      id: "dev_preview_section_toggle"
+    direction: DOWN
+- tapOn:
+    id: "dev_preview_section_toggle"
+- scroll
+- scrollUntilVisible:
+    element:
+      id: "pro_preview_switch"
+    direction: DOWN
 - tapOn:
     id: "pro_preview_switch"
+- scrollUntilVisible:
+    element:
+      id: "tier_status_label"
+    direction: DOWN
 - assertVisible: "Active tier: PRO.*"
 - tapOn:
     id: "nav_carpentry"

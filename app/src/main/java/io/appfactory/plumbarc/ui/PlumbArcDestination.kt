@@ -13,3 +13,8 @@ enum class PlumbArcDestination(val route: String, val label: String, val icon: I
     LOGBOOK("logbook", "Logbook", Icons.Default.Book, "nav_logbook"),
     SETTINGS("settings", "Settings", Icons.Default.Settings, "nav_settings"),
 }
+
+object PlumbArcRoutes {
+    const val AUTH = "auth"
+    const val SUBSCRIPTION = "subscription"
+}

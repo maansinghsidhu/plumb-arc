@@ -1,14 +1,17 @@
-PlumbArc is a professional-grade digital bubble level, inclinometer, roof pitch finder, and miter saw calculator built for carpenters, builders, woodworkers, and DIY enthusiasts. 
+PlumbArc is the ultimate precision carpenter, contractor, and DIY leveling toolkit for Android. Combining professional-grade measuring instruments with advanced calculation utilities, PlumbArc ensures your jobs are executed with absolute accuracy—whether you're hanging cabinets, framing a roof, laying out stairs, or inspecting ADA ramp slopes.
 
-Whether you are leveling appliances, hanging shelves, framing walls, calculating roof pitches, or cutting intricate crown molding, PlumbArc provides sub-degree precision and instantaneous haptic feedback in a clean, modern Material 3 interface.
+### Key Features & Precision Instruments
 
-KEY FEATURES:
-- Precision Spirit Level: Both horizontal vial, vertical plumb vial, and 360-degree bullseye surface level.
-- Inclinometer & Slope Meter: Measure precise angles in degrees, slope percentage, rise-over-run (in/ft), and mm/m.
-- Roof Pitch & Stair Calculator: Instant roof slope ratios, rafter lengths, and stair stringer angle calculations.
-- Miter Saw & Crown Angles: Precise compound miter saw settings for trim work and tight joints.
-- Surface Logbook: Save, tag, and organize leveling measurements locally using robust Room persistence.
-- Glance Widgets & Quick Tiles: Access instant bubble levels right from your home screen or quick settings.
+* **Precision 360° Bullseye & Linear Spirit Levels**: Horizontal & Vertical spirit levels with 0°/45°/90° haptic & audio detents, 2-Point Calibration for absolute surface correction, and Relative Tare for measuring offsets.
+* **Instant Multi-Unit Readouts**: Switch effortlessly between Degrees, % Grade, Roof Pitch (X:12 Rise-over-Run), and mm/m.
+* **Compound Miter & Crown-Molding Calculator**: Calculate exact bevel and miter angles for complex trim work with live cut-angle diagrams.
+* **IRC Stair Stringer & ADA Ramp Planner**: Plan compliant staircases and wheelchair ramps meeting International Residential Code (IRC) and ADA standards instantly.
+* **AI Carpentry Troubleshooter**: Built-in offline heuristics and troubleshooting guide (plus optional Gemini AI assistance in the Google Play build) for complex joinery, leveling errors, and framing questions.
+* **Jobsite Angle Logbook & Export**: Record measurements with notes and export professional printable PDF and PNG Spec Sheets directly from the jobsite.
+* **Android Superpowers**: Glance Home Screen Widget for quick access to level readings and Quick Settings Tile for instant launching.
 
-PRIVACY & FOSS GUARANTEE:
-PlumbArc is proudly open-source. The FOSS build contains zero ads, zero trackers, and requests zero internet permissions. Your measurements and calibration data remain 100% private on your device.
+### Privacy, Distribution & Tiers
+
+* **100% Open Source & Offline FOSS**: The FOSS build runs entirely offline with zero internet permissions, zero telemetry, and zero ads.
+* **Optional Cloud Backup**: The Google Play build offers optional encrypted cloud backup via Google or Email/Password, alongside local JSON backup export.
+* **Transparent Free & Pro Tiers**: Core leveling, units, calibration, and tare are completely free. Unlock Pro for compound miter & crown formulas, stair/ADA planners, AI troubleshooting, the jobsite angle logbook, and PDF/PNG Spec Sheet exports.
