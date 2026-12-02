@@ -1,66 +1,54 @@
-# PlumbArc: Bubble Level, Pitch & Angle Pro
+# PlumbArc 📐✨
 
-[![Google Play](https://img.shields.io/badge/Google%2520Play-Coming%2520Soon-blue)](https://play.google.com/store/apps/details?id=io.appfactory.plumbarc)
-[![F-Droid](https://img.shields.io/badge/F--Droid-Ready-green)](https://f-droid.org/)
-[![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Supported-orange)](https://apt.izzysoft.de/)
-[![GitHub Release](https://img.shields.io/github/v/release/maansinghsidhu/plumb-arc)](https://github.com/maansinghsidhu/plumb-arc/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%2B)-brightgreen.svg)]()
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.0%2B-purple.svg)]()
+[![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-blueviolet.svg)]()
 
-**PlumbArc** is a professional-grade, open-source bubble level, inclinometer, roof pitch finder, and miter saw calculator designed for carpenters, builders, DIYers, and engineers. Built with Jetpack Compose and Material 3, PlumbArc provides instant, sub-degree surface leveling and angle calculation without intrusive ads, telemetry, or cloud bloat.
+**PlumbArc** is the ultimate precision carpenter, contractor, and DIY leveling toolkit for Android. Built with Jetpack Compose and Material 3, PlumbArc combines professional-grade measuring instruments with advanced calculation utilities—ensuring your jobs are executed with absolute accuracy.
 
 ---
 
-## 📐 Key Features
+## 🚀 Key Features
 
-- **Precision Digital & Bullseye Spirit Level**: Real-time roll, pitch, and cross-axis calibration with acoustic and haptic leveling alerts.
-- **Inclinometer & Slope Meter**: Measure angles in degrees, percentages (`%`), rise-over-run (`in/ft`), and millimeters per meter (`mm/m`).
-- **Roof Pitch & Stair Stringer Calculator**: Instantly compute roof slopes, rafter lengths, and stair angle measurements.
-- **Miter Saw & Crown Molding Calculator**: Precise compound miter angles for seamless trim work and woodworking joints.
-- **Surface Logbook**: Save, tag, and export leveling and site measurements with local Room persistence.
-- **Glance Home Screen Widgets**: Quick-launch bubble levels and live inclinometer widgets right from your home screen.
+* **Precision 360° Bullseye & Linear Spirit Levels**: Horizontal & Vertical spirit levels featuring 0°/45°/90° haptic & audio detents, 2-Point Calibration for surface correction, and Relative Tare for offset measurements.
+* **Instant Multi-Unit Readouts**: Seamlessly switch between Degrees, % Grade, Roof Pitch (X:12 Rise-over-Run), and mm/m.
+* **Compound Miter & Crown-Molding Calculator**: Compute precise bevel and miter angles for intricate trim work backed by live cut-angle diagrams.
+* **IRC Stair Stringer & ADA Ramp Planner**: Plan code-compliant staircases and wheelchair ramps adhering to IRC and ADA standards.
+* **AI Carpentry Troubleshooter**: Instant offline heuristics and carpentry guides (with optional Gemini AI integration in the Google Play build).
+* **Jobsite Angle Logbook & PDF/PNG Export**: Record measurements, add notes, and generate professional printable PDF and PNG Spec Sheets.
+* **Android Superpowers**: Glance Home Screen Widget for quick leveling checks and a Quick Settings Tile for instant access.
 
 ---
 
 ## ⚖️ Free vs Pro Tier
 
-| Feature | Free Tier | Pro Tier (One-Time Unlock) |
+| Feature | Free Tier | Pro Tier |
 | :--- | :---: | :---: |
-| **Bubble Level & Inclinometer** | ✅ Full Access | ✅ Full Access |
-| **Basic Angle Units (Deg, %)** | ✅ Included | ✅ Included |
-| **Advanced Pitch & Rise/Run** | ❌ Locked | ✅ Included |
-| **Miter & Crown Molding Calc** | ❌ Locked | ✅ Included |
-| **Surface Logs & History Export** | ❌ 10 entries max | ✅ Unlimited & CSV/JSON Export |
-| **Glance Widgets & Quick Tiles** | ❌ Locked | ✅ Included |
-| **FOSS / Zero Trackers / Offline** | ✅ 100% | ✅ 100% |
+| Bullseye & Linear Spirit Levels | ✅ | ✅ |
+| Units (Degrees, %, Pitch, mm/m) | ✅ | ✅ |
+| 2-Point Calibration & Relative Tare | ✅ | ✅ |
+| Glance Widget & Quick Settings Tile | ✅ | ✅ |
+| Compound Miter & Crown-Molding Calc | ❌ | ✅ |
+| IRC Stair & ADA Ramp Planner | ❌ | ✅ |
+| AI Carpentry Troubleshooter | ❌ | ✅ |
+| Jobsite Angle Logbook | ❌ | ✅ |
+| PDF & PNG Spec Sheet Export | ❌ | ✅ |
+| Optional Cloud Backup (Play Build) | ✅ | ✅ |
+| Local JSON Backup Export | ✅ | ✅ |
+
+*Note: Both tiers can be tested instantly using the runtime Free ↔ Pro Preview switcher in Settings.*
 
 ---
 
-## 🔒 Privacy & FOSS Guarantee
+## 🔒 Privacy & FOSS Distribution
 
-- **Zero Ads, Zero Trackers**: PlumbArc contains zero third-party analytics, telemetry, or ad networks.
-- **No Internet Permission (`foss` flavor)**: The open-source F-Droid build operates completely offline with no network permissions requested or used.
-- **Local-First**: All your surface logs and calibration profiles stay strictly on your device in an encrypted Room database.
-
----
-
-## 🛠️ Building From Source
-
-Prerequisites: JDK 17, Android SDK (compileSdk 35).
-
-```bash
-# Clone repository
-git clone https://github.com/maansinghsidhu/plumb-arc.git
-cd plumb-arc
-
-# Assemble 100% FOSS Debug APK (zero Google Play services)
-./gradlew assembleFossDebug
-
-# Assemble Google Play Release AAB
-./gradlew assemblePlayRelease
-```
+PlumbArc is available in two distribution flavors:
+* **FOSS Flavor**: 100% open-source under the **Apache 2.0 License**, containing zero tracking, zero analytics, zero ads, and zero internet permissions. Runs entirely offline.
+* **Google Play Flavor**: Includes optional encrypted cloud backup (via Google sign-in or Email/Password) and optional AI-powered carpentry troubleshooting.
 
 ---
 
-## 📄 License
+## 📜 License
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for details.
+PlumbArc is open-source software licensed under the [Apache 2.0 License](LICENSE).

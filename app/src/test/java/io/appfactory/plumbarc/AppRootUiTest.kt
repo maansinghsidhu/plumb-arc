@@ -17,6 +17,7 @@ import io.appfactory.plumbarc.data.sensor.TiltSensorRepository
 import io.appfactory.plumbarc.platform.LocalPreviewEntitlementRepository
 import io.appfactory.plumbarc.platform.PlatformAccountAuthRepository
 import io.appfactory.plumbarc.platform.PlatformAiAdvisorRepository
+import io.appfactory.plumbarc.platform.PlatformCloudSyncRepository
 import io.appfactory.plumbarc.ui.AppRoot
 import io.appfactory.plumbarc.ui.PlumbArcDependencies
 import io.appfactory.plumbarc.ui.PlumbArcViewModel
@@ -93,6 +94,55 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("miter_result_card").performScrollTo().assertIsDisplayed()
     }
 
+    @Test
+    fun settingsScreenOpensSubscriptionAndActivatesProPreview() {
+        val harness = createIsolatedHarness()
+        composeRule.setContent {
+            AppRoot(viewModel = harness.viewModel)
+        }
+
+        composeRule.onNodeWithTag("nav_settings").performClick()
+        composeRule.onNodeWithTag("btn_open_subscription").performScrollTo().performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("subscription_status_card").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("subscription_status_card").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("plan_card_yearly").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("btn_subscription_upgrade").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_confirm_activate_preview").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_confirm_activate_preview").performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("PLUMBARC PRO ACTIVE").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("PLUMBARC PRO ACTIVE").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsScreenOpensAuthScreenAndContinuesOffline() {
+        val harness = createIsolatedHarness()
+        composeRule.setContent {
+            AppRoot(viewModel = harness.viewModel)
+        }
+
+        composeRule.onNodeWithTag("nav_settings").performClick()
+        composeRule.onNodeWithTag("btn_open_auth").performScrollTo().performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_auth_continue_offline").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_auth_continue_offline").performScrollTo().performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Instrument Settings").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Instrument Settings").assertIsDisplayed()
+    }
+
     private fun createIsolatedHarness(): TestHarness {
         val context = RuntimeEnvironment.getApplication()
         val tempDir = Files.createTempDirectory("plumbarc-ui-test").toFile()
@@ -116,6 +166,7 @@ class AppRootUiTest {
                     preferencesRepository = UserPreferencesRepository(prefsDataStore),
                     entitlementRepository = LocalPreviewEntitlementRepository(entitlementDataStore, dsScope),
                     accountAuthRepository = PlatformAccountAuthRepository(context),
+                    cloudSyncRepository = PlatformCloudSyncRepository(context),
                     aiAdvisorRepository = PlatformAiAdvisorRepository(context),
                     surfaceLogDao = database.surfaceLogDao(),
                     tiltSensorRepository = TiltSensorRepository(context),

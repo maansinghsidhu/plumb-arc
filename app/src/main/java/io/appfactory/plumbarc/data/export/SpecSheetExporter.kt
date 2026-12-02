@@ -8,17 +8,33 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import io.appfactory.plumbarc.data.local.db.SurfaceLogEntity
+import io.appfactory.plumbarc.data.preferences.UserPreferences
 import io.appfactory.plumbarc.domain.engine.SlopeMathEngine
 import io.appfactory.plumbarc.domain.model.MiterResult
 import io.appfactory.plumbarc.domain.model.SlopeUnit
 import io.appfactory.plumbarc.domain.model.StairResult
+import io.appfactory.plumbarc.platform.CloudBackupPayload
+import io.appfactory.plumbarc.platform.CloudSurfaceLogDto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
 
 data class SpecSheetExportResult(val file: File, val mimeType: String, val summary: String)
+
+@Serializable
+private data class LocalBackupEnvelope(
+    val payload: CloudBackupPayload,
+    val selectedUnit: String,
+    val levelMode: String,
+    val calRollOffsetDeg: Double,
+    val calPitchOffsetDeg: Double,
+    val calTwoPoint: Boolean,
+)
 
 /**
  * Generates printable Jobsite Angle & Stair Spec Sheets as PDF or PNG using Android's
@@ -70,6 +86,58 @@ class SpecSheetExporter(private val context: Context) {
                 summary = "Exported PNG spec sheet (${outFile.name}, ${logs.size} logged surfaces).",
             )
         }
+    }
+
+    suspend fun exportLocalBackupJson(
+        logs: List<SurfaceLogEntity>,
+        preferences: UserPreferences,
+    ): Result<SpecSheetExportResult> = withContext(Dispatchers.IO) {
+        runCatching {
+            val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
+            val outFile = File(exportDir, "plumbarc-backup-${System.currentTimeMillis()}.json")
+            val json = Json { prettyPrint = true }
+            val envelope =
+                LocalBackupEnvelope(
+                    payload =
+                    CloudBackupPayload(
+                        exportedAtEpochMs = System.currentTimeMillis(),
+                        logs =
+                        logs.map {
+                            CloudSurfaceLogDto(
+                                title = it.title,
+                                projectTag = it.projectTag,
+                                rollDeg = it.rollDeg,
+                                pitchDeg = it.pitchDeg,
+                                activeAngleDeg = it.activeAngleDeg,
+                                unitName = it.unitName,
+                                notes = it.notes,
+                                createdAtEpochMs = it.createdAtEpochMs,
+                            )
+                        },
+                    ),
+                    selectedUnit = preferences.selectedUnit.name,
+                    levelMode = preferences.levelMode.name,
+                    calRollOffsetDeg = preferences.calibration.rollOffsetDeg,
+                    calPitchOffsetDeg = preferences.calibration.pitchOffsetDeg,
+                    calTwoPoint = preferences.calibration.isTwoPointCalibrated,
+                )
+            outFile.writeText(json.encodeToString(envelope))
+            SpecSheetExportResult(
+                file = outFile,
+                mimeType = "application/json",
+                summary = "Exported local backup (${outFile.name}, ${logs.size} surface logs).",
+            )
+        }
+    }
+
+    suspend fun clearExportCache(): Int = withContext(Dispatchers.IO) {
+        val exportDir = File(context.cacheDir, "exports")
+        val files = exportDir.listFiles()?.toList().orEmpty()
+        var deleted = 0
+        files.forEach { file ->
+            if (file.delete()) deleted += 1
+        }
+        deleted
     }
 
     private fun drawSpecHeader(canvas: Canvas, width: Float) {

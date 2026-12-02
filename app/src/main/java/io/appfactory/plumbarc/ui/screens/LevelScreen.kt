@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -40,6 +41,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,7 +66,7 @@ fun LevelScreen(
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
-    var wasDetentLocked by remember { mutableStateOf(false) }
+    var wasDetentLocked by rememberSaveable { mutableStateOf(false) }
     val toneGenerator = remember { runCatching { ToneGenerator(AudioManager.STREAM_NOTIFICATION, 60) }.getOrNull() }
 
     DisposableEffect(Unit) {
@@ -397,7 +399,7 @@ private fun InstrumentControlsRow(
         ) {
             FilledTonalButton(
                 onClick = { onAction(PlumbArcAction.ToggleHold) },
-                modifier = Modifier.weight(1f).testTag("btn_hold"),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_hold"),
             ) {
                 Icon(
                     imageVector = if (uiState.reading.isHeld) Icons.Default.Lock else Icons.Default.LockOpen,
@@ -405,18 +407,18 @@ private fun InstrumentControlsRow(
                 )
                 Text(
                     text = if (uiState.reading.isHeld) " Held" else " Hold",
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
             FilledTonalButton(
                 onClick = { onAction(PlumbArcAction.ToggleTare) },
-                modifier = Modifier.weight(1f).testTag("btn_tare"),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_tare"),
             ) {
                 Icon(imageVector = Icons.Default.ExposureZero, contentDescription = null)
                 Text(
                     text = if (uiState.reading.isTareActive) " Clear Tare" else " Tare Zero",
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -427,23 +429,23 @@ private fun InstrumentControlsRow(
         ) {
             Button(
                 onClick = { onAction(PlumbArcAction.CaptureTwoPointCalibration) },
-                modifier = Modifier.weight(1f).testTag("btn_calibrate"),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_calibrate"),
             ) {
                 Icon(imageVector = Icons.Default.Tune, contentDescription = null)
                 Text(
                     text = if (uiState.calibrationStepPending) " Flip 180° (2/2)" else " Calibrate",
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
             OutlinedButton(
                 onClick = onQuickLog,
-                modifier = Modifier.weight(1f).testTag("btn_quick_log"),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_quick_log"),
             ) {
                 Icon(imageVector = Icons.Default.BookmarkAdd, contentDescription = null)
                 Text(
                     text = if (uiState.isPro) " Log Angle" else " Log (Pro)",
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

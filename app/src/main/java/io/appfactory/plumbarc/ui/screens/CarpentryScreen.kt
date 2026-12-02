@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -24,6 +25,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
@@ -46,7 +48,12 @@ import java.util.Locale
 import kotlin.math.abs
 
 @Composable
-fun CarpentryScreen(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit, modifier: Modifier = Modifier) {
+fun CarpentryScreen(
+    uiState: PlumbArcUiState,
+    onAction: (PlumbArcAction) -> Unit,
+    onOpenPlans: () -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier =
         modifier
@@ -66,11 +73,13 @@ fun CarpentryScreen(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit
             ProFeatureGateCard(
                 title = "Unlock Miter, Stair & AI Troubleshooter",
                 description =
-                "Enable Pro Preview (free local toggle, zero billing) to calculate compound crown-molding " +
-                    "cuts, IRC stair stringers, ADA ramps, and run the AI Carpentry Troubleshooter.",
+                "Preview PlumbArc Pro to calculate compound crown-molding cuts, IRC stair stringers, " +
+                    "ADA ramps, and run the AI Carpentry Troubleshooter.",
                 buttonTag = "btn_unlock_pro_preview",
                 onEnablePro = { onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO)) },
+                onComparePlans = onOpenPlans,
             )
+            Spacer(modifier = Modifier.height(8.dp))
             return@Column
         }
 
@@ -88,6 +97,7 @@ fun ProFeatureGateCard(
     buttonTag: String,
     onEnablePro: () -> Unit,
     modifier: Modifier = Modifier,
+    onComparePlans: (() -> Unit)? = null,
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
@@ -118,9 +128,17 @@ fun ProFeatureGateCard(
             )
             Button(
                 onClick = onEnablePro,
-                modifier = Modifier.fillMaxWidth().testTag(buttonTag),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(buttonTag),
             ) {
-                Text("Enable Pro Preview", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("Preview Pro Features", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            if (onComparePlans != null) {
+                OutlinedButton(
+                    onClick = onComparePlans,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${buttonTag}_plans"),
+                ) {
+                    Text("Compare Plans", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
     }
@@ -144,7 +162,7 @@ private fun MiterCalculatorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAct
                 Text(
                     text = "Miter & Crown-Molding Saw",
                     style = MaterialTheme.typography.titleLarge,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -246,7 +264,7 @@ private fun StairAndRampCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction
             Text(
                 text = "Stair Stringer & ADA Ramp Planner",
                 style = MaterialTheme.typography.titleLarge,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -380,7 +398,7 @@ private fun AiAdvisorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -
                 Text(
                     text = "AI Carpentry Troubleshooter",
                     style = MaterialTheme.typography.titleLarge,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -414,7 +432,7 @@ private fun AiAdvisorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -
             Button(
                 onClick = { onAction(PlumbArcAction.RunAiAdvisor(AdvisorQueryType.CUSTOM_QUESTION)) },
                 enabled = !uiState.advisorLoading,
-                modifier = Modifier.fillMaxWidth().testTag("ai_ask_btn"),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("ai_ask_btn"),
             ) {
                 Text("Run Troubleshooter", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }

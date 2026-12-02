@@ -8,10 +8,12 @@ import io.appfactory.plumbarc.data.preferences.UserPreferencesRepository
 import io.appfactory.plumbarc.data.sensor.TiltSensorRepository
 import io.appfactory.plumbarc.platform.AccountAuthRepository
 import io.appfactory.plumbarc.platform.AiAdvisorRepository
+import io.appfactory.plumbarc.platform.CloudSyncRepository
 import io.appfactory.plumbarc.platform.EntitlementRepository
 import io.appfactory.plumbarc.platform.LocalPreviewEntitlementRepository
 import io.appfactory.plumbarc.platform.PlatformAccountAuthRepository
 import io.appfactory.plumbarc.platform.PlatformAiAdvisorRepository
+import io.appfactory.plumbarc.platform.PlatformCloudSyncRepository
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
@@ -21,6 +23,7 @@ class AppContainer(context: Context) {
     val preferencesRepository: UserPreferencesRepository by lazy { UserPreferencesRepository(appContext) }
     val entitlementRepository: EntitlementRepository by lazy { LocalPreviewEntitlementRepository(appContext) }
     val accountAuthRepository: AccountAuthRepository by lazy { PlatformAccountAuthRepository(appContext) }
+    val cloudSyncRepository: CloudSyncRepository by lazy { PlatformCloudSyncRepository(appContext) }
     val aiAdvisorRepository: AiAdvisorRepository by lazy { PlatformAiAdvisorRepository(appContext) }
     val tiltSensorRepository: TiltSensorRepository by lazy { TiltSensorRepository(appContext) }
     val specSheetExporter: SpecSheetExporter by lazy { SpecSheetExporter(appContext) }

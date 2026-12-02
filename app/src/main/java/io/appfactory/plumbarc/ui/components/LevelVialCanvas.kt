@@ -248,7 +248,7 @@ private fun DrawScope.drawLinearVial(spec: VialDrawSpec, isVertical: Boolean) {
         style = Stroke(if (spec.isHeld) 4f else 2f),
     )
 
-    val reticleColor = if (spec.isLocked) extras.detentGlow else extras.vialBezel
+    val reticleColor = if (spec.isLocked) extras.detentGlow else extras.etchedBrass
     val offset = bubbleR * 1.15f
     if (isVertical) {
         drawLine(reticleColor, Offset(left + 6f, centerY - offset), Offset(left + tubeW - 6f, centerY - offset), 3f)
