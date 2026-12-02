@@ -207,21 +207,10 @@ private fun PlayAuthFormContent(
         AuthBanner(text = infoMsg, isError = false, tag = "auth_info_banner")
     }
 
-    Button(
+    GoogleSignInButton(
+        isLoading = uiState.authLoading,
         onClick = { onAction(PlumbArcAction.SignIn(activity)) },
-        enabled = !uiState.authLoading,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_auth_google"),
-    ) {
-        if (uiState.authLoading) {
-            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-            Spacer(modifier = Modifier.width(8.dp))
-        } else {
-            Icon(Icons.Default.Login, contentDescription = null)
-            Spacer(modifier = Modifier.width(8.dp))
-        }
-        Text("Continue with Google", maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-
+    )
     OrEmailDivider()
 
     EmailAuthCard(
@@ -269,6 +258,24 @@ private fun PlayAuthFormContent(
 }
 
 @Composable
+private fun GoogleSignInButton(isLoading: Boolean, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        enabled = !isLoading,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_auth_google"),
+    ) {
+        if (isLoading) {
+            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+            Spacer(modifier = Modifier.width(8.dp))
+        } else {
+            Icon(Icons.Default.Login, contentDescription = null)
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+        Text("Continue with Google", maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
 private fun OrEmailDivider() {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -309,21 +316,7 @@ private fun EmailAuthCard(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = !isCreateAccount,
-                    onClick = { onModeChange(false) },
-                    label = { Text("Sign In", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    modifier = Modifier.weight(1f).testTag("auth_mode_signin"),
-                )
-                FilterChip(
-                    selected = isCreateAccount,
-                    onClick = { onModeChange(true) },
-                    label = { Text("Create Account", maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                    modifier = Modifier.weight(1f).testTag("auth_mode_signup"),
-                )
-            }
-
+            EmailAuthModeRow(isCreateAccount = isCreateAccount, onModeChange = onModeChange)
             if (isCreateAccount) {
                 OutlinedTextField(
                     value = displayName,
@@ -333,7 +326,6 @@ private fun EmailAuthCard(
                     modifier = Modifier.fillMaxWidth().testTag("auth_name_input"),
                 )
             }
-
             OutlinedTextField(
                 value = email,
                 onValueChange = onEmailChange,
@@ -342,35 +334,13 @@ private fun EmailAuthCard(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 modifier = Modifier.fillMaxWidth().testTag("auth_email_input"),
             )
-
-            OutlinedTextField(
-                value = password,
-                onValueChange = onPasswordChange,
-                label = { Text("Password") },
-                singleLine = true,
-                visualTransformation =
-                if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                supportingText = if (isCreateAccount) {
-                    { Text("At least 6 characters") }
-                } else {
-                    null
-                },
-                trailingIcon = {
-                    IconButton(
-                        onClick = onTogglePasswordVisibility,
-                        modifier = Modifier.testTag("auth_toggle_password"),
-                    ) {
-                        Icon(
-                            imageVector =
-                            if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = if (passwordVisible) "Hide password" else "Show password",
-                        )
-                    }
-                },
-                modifier = Modifier.fillMaxWidth().testTag("auth_password_input"),
+            PasswordInputField(
+                password = password,
+                passwordVisible = passwordVisible,
+                showMinLengthHint = isCreateAccount,
+                onPasswordChange = onPasswordChange,
+                onTogglePasswordVisibility = onTogglePasswordVisibility,
             )
-
             if (!isCreateAccount) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     TextButton(
@@ -381,7 +351,6 @@ private fun EmailAuthCard(
                     }
                 }
             }
-
             Button(
                 onClick = onSubmit,
                 enabled = !isLoading,
@@ -395,6 +364,61 @@ private fun EmailAuthCard(
             }
         }
     }
+}
+
+@Composable
+private fun EmailAuthModeRow(isCreateAccount: Boolean, onModeChange: (Boolean) -> Unit) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(
+            selected = !isCreateAccount,
+            onClick = { onModeChange(false) },
+            label = { Text("Sign In", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            modifier = Modifier.weight(1f).testTag("auth_mode_signin"),
+        )
+        FilterChip(
+            selected = isCreateAccount,
+            onClick = { onModeChange(true) },
+            label = { Text("Create Account", maxLines = 2, overflow = TextOverflow.Ellipsis) },
+            modifier = Modifier.weight(1f).testTag("auth_mode_signup"),
+        )
+    }
+}
+
+@Composable
+private fun PasswordInputField(
+    password: String,
+    passwordVisible: Boolean,
+    showMinLengthHint: Boolean,
+    onPasswordChange: (String) -> Unit,
+    onTogglePasswordVisibility: () -> Unit,
+) {
+    OutlinedTextField(
+        value = password,
+        onValueChange = onPasswordChange,
+        label = { Text("Password") },
+        singleLine = true,
+        visualTransformation =
+        if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+        supportingText = if (showMinLengthHint) {
+            { Text("At least 6 characters") }
+        } else {
+            null
+        },
+        trailingIcon = {
+            IconButton(
+                onClick = onTogglePasswordVisibility,
+                modifier = Modifier.testTag("auth_toggle_password"),
+            ) {
+                Icon(
+                    imageVector =
+                    if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                    contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                )
+            }
+        },
+        modifier = Modifier.fillMaxWidth().testTag("auth_password_input"),
+    )
 }
 
 @Composable

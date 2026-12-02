@@ -69,33 +69,15 @@ fun AppRoot(
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    LaunchedEffect(initialUnit) {
-        if (initialUnit != null) {
-            viewModel.onAction(PlumbArcAction.SelectUnit(initialUnit))
-        }
-    }
-    LaunchedEffect(initialRoute) {
-        if (initialRoute != PlumbArcDestination.LEVEL.route) {
-            navController.navigate(initialRoute) { launchSingleTop = true }
-        }
-    }
-    LaunchedEffect(uiState.statusMessage, uiState.latestExportResult) {
-        val message = uiState.statusMessage ?: return@LaunchedEffect
-        val exportResult = uiState.latestExportResult
-        val result =
-            snackbarHostState.showSnackbar(
-                message = message,
-                actionLabel = if (exportResult != null) "Share" else null,
-                duration = SnackbarDuration.Short,
-            )
-        if (result == SnackbarResult.ActionPerformed && exportResult != null) {
-            shareExportedFile(context, exportResult)
-        }
-        viewModel.onAction(PlumbArcAction.ClearStatusMessage)
-        if (exportResult != null) {
-            viewModel.onAction(PlumbArcAction.ClearLatestExport)
-        }
-    }
+    AppRootEffects(
+        context = context,
+        initialRoute = initialRoute,
+        initialUnit = initialUnit,
+        uiState = uiState,
+        navController = navController,
+        snackbarHostState = snackbarHostState,
+        onAction = viewModel::onAction,
+    )
 
     val darkTheme =
         when (uiState.preferences.themeMode) {
@@ -136,6 +118,45 @@ fun AppRoot(
                     Modifier.fillMaxSize()
                 },
             )
+        }
+    }
+}
+
+@Composable
+private fun AppRootEffects(
+    context: Context,
+    initialRoute: String,
+    initialUnit: SlopeUnit?,
+    uiState: PlumbArcUiState,
+    navController: NavHostController,
+    snackbarHostState: SnackbarHostState,
+    onAction: (PlumbArcAction) -> Unit,
+) {
+    LaunchedEffect(initialUnit) {
+        if (initialUnit != null) {
+            onAction(PlumbArcAction.SelectUnit(initialUnit))
+        }
+    }
+    LaunchedEffect(initialRoute) {
+        if (initialRoute != PlumbArcDestination.LEVEL.route) {
+            navController.navigate(initialRoute) { launchSingleTop = true }
+        }
+    }
+    LaunchedEffect(uiState.statusMessage, uiState.latestExportResult) {
+        val message = uiState.statusMessage ?: return@LaunchedEffect
+        val exportResult = uiState.latestExportResult
+        val result =
+            snackbarHostState.showSnackbar(
+                message = message,
+                actionLabel = if (exportResult != null) "Share" else null,
+                duration = SnackbarDuration.Short,
+            )
+        if (result == SnackbarResult.ActionPerformed && exportResult != null) {
+            shareExportedFile(context, exportResult)
+        }
+        onAction(PlumbArcAction.ClearStatusMessage)
+        if (exportResult != null) {
+            onAction(PlumbArcAction.ClearLatestExport)
         }
     }
 }

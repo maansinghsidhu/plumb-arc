@@ -299,6 +299,54 @@ private fun SignedInAccountContent(
     onRequestLogout: () -> Unit,
     onRequestDeleteAccount: () -> Unit,
 ) {
+    AccountAvatarHeader(account = account)
+    SyncStatusRow(syncStatus = uiState.cloudSyncState.status, lastSyncedMs = uiState.cloudSyncState.lastSyncedAtEpochMs)
+
+    val isSyncing = uiState.cloudSyncState.status is SyncStatus.Syncing
+    Button(
+        onClick = onSyncNow,
+        enabled = !isSyncing,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_sync_now"),
+    ) {
+        if (isSyncing) {
+            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+        } else {
+            Icon(Icons.Default.Sync, contentDescription = null)
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(if (isSyncing) "Syncing..." else "Sync Now", maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(
+            onClick = onRequestLogout,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_account_sign_out"),
+        ) {
+            Text("Log Out", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        OutlinedButton(
+            onClick = onRequestDeleteAccount,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_delete_account"),
+        ) {
+            Icon(
+                Icons.Default.DeleteForever,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.error,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = "Delete",
+                color = MaterialTheme.colorScheme.error,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AccountAvatarHeader(account: AccountState.SignedIn) {
     val initials =
         account.displayName
             .split(" ")
@@ -346,50 +394,6 @@ private fun SignedInAccountContent(
                 text = account.provider,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-
-    SyncStatusRow(syncStatus = uiState.cloudSyncState.status, lastSyncedMs = uiState.cloudSyncState.lastSyncedAtEpochMs)
-
-    val isSyncing = uiState.cloudSyncState.status is SyncStatus.Syncing
-    Button(
-        onClick = onSyncNow,
-        enabled = !isSyncing,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_sync_now"),
-    ) {
-        if (isSyncing) {
-            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-        } else {
-            Icon(Icons.Default.Sync, contentDescription = null)
-        }
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(if (isSyncing) "Syncing..." else "Sync Now", maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(
-            onClick = onRequestLogout,
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_account_sign_out"),
-        ) {
-            Text("Log Out", maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-        OutlinedButton(
-            onClick = onRequestDeleteAccount,
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_delete_account"),
-        ) {
-            Icon(
-                Icons.Default.DeleteForever,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.error,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                text = "Delete",
-                color = MaterialTheme.colorScheme.error,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -443,61 +447,16 @@ private fun SyncStatusRow(syncStatus: SyncStatus, lastSyncedMs: Long?) {
 
 @Composable
 private fun SubscriptionSummaryCard(isPro: Boolean, onManagePlan: () -> Unit) {
-    Card(
-        colors =
-        CardDefaults.cardColors(
-            containerColor =
-            if (isPro) {
-                MaterialTheme.colorScheme.primaryContainer
-            } else {
-                MaterialTheme.colorScheme.surface
-            },
-        ),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    val container =
+        if (isPro) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
+    val onContainer =
+        if (isPro) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+    Card(colors = CardDefaults.cardColors(containerColor = container), modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(
-                        Icons.Default.WorkspacePremium,
-                        contentDescription = null,
-                        tint =
-                        if (isPro) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.primary
-                        },
-                    )
-                    Text(
-                        text = if (isPro) "PlumbArc Pro" else "PlumbArc Free",
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = MaterialTheme.shapes.small,
-                ) {
-                    Text(
-                        text = if (isPro) "PRO" else "FREE",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                    )
-                }
-            }
+            SubscriptionSummaryHeader(isPro = isPro)
             Text(
                 text =
                 if (isPro) {
@@ -506,12 +465,7 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onManagePlan: () -> Unit) {
                     "Compare Free vs Pro plans for compound miter math, stair layouts & PDF exports."
                 },
                 style = MaterialTheme.typography.bodySmall,
-                color =
-                if (isPro) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
+                color = onContainer,
             )
             OutlinedButton(
                 onClick = onManagePlan,
@@ -519,6 +473,42 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onManagePlan: () -> Unit) {
             ) {
                 Text("Subscription & Plan Details", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
+        }
+    }
+}
+
+@Composable
+private fun SubscriptionSummaryHeader(isPro: Boolean) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.weight(1f),
+        ) {
+            Icon(
+                Icons.Default.WorkspacePremium,
+                contentDescription = null,
+                tint =
+                if (isPro) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = if (isPro) "PlumbArc Pro" else "PlumbArc Free",
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
+            Text(
+                text = if (isPro) "PRO" else "FREE",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+            )
         }
     }
 }
