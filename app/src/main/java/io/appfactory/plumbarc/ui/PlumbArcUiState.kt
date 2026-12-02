@@ -140,11 +140,8 @@ sealed interface PlumbArcAction {
 
     data class SignInWithEmail(val email: String, val password: String) : PlumbArcAction
 
-    data class CreateAccountWithEmail(
-        val email: String,
-        val password: String,
-        val displayName: String,
-    ) : PlumbArcAction
+    data class CreateAccountWithEmail(val email: String, val password: String, val displayName: String) :
+        PlumbArcAction
 
     data class SendPasswordReset(val email: String) : PlumbArcAction
 

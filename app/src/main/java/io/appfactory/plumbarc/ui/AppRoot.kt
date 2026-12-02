@@ -2,7 +2,6 @@ package io.appfactory.plumbarc.ui
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color as AndroidColor
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -52,6 +51,7 @@ import io.appfactory.plumbarc.ui.screens.LogbookScreen
 import io.appfactory.plumbarc.ui.screens.SettingsScreen
 import io.appfactory.plumbarc.ui.screens.SubscriptionScreen
 import io.appfactory.plumbarc.ui.theme.PlumbArcTheme
+import android.graphics.Color as AndroidColor
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable

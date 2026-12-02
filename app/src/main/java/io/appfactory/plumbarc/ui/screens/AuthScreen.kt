@@ -458,11 +458,7 @@ private fun AuthBanner(text: String, isError: Boolean, tag: String) {
 }
 
 @Composable
-private fun ForgotPasswordDialog(
-    initialEmail: String,
-    onDismiss: () -> Unit,
-    onSendReset: (String) -> Unit,
-) {
+private fun ForgotPasswordDialog(initialEmail: String, onDismiss: () -> Unit, onSendReset: (String) -> Unit) {
     var resetEmail by rememberSaveable { mutableStateOf(initialEmail) }
     AlertDialog(
         onDismissRequest = onDismiss,

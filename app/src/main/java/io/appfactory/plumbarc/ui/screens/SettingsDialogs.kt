@@ -56,11 +56,7 @@ fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit)
 }
 
 @Composable
-fun DeleteAccountStepOneDialog(
-    email: String,
-    onDismiss: () -> Unit,
-    onContinueToFinalConfirm: () -> Unit,
-) {
+fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onContinueToFinalConfirm: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Delete Cloud Account?") },
@@ -89,11 +85,7 @@ fun DeleteAccountStepOneDialog(
 }
 
 @Composable
-fun DeleteAccountFinalConfirmDialog(
-    isLoading: Boolean,
-    onDismiss: () -> Unit,
-    onConfirmDelete: () -> Unit,
-) {
+fun DeleteAccountFinalConfirmDialog(isLoading: Boolean, onDismiss: () -> Unit, onConfirmDelete: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Confirm Permanent Deletion") },

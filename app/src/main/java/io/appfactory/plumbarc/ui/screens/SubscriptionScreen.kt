@@ -54,12 +54,7 @@ import io.appfactory.plumbarc.ui.PlumbArcAction
 import io.appfactory.plumbarc.ui.PlumbArcUiState
 import io.appfactory.plumbarc.ui.components.PlumbArcBrandEmblem
 
-private enum class BillingPlanOption(
-    val title: String,
-    val price: String,
-    val badge: String?,
-    val subtitle: String,
-) {
+private enum class BillingPlanOption(val title: String, val price: String, val badge: String?, val subtitle: String) {
     MONTHLY("Monthly", "$2.99 / mo", null, "Flexible month-to-month access"),
     YEARLY("Yearly", "$14.99 / yr", "SAVE 58%", "Best value for active contractors"),
     LIFETIME("Lifetime", "$29.99 once", "ONE-TIME", "Pay once, keep Pro tools forever"),
@@ -416,11 +411,7 @@ private fun SubscriptionActionsCard(
 }
 
 @Composable
-private fun PreBillingActivationDialog(
-    planTitle: String,
-    onDismiss: () -> Unit,
-    onActivatePreview: () -> Unit,
-) {
+private fun PreBillingActivationDialog(planTitle: String, onDismiss: () -> Unit, onActivatePreview: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Try PlumbArc Pro Free") },
