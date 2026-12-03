@@ -129,12 +129,14 @@ fun SettingsScreen(
             context = context,
             onOpenLicenses = { activeLegalDoc = LegalDocumentType.OPEN_SOURCE_LICENSES },
         )
-        DeveloperPreviewCard(
-            uiState = uiState,
-            expanded = devExpanded,
-            onToggleExpanded = { devExpanded = !devExpanded },
-            onAction = onAction,
-        )
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            DeveloperPreviewCard(
+                uiState = uiState,
+                expanded = devExpanded,
+                onToggleExpanded = { devExpanded = !devExpanded },
+                onAction = onAction,
+            )
+        }
         Spacer(modifier = Modifier.height(8.dp))
     }
 
