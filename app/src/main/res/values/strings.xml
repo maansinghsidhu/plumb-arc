@@ -9,4 +9,305 @@
     <string name="shortcut_pitch_long">Measure Roof Pitch (X:12)</string>
     <string name="shortcut_miter_short">Miter Calc</string>
     <string name="shortcut_miter_long">Open Miter &amp; Crown Saw Calculator</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">Level</string>
+    <string name="nav_carpentry">Carpentry</string>
+    <string name="nav_logbook">Logbook</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_hide">Hide</string>
+    <string name="action_show">Show</string>
+    <string name="action_share">Share</string>
+    <string name="export_share_chooser_title">Share %1$s</string>
+    <string name="brand_emblem_cd">PlumbArc precision spirit level emblem</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">System Default</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">Choose Language</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">360° Bullseye</string>
+    <string name="level_mode_bullseye_short">Bullseye</string>
+    <string name="level_mode_horizontal_label">Horizontal Vial</string>
+    <string name="level_mode_horizontal_short">Horizontal</string>
+    <string name="level_mode_vertical_label">Vertical Plumb</string>
+    <string name="level_mode_vertical_short">Vertical</string>
+
+    <string name="slope_unit_degrees_label">Degrees</string>
+    <string name="slope_unit_degrees_short">Deg</string>
+    <string name="slope_unit_percent_label">Percent Grade</string>
+    <string name="slope_unit_percent_short" formatted="false">% Grade</string>
+    <string name="slope_unit_pitch_label">Roof Pitch</string>
+    <string name="slope_unit_pitch_short">Pitch</string>
+    <string name="slope_unit_mm_label">mm / Meter</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">Simple Miter</string>
+    <string name="miter_mode_compound">Compound Crown</string>
+    <string name="planner_mode_stair">Stair Stringer</string>
+    <string name="planner_mode_ramp">ADA Ramp</string>
+    <string name="advisor_query_crown">Crown &amp; Miter Setup</string>
+    <string name="advisor_query_stair">Stair IRC Audit</string>
+    <string name="advisor_query_ramp">ADA Ramp Audit</string>
+    <string name="advisor_query_custom">Custom Question</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · PITCH REF</string>
+    <string name="widget_no_logs">No logged surfaces yet</string>
+    <string name="widget_btn_open_level">Open Level</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">2-Point Calibrated · Offline Instrument</string>
+    <string name="level_status_factory_zero">Factory Zero · Tap Calibrate for 2-Point</string>
+    <string name="level_sim_chip">Sim</string>
+    <string name="level_tip_title">Precision Bench Tip</string>
+    <string name="level_tip_body">Use 2-Point Calibrate (flip 180°) on any flat surface, and Tare to compare relative slopes.</string>
+    <string name="level_tip_dismiss_cd">Dismiss tip</string>
+    <string name="level_x_roll_format">X Roll: %1$.1f°</string>
+    <string name="level_y_pitch_format">Y Pitch: %1$.1f°</string>
+    <string name="level_badge_hold">HOLD</string>
+    <string name="level_badge_lock_format">LOCK %1$d°</string>
+    <string name="level_tare_active">TARE ACTIVE</string>
+    <string name="level_btn_held">Held</string>
+    <string name="level_btn_hold">Hold</string>
+    <string name="level_btn_clear_tare">Clear Tare</string>
+    <string name="level_btn_tare_zero">Tare Zero</string>
+    <string name="level_btn_flip_180">Flip 180° (2/2)</string>
+    <string name="level_btn_calibrate">Calibrate</string>
+    <string name="level_btn_log_angle">Log Angle</string>
+    <string name="level_btn_log_pro">Log (Pro)</string>
+    <string name="level_quick_log_title_format">%1$s Surface</string>
+    <string name="level_quick_log_notes">Captured from live spirit level</string>
+    <string name="level_sim_bench_title">Simulated Tilt Bench (Deterministic)</string>
+    <string name="level_sim_preset_0">0° Level</string>
+    <string name="level_sim_preset_roof">4:12 Roof (18.4°)</string>
+    <string name="level_sim_preset_45">45° Miter</string>
+    <string name="level_sim_preset_90">90° Plumb</string>
+    <string name="level_sim_roll_format">Roll: %1$.1f°</string>
+    <string name="level_sim_pitch_format">Pitch: %1$.1f°</string>
+    <string name="level_vial_cd_format">Spirit level gauge in %1$s mode</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">Carpentry &amp; Saw Lab</string>
+    <string name="carpentry_pro_gate_title">Unlock Miter, Stair &amp; AI Troubleshooter</string>
+    <string name="carpentry_pro_gate_desc">Preview PlumbArc Pro to calculate compound crown-molding cuts, IRC stair stringers, ADA ramps, and run the AI Carpentry Troubleshooter.</string>
+    <string name="pro_gate_preview_btn">Preview Pro Features</string>
+    <string name="pro_gate_compare_btn">Compare Plans</string>
+    <string name="carpentry_miter_title">Miter &amp; Crown-Molding Saw</string>
+    <string name="carpentry_wall_corner_format">Wall Corner Angle: %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">Crown Spring Angle: %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">%1$d° Spring</string>
+    <string name="carpentry_stair_ramp_title">Stair Stringer &amp; ADA Ramp Planner</string>
+    <string name="carpentry_stair_summary_format">%1$d Risers @ %2$.2f\" · %3$d Treads @ %4$.1f\" · Stringer %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">Pitch %1$.1f° · Plumb %2$.1f° · Heel %3$.1f°</string>
+    <string name="carpentry_total_rise_format">Total Rise: %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">Tread Run: %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · Run %4$.1f\" · Landings: %5$d</string>
+    <string name="carpentry_ramp_ratio_format">Target Ratio (1:X): 1:%1$.1f</string>
+    <string name="carpentry_ai_title">AI Carpentry Troubleshooter</string>
+    <string name="carpentry_ai_chip_crown">Explain Crown Cut</string>
+    <string name="carpentry_ai_chip_stair">Audit Stair Code</string>
+    <string name="carpentry_ai_chip_ramp">Audit ADA Ramp</string>
+    <string name="carpentry_ai_input_label">Ask about miter, crown, stair, or roof pitch</string>
+    <string name="carpentry_ai_run_btn">Run Troubleshooter</string>
+    <string name="carpentry_ai_warning_format">Warning: %1$s</string>
+    <string name="carpentry_ai_engine_format">Engine: %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">Miter saw cut diagram: %1$s</string>
+    <string name="carpentry_stair_diagram_cd">Stair stringer diagram</string>
+    <string name="carpentry_ramp_diagram_cd">ADA ramp slope diagram</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">Jobsite Angle Logbook</string>
+    <string name="logbook_pro_gate_title">Unlock Room Logbook &amp; Spec Sheet Export</string>
+    <string name="logbook_pro_gate_desc">Preview PlumbArc Pro to log calibrated surface measurements by room/project tag, compare angle deltas, and export printable PDF/PNG jobsite spec sheets.</string>
+    <string name="logbook_empty_title">No logged surface angles yet</string>
+    <string name="logbook_empty_body">Capture your first surface reading above to track roof pitches, stairs, and delta checks.</string>
+    <string name="logbook_btn_export_pdf">Export PDF</string>
+    <string name="logbook_btn_export_png">Export PNG</string>
+    <string name="logbook_save_live_format">Save Live Reading (%1$s)</string>
+    <string name="logbook_label_input">Surface label (e.g. North Rafter)</string>
+    <string name="logbook_note_input">Optional jobsite note</string>
+    <string name="logbook_btn_save">Save Surface Angle</string>
+    <string name="logbook_entry_metrics_format">%1$s (Roll %2$.1f° · Pitch %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">Delete measurement</string>
+    <string name="logbook_tag_all">All</string>
+    <string name="logbook_tag_roof">Roof</string>
+    <string name="logbook_tag_stairs">Stairs</string>
+    <string name="logbook_tag_trim">Trim</string>
+    <string name="logbook_tag_deck">Deck</string>
+    <string name="logbook_tag_general">General</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Instrument Settings</string>
+    <string name="settings_foss_title">Offline FOSS Storage</string>
+    <string name="settings_foss_subtitle">Zero internet permissions · All logs &amp; calibration stay local on device.</string>
+    <string name="settings_foss_btn">Offline Privacy Guarantee</string>
+    <string name="settings_account_title">Account &amp; Cloud Sync</string>
+    <string name="settings_account_desc">Optional free cloud backup keeps your jobsite surface logbook and 2-point calibration safe if you switch phones. Core tools always work offline.</string>
+    <string name="settings_btn_sign_in_create">Sign In / Create Account</string>
+    <string name="settings_syncing">Syncing…</string>
+    <string name="settings_btn_sync_now">Sync Now</string>
+    <string name="settings_btn_log_out">Log Out</string>
+    <string name="settings_sync_ready">Cloud Sync: Ready</string>
+    <string name="settings_sync_in_progress">Cloud Sync: Syncing…</string>
+    <string name="settings_synced_at_format">Synced at %1$s · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc Free</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">FREE</string>
+    <string name="settings_sub_pro_desc">All carpentry, stair/ADA code, AI, and spec-sheet export tools unlocked.</string>
+    <string name="settings_sub_free_desc">Compare Free vs Pro plans for compound miter math, stair layouts &amp; PDF exports.</string>
+    <string name="settings_btn_sub_details">Subscription &amp; Plan Details</string>
+    <string name="settings_defaults_title">Instrument Defaults &amp; Sensor</string>
+    <string name="settings_cal_offset_format">Calibration Offset — Roll: %1$.2f° · Pitch: %2$.2f°</string>
+    <string name="settings_btn_reset_cal">Reset Calibration to Factory 0.0°</string>
+    <string name="settings_default_unit_label">Default Slope Unit</string>
+    <string name="settings_haptics_title">Haptic 0°/45°/90° Detents</string>
+    <string name="settings_haptics_subtitle">Vibrate softly when hitting cardinal level angles</string>
+    <string name="settings_audio_title">Audio Detent Chirp</string>
+    <string name="settings_audio_subtitle">Hands-free tone confirmation on cardinal lock</string>
+    <string name="settings_sim_title">Simulated Tilt Bench</string>
+    <string name="settings_sim_subtitle">Manual roll/pitch sliders for workshop preview &amp; testing</string>
+    <string name="settings_appearance_title">Appearance</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_subtitle">Override anodized billet palette with system wallpaper colors</string>
+    <string name="settings_data_privacy_title">Data &amp; Privacy</string>
+    <string name="settings_btn_backup_json">Backup JSON</string>
+    <string name="settings_btn_clear_cache">Clear Cache</string>
+    <string name="settings_about_title">About &amp; Feedback</string>
+    <string name="settings_btn_rate">Rate</string>
+    <string name="settings_share_app_text">Check out PlumbArc — precision spirit level, roof pitch, and miter saw calculator: https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">Share PlumbArc</string>
+    <string name="settings_btn_feedback">Send Feedback</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">Licenses</string>
+    <string name="settings_dev_title">Developer &amp; Preview</string>
+    <string name="settings_dev_preview_pro">Preview Pro Tier</string>
+    <string name="settings_dev_active_tier_format">Active tier: %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">Log Out of Cloud Sync?</string>
+    <string name="dialog_logout_body">Your saved surface logs, calibration offset, and preferences remain safe on this device. Cloud sync will pause until you sign back in.</string>
+    <string name="dialog_delete_step1_title">Delete Cloud Account?</string>
+    <string name="dialog_delete_step1_body">This permanently deletes your PlumbArc cloud account and all synced cloud backups. Your offline on-device surface logs are not erased.</string>
+    <string name="dialog_delete_step1_body_email">This permanently deletes your PlumbArc cloud account (%1$s) and all synced cloud backups. Your offline on-device surface logs are not erased.</string>
+    <string name="dialog_delete_step2_title">Confirm Permanent Deletion</string>
+    <string name="dialog_delete_step2_body">This action cannot be undone. Your cloud backups and authentication profile will be permanently removed from PlumbArc servers.</string>
+    <string name="dialog_delete_step2_confirm">Permanently Delete</string>
+    <string name="dialog_delete_step2_keep">Keep Account</string>
+    <string name="dialog_reauth_title">Verify Your Sign-In</string>
+    <string name="dialog_reauth_body">For your security, please verify your recent sign-in before deleting your cloud backups and account.</string>
+    <string name="dialog_reauth_password_label">Current Password</string>
+    <string name="dialog_reauth_google_confirm">Verify with Google &amp; Delete</string>
+    <string name="dialog_reauth_password_confirm">Verify &amp; Delete</string>
+    <string name="dialog_clear_cache_title">Clear Export Cache?</string>
+    <string name="dialog_clear_cache_body">Removes temporary exported PDF, PNG, and JSON backup files from app cache. Your Room surface logbook is not affected.</string>
+    <string name="password_hide_cd">Hide password</string>
+    <string name="password_show_cd">Show password</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">Privacy Policy</string>
+    <string name="legal_terms_title">Terms of Service</string>
+    <string name="legal_licenses_title">Open-Source &amp; Font Licenses</string>
+    <string name="legal_privacy_h1">Offline-First Instrument</string>
+    <string name="legal_privacy_b1">PlumbArc processes all accelerometer tilt readings, 2-point calibrations, miter/stair calculations, and surface logbook records locally on your device.</string>
+    <string name="legal_privacy_h2">Zero Ads &amp; Zero Trackers</string>
+    <string name="legal_privacy_b2">PlumbArc contains no third-party advertising SDKs, analytics trackers, or behavioral profiling.</string>
+    <string name="legal_privacy_h3_format">Distribution Channel (%1$s)</string>
+    <string name="legal_privacy_b3_foss">The FOSS build requests zero internet permissions and never transmits data off your device.</string>
+    <string name="legal_privacy_b3_play" formatted="false">In the Google Play build, Sign-In and Cloud Backup are 100% optional. If you sign in with Google or Email &amp; Password, your backup is stored strictly inside PlumbArc\'s isolated Firebase tenant and database under your user ID.</string>
+    <string name="legal_privacy_h4">Account Deletion</string>
+    <string name="legal_privacy_b4">You can export a local JSON backup or permanently delete your cloud account and synced cloud backups at any time from Settings -&gt; Account &amp; Cloud Sync -&gt; Delete Account.</string>
+    <string name="legal_terms_h1">Workshop Reference Tool</string>
+    <string name="legal_terms_b1">PlumbArc provides digital leveling, pitch, miter, stair stringer, and ADA ramp math helpers for workshop and field layout reference.</string>
+    <string name="legal_terms_h2">Contractor &amp; Code Verification</string>
+    <string name="legal_terms_b2">Always verify sensor calibration with a physical reference level and confirm local IRC/ADA building code requirements before cutting structural framing or permanent installations.</string>
+    <string name="legal_terms_h3">Subscriptions &amp; Local Preview</string>
+    <string name="legal_terms_b3">Core Spirit Level, units, 2-point calibration, and tare remain free. Pro tools may be unlocked via Google Play when live billing is enabled, or evaluated via Pro Preview.</string>
+    <string name="legal_licenses_h1">PlumbArc Source License</string>
+    <string name="legal_licenses_b1">Open-source under the Apache License 2.0. Repository: github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">Bundled Typography (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">Chakra Petch, JetBrains Mono, and IBM Plex Sans are bundled locally with zero remote font calls.</string>
+    <string name="legal_licenses_h3">Android &amp; Jetpack Libraries</string>
+    <string name="legal_licenses_b3">Built with Jetpack Compose, Material 3, Room, DataStore, Glance, and Navigation under Apache 2.0.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">Offline Privacy</string>
+    <string name="auth_title_play">Cloud Backup Account</string>
+    <string name="auth_foss_card_title" formatted="false">100% Offline FOSS Edition</string>
+    <string name="auth_foss_card_body">This F-Droid / GitHub build requests zero internet permissions and requires no account. Use Local JSON Backup in Settings to export or move your surface logbook.</string>
+    <string name="auth_btn_continue_offline">Continue Offline</string>
+    <string name="auth_play_hero_title">Optional Cloud Backup</string>
+    <string name="auth_play_hero_subtitle" formatted="false">Back up your jobsite surface logbook and 2-point calibration across devices. All level &amp; saw tools stay 100% offline.</string>
+    <string name="auth_btn_continue_offline_later">Continue Offline (Not Now)</string>
+    <string name="auth_btn_google">Continue with Google</string>
+    <string name="auth_or_email">OR WITH EMAIL</string>
+    <string name="auth_field_name">Full Name (optional)</string>
+    <string name="auth_field_email">Email Address</string>
+    <string name="auth_btn_forgot_password">Forgot Password?</string>
+    <string name="auth_btn_create_account">Create Account</string>
+    <string name="auth_btn_sign_in_email">Sign In with Email</string>
+    <string name="auth_mode_sign_in">Sign In</string>
+    <string name="auth_field_password">Password</string>
+    <string name="auth_password_min_length">At least 6 characters</string>
+    <string name="auth_reset_title">Reset Password</string>
+    <string name="auth_reset_body">Enter your account email and we will send a password reset link.</string>
+    <string name="auth_reset_btn_send">Send Reset Link</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">PlumbArc Plans</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO ACTIVE</string>
+    <string name="sub_badge_free">PLUMBARC FREE</string>
+    <string name="sub_hero_pro_title">Full Workshop Suite Unlocked</string>
+    <string name="sub_hero_free_title">Upgrade to PlumbArc Pro</string>
+    <string name="sub_hero_pro_desc">Miter &amp; crown saw math, IRC stair/ramp layouts, AI troubleshooter, and PDF/PNG spec sheets.</string>
+    <string name="sub_hero_free_desc">Unlock compound miter &amp; crown formulas, stair/ADA code layout, and spec-sheet exports.</string>
+    <string name="sub_comparison_title">Free vs Pro Capabilities</string>
+    <string name="sub_comparison_columns">FREE · PRO</string>
+    <string name="sub_cd_included_free">Included in Free</string>
+    <string name="sub_cd_pro_only">Pro only</string>
+    <string name="sub_cd_included_pro">Included in Pro</string>
+    <string name="sub_choose_plan">Choose a Plan</string>
+    <string name="sub_btn_switch_free">Switch Back to Free Plan</string>
+    <string name="sub_btn_unlock_plan_format">Unlock Pro (%1$s)</string>
+    <string name="sub_btn_restore">Restore</string>
+    <string name="sub_btn_manage_play">Manage on Play</string>
+    <string name="sub_dialog_preview_title">Try PlumbArc Pro Free</string>
+    <string name="sub_dialog_preview_foss">Activate Pro Preview right now to test every miter, stair, offline advisor, and spec-sheet export feature at no charge.</string>
+    <string name="sub_dialog_preview_play">Play Store checkout for the %1$s plan will be connected at launch. You can activate Pro Preview right now to test every miter, stair, AI, and spec-sheet export feature at no charge.</string>
+    <string name="sub_dialog_preview_confirm">Activate Pro Preview</string>
+    <string name="sub_dialog_preview_dismiss">Not Now</string>
+
+    <string name="plan_monthly_title">Monthly</string>
+    <string name="plan_monthly_price">$2.99 / mo</string>
+    <string name="plan_monthly_subtitle">Flexible month-to-month access</string>
+    <string name="plan_yearly_title">Yearly</string>
+    <string name="plan_yearly_price">$14.99 / yr</string>
+    <string name="plan_yearly_badge" formatted="false">SAVE 58%</string>
+    <string name="plan_yearly_subtitle">Best value for active contractors</string>
+    <string name="plan_lifetime_title">Lifetime</string>
+    <string name="plan_lifetime_price">$29.99 once</string>
+    <string name="plan_lifetime_badge">ONE-TIME</string>
+    <string name="plan_lifetime_subtitle">Pay once, keep Pro tools forever</string>
+
+    <string name="plan_feat_levels">360° Bullseye, Horizontal &amp; Vertical Level</string>
+    <string name="plan_feat_units" formatted="false">Degrees, % Grade, Roof Pitch (X:12) &amp; mm/m</string>
+    <string name="plan_feat_calibration">2-Point Calibration, Relative Tare &amp; Detents</string>
+    <string name="plan_feat_miter">Compound Miter &amp; Crown-Molding Saw Calc</string>
+    <string name="plan_feat_stair_ramp">IRC Stair Stringer &amp; ADA Ramp Code Planner</string>
+    <string name="plan_feat_ai">AI Carpentry Troubleshooter</string>
+    <string name="plan_feat_logbook">Jobsite Angle Logbook + PDF / PNG Spec Sheets</string>
 </resources>

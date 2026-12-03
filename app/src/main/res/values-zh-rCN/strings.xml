@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">铅锤弧</string>
+    <string name="tile_instant_level">气泡水平仪</string>
+    <string name="widget_description">已保存的表面角度与屋顶坡度快速参考</string>
+    <string name="shortcut_level_short">水平仪</string>
+    <string name="shortcut_level_long">打开已校准气泡水平仪</string>
+    <string name="shortcut_pitch_short">屋顶坡度</string>
+    <string name="shortcut_pitch_long">测量屋顶坡度 (X:12)</string>
+    <string name="shortcut_miter_short">斜切计算</string>
+    <string name="shortcut_miter_long">打开斜切与顶角线锯切计算器</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">水平仪</string>
+    <string name="nav_carpentry">木工</string>
+    <string name="nav_logbook">记录本</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_continue">继续</string>
+    <string name="action_delete">删除</string>
+    <string name="action_hide">隐藏</string>
+    <string name="action_show">显示</string>
+    <string name="action_share">分享</string>
+    <string name="export_share_chooser_title">分享 %1$s</string>
+    <string name="brand_emblem_cd">PlumbArc 精密水平仪徽章</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">360° 牛眼水平仪</string>
+    <string name="level_mode_bullseye_short">牛眼</string>
+    <string name="level_mode_horizontal_label">水平管仪</string>
+    <string name="level_mode_horizontal_short">水平</string>
+    <string name="level_mode_vertical_label">垂直铅垂仪</string>
+    <string name="level_mode_vertical_short">垂直</string>
+
+    <string name="slope_unit_degrees_label">角度 (°)</string>
+    <string name="slope_unit_degrees_short">度</string>
+    <string name="slope_unit_percent_label">百分比坡度</string>
+    <string name="slope_unit_percent_short" formatted="false">% 坡度</string>
+    <string name="slope_unit_pitch_label">屋顶坡度</string>
+    <string name="slope_unit_pitch_short">坡比</string>
+    <string name="slope_unit_mm_label">毫米 / 米</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">单斜切</string>
+    <string name="miter_mode_compound">复合顶角线</string>
+    <string name="planner_mode_stair">楼梯斜梁</string>
+    <string name="planner_mode_ramp">ADA 无障碍坡道</string>
+    <string name="advisor_query_crown">顶角线与斜切设置</string>
+    <string name="advisor_query_stair">IRC 楼梯规范检查</string>
+    <string name="advisor_query_ramp">ADA 坡道规范检查</string>
+    <string name="advisor_query_custom">自定义问题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · 坡度参考</string>
+    <string name="widget_no_logs">暂无表面角度记录</string>
+    <string name="widget_btn_open_level">打开水平仪</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">已完成两点校准 · 离线仪器</string>
+    <string name="level_status_factory_zero">出厂零点 · 点击“校准”进行两点校准</string>
+    <string name="level_sim_chip">模拟</string>
+    <string name="level_tip_title">精密台面校准提示</string>
+    <string name="level_tip_body">在任意平面上使用两点校准（旋转 180°），或使用去皮归零来测量相对坡度。</string>
+    <string name="level_tip_dismiss_cd">关闭提示</string>
+    <string name="level_x_roll_format">X 横滚: %1$.1f°</string>
+    <string name="level_y_pitch_format">Y 俯仰: %1$.1f°</string>
+    <string name="level_badge_hold">锁定</string>
+    <string name="level_badge_lock_format">卡位 %1$d°</string>
+    <string name="level_tare_active">相对零点已启用</string>
+    <string name="level_btn_held">已锁定</string>
+    <string name="level_btn_hold">锁定读数</string>
+    <string name="level_btn_clear_tare">清除归零</string>
+    <string name="level_btn_tare_zero">相对归零</string>
+    <string name="level_btn_flip_180">旋转 180° (2/2)</string>
+    <string name="level_btn_calibrate">两点校准</string>
+    <string name="level_btn_log_angle">记录角度</string>
+    <string name="level_btn_log_pro">记录 (Pro)</string>
+    <string name="level_quick_log_title_format">%1$s 表面</string>
+    <string name="level_quick_log_notes">来自实时气泡水平仪的记录</string>
+    <string name="level_sim_bench_title">模拟倾角测试台（确定性）</string>
+    <string name="level_sim_preset_0">0° 水平</string>
+    <string name="level_sim_preset_roof">4:12 屋顶 (18.4°)</string>
+    <string name="level_sim_preset_45">45° 斜角</string>
+    <string name="level_sim_preset_90">90° 铅垂</string>
+    <string name="level_sim_roll_format">横滚: %1$.1f°</string>
+    <string name="level_sim_pitch_format">俯仰: %1$.1f°</string>
+    <string name="level_vial_cd_format">%1$s 模式下的气泡水平仪表盘</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">木工与锯切实验室</string>
+    <string name="carpentry_pro_gate_title">解锁斜切、楼梯与 AI 顾问</string>
+    <string name="carpentry_pro_gate_desc">预览 PlumbArc Pro，计算复合顶角线切割、IRC 楼梯斜梁、ADA 坡道，并运行 AI 木工排障助手。</string>
+    <string name="pro_gate_preview_btn">预览 Pro 功能</string>
+    <string name="pro_gate_compare_btn">对比方案</string>
+    <string name="carpentry_miter_title">斜切锯与顶角线计算</string>
+    <string name="carpentry_wall_corner_format">墙角角度: %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">顶角线倾角: %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">%1$d° 倾角</string>
+    <string name="carpentry_stair_ramp_title">IRC 楼梯斜梁与 ADA 坡道规划</string>
+    <string name="carpentry_stair_summary_format">%1$d 级踢面 @ %2$.2f\" · %3$d 级踏面 @ %4$.1f\" · 斜梁 %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">坡角 %1$.1f° · 铅垂切角 %2$.1f° · 水平切角 %3$.1f°</string>
+    <string name="carpentry_total_rise_format">总高差: %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">踏步深度: %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · 水平长 %4$.1f\" · 休息平台: %5$d</string>
+    <string name="carpentry_ramp_ratio_format">目标坡比 (1:X): 1:%1$.1f</string>
+    <string name="carpentry_ai_title">AI 木工排障助手</string>
+    <string name="carpentry_ai_chip_crown">解析顶角线切割</string>
+    <string name="carpentry_ai_chip_stair">审查楼梯规范</string>
+    <string name="carpentry_ai_chip_ramp">审查 ADA 坡道</string>
+    <string name="carpentry_ai_input_label">询问斜切、顶角线、楼梯或屋顶坡度</string>
+    <string name="carpentry_ai_run_btn">运行排障助手</string>
+    <string name="carpentry_ai_warning_format">警告: %1$s</string>
+    <string name="carpentry_ai_engine_format">引擎: %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">斜切锯切割示意图: %1$s</string>
+    <string name="carpentry_stair_diagram_cd">楼梯斜梁示意图</string>
+    <string name="carpentry_ramp_diagram_cd">ADA 坡道斜率示意图</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">工地角度记录本</string>
+    <string name="logbook_pro_gate_title">解锁房间记录本与规格表导出</string>
+    <string name="logbook_pro_gate_desc">预览 PlumbArc Pro，按房间或项目标签保存校准角度、对比角度差值并导出可打印的 PDF/PNG 施工规格表。</string>
+    <string name="logbook_empty_title">暂无记录的表面角度</string>
+    <string name="logbook_empty_body">在上方记录您的第一条表面读数，以追踪屋顶坡度、楼梯及偏差检查。</string>
+    <string name="logbook_btn_export_pdf">导出 PDF</string>
+    <string name="logbook_btn_export_png">导出 PNG</string>
+    <string name="logbook_save_live_format">保存当前读数 (%1$s)</string>
+    <string name="logbook_label_input">表面标签（例如：北侧椽子）</string>
+    <string name="logbook_note_input">可选工地备注</string>
+    <string name="logbook_btn_save">保存表面角度</string>
+    <string name="logbook_entry_metrics_format">%1$s (横滚 %2$.1f° · 俯仰 %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">删除记录</string>
+    <string name="logbook_tag_all">全部</string>
+    <string name="logbook_tag_roof">屋顶</string>
+    <string name="logbook_tag_stairs">楼梯</string>
+    <string name="logbook_tag_trim">饰线</string>
+    <string name="logbook_tag_deck">露台</string>
+    <string name="logbook_tag_general">常规</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">仪器设置</string>
+    <string name="settings_foss_title">离线 FOSS 本地存储</string>
+    <string name="settings_foss_subtitle">零网络权限 · 所有日志和校准数据均保留在本地设备。</string>
+    <string name="settings_foss_btn">离线隐私保证</string>
+    <string name="settings_account_title">账号与云端同步</string>
+    <string name="settings_account_desc">可选的免费云备份可在更换手机时保护您的工地记录本与两点校准数据。核心工具始终支持离线运行。</string>
+    <string name="settings_btn_sign_in_create">登录 / 创建账号</string>
+    <string name="settings_syncing">同步中…</string>
+    <string name="settings_btn_sync_now">立即同步</string>
+    <string name="settings_btn_log_out">退出登录</string>
+    <string name="settings_sync_ready">云端同步: 就绪</string>
+    <string name="settings_sync_in_progress">云端同步: 正在同步…</string>
+    <string name="settings_synced_at_format">于 %1$s 同步 · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc 免费版</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">免费</string>
+    <string name="settings_sub_pro_desc">已解锁全部木工、楼梯/ADA 规范、AI 助手及规格表导出工具。</string>
+    <string name="settings_sub_free_desc">对比免费版与 Pro 版，解锁复合斜切、楼梯设计与 PDF 导出。</string>
+    <string name="settings_btn_sub_details">订阅与方案详情</string>
+    <string name="settings_defaults_title">仪器默认项与传感器</string>
+    <string name="settings_cal_offset_format">校准偏移 — 横滚: %1$.2f° · 俯仰: %2$.2f°</string>
+    <string name="settings_btn_reset_cal">重置校准为出厂 0.0°</string>
+    <string name="settings_default_unit_label">默认坡度单位</string>
+    <string name="settings_haptics_title">0°/45°/90° 触觉定位</string>
+    <string name="settings_haptics_subtitle">到达基准水平/垂直角度时轻柔震动</string>
+    <string name="settings_audio_title">基准角度提示音</string>
+    <string name="settings_audio_subtitle">到达关键角度锁定时提供免提声音提示</string>
+    <string name="settings_sim_title">模拟倾角测试台</string>
+    <string name="settings_sim_subtitle">用于车间预览与测试的手动角度滑块</string>
+    <string name="settings_appearance_title">外观</string>
+    <string name="settings_dynamic_color_title">Material You 动态取色</string>
+    <string name="settings_dynamic_color_subtitle">使用系统壁纸颜色覆盖默认工业配色</string>
+    <string name="settings_data_privacy_title">数据与隐私</string>
+    <string name="settings_btn_backup_json">JSON 备份</string>
+    <string name="settings_btn_clear_cache">清除缓存</string>
+    <string name="settings_about_title">关于与反馈</string>
+    <string name="settings_btn_rate">评分</string>
+    <string name="settings_share_app_text">推荐 PlumbArc — 精密气泡水平仪、屋顶坡度与斜切锯计算器：https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">分享 PlumbArc</string>
+    <string name="settings_btn_feedback">发送反馈</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">开源许可</string>
+    <string name="settings_dev_title">开发者与预览</string>
+    <string name="settings_dev_preview_pro">预览 Pro 方案</string>
+    <string name="settings_dev_active_tier_format">当前方案: %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">退出云端同步？</string>
+    <string name="dialog_logout_body">您保存的表面记录、校准偏移和偏好设置仍会安全留在本地设备上。重新登录前云同步将暂停。</string>
+    <string name="dialog_delete_step1_title">删除云端账号？</string>
+    <string name="dialog_delete_step1_body">此操作将永久删除您的 PlumbArc 云端账号及所有已同步的云端备份。本地离线记录不会被清除。</string>
+    <string name="dialog_delete_step1_body_email">此操作将永久删除您的 PlumbArc 云端账号（%1$s）及所有已同步的云端备份。本地离线记录不会被清除。</string>
+    <string name="dialog_delete_step2_title">确认永久删除</string>
+    <string name="dialog_delete_step2_body">此操作无法撤销。您的云端备份与身份验证信息将从 PlumbArc 服务器中永久移除。</string>
+    <string name="dialog_delete_step2_confirm">永久删除</string>
+    <string name="dialog_delete_step2_keep">保留账号</string>
+    <string name="dialog_reauth_title">验证您的登录</string>
+    <string name="dialog_reauth_body">为保障安全，请在删除云端备份和账号前验证您最近的登录状态。</string>
+    <string name="dialog_reauth_password_label">当前密码</string>
+    <string name="dialog_reauth_google_confirm">通过 Google 验证并删除</string>
+    <string name="dialog_reauth_password_confirm">验证并删除</string>
+    <string name="dialog_clear_cache_title">清除导出缓存？</string>
+    <string name="dialog_clear_cache_body">从应用缓存中移除临时的 PDF、PNG 和 JSON 备份文件。您的 Room 表面记录本不受影响。</string>
+    <string name="password_hide_cd">隐藏密码</string>
+    <string name="password_show_cd">显示密码</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">隐私政策</string>
+    <string name="legal_terms_title">服务条款</string>
+    <string name="legal_licenses_title">开源与字体许可</string>
+    <string name="legal_privacy_h1">离线优先的测量工具</string>
+    <string name="legal_privacy_b1">PlumbArc 在您的设备本地处理所有加速度计倾斜读数、两点校准、斜切/楼梯计算及记录本数据。</string>
+    <string name="legal_privacy_h2">零广告与零追踪</string>
+    <string name="legal_privacy_b2">PlumbArc 不包含任何第三方广告 SDK、统计追踪器或行为画像模块。</string>
+    <string name="legal_privacy_h3_format">分发渠道 (%1$s)</string>
+    <string name="legal_privacy_b3_foss">FOSS 版本不请求任何网络权限，绝不会向设备外部发送数据。</string>
+    <string name="legal_privacy_b3_play" formatted="false">在 Google Play 版本中，登录和云端备份完全可选。若您使用 Google 或邮箱登录，备份将严格保存在您用户 ID 下的独立 PlumbArc Firebase 空间中。</string>
+    <string name="legal_privacy_h4">账号删除</string>
+    <string name="legal_privacy_b4">您可随时在“设置 -&gt; 账号与云端同步 -&gt; 删除账号”中导出本地 JSON 备份或永久删除云端账号与备份。</string>
+    <string name="legal_terms_h1">车间与工地参考工具</string>
+    <string name="legal_terms_b1">PlumbArc 提供数字水平仪、坡度、斜切、楼梯斜梁与 ADA 坡道计算功能，供车间和现场放样参考。</string>
+    <string name="legal_terms_h2">施工与规范核验</string>
+    <string name="legal_terms_b2">在切割结构构件或进行永久安装前，请务必使用物理基准水平仪复核传感器校准，并确认当地建筑规范（如 IRC/ADA）。</string>
+    <string name="legal_terms_h3">订阅与本地预览</string>
+    <string name="legal_terms_b3">核心水平仪、单位、两点校准与去皮功能永久免费。Pro 工具可通过 Google Play 或 Pro 预览模式体验。</string>
+    <string name="legal_licenses_h1">PlumbArc 源码许可</string>
+    <string name="legal_licenses_b1">基于 Apache License 2.0 开源。仓库地址：github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">内置字体 (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">Chakra Petch、JetBrains Mono 与 IBM Plex Sans 均本地打包，不发起任何远程字体请求。</string>
+    <string name="legal_licenses_h3">Android 与 Jetpack 组件库</string>
+    <string name="legal_licenses_b3">基于 Apache 2.0 协议的 Jetpack Compose、Material 3、Room、DataStore、Glance 与 Navigation 构建。</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">离线隐私</string>
+    <string name="auth_title_play">云备份账号</string>
+    <string name="auth_foss_card_title" formatted="false">100% 离线 FOSS 版本</string>
+    <string name="auth_foss_card_body">此 F-Droid / GitHub 构建不请求任何网络权限，也无需注册账号。请使用设置中的本地 JSON 备份导出记录本。</string>
+    <string name="auth_btn_continue_offline">继续离线使用</string>
+    <string name="auth_play_hero_title">可选云端备份</string>
+    <string name="auth_play_hero_subtitle" formatted="false">跨设备备份工地记录本与两点校准数据。所有水平仪与锯切工具均保持 100% 离线。</string>
+    <string name="auth_btn_continue_offline_later">离线继续（暂不登录）</string>
+    <string name="auth_btn_google">使用 Google 继续</string>
+    <string name="auth_or_email">或使用邮箱</string>
+    <string name="auth_field_name">姓名（可选）</string>
+    <string name="auth_field_email">电子邮箱</string>
+    <string name="auth_btn_forgot_password">忘记密码？</string>
+    <string name="auth_btn_create_account">创建账号</string>
+    <string name="auth_btn_sign_in_email">邮箱登录</string>
+    <string name="auth_mode_sign_in">登录</string>
+    <string name="auth_field_password">密码</string>
+    <string name="auth_password_min_length">至少 6 个字符</string>
+    <string name="auth_reset_title">重置密码</string>
+    <string name="auth_reset_body">输入您的账号邮箱，我们将发送密码重置链接。</string>
+    <string name="auth_reset_btn_send">发送重置链接</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">PlumbArc 方案</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO 已激活</string>
+    <string name="sub_badge_free">PLUMBARC 免费版</string>
+    <string name="sub_hero_pro_title">全套工坊工具已解锁</string>
+    <string name="sub_hero_free_title">升级至 PlumbArc Pro</string>
+    <string name="sub_hero_pro_desc">复合斜切与顶角线计算、IRC/ADA 楼梯坡道设计、AI 排障助手与 PDF/PNG 规格表。</string>
+    <string name="sub_hero_free_desc">解锁复合斜切公式、楼梯/ADA 坡道规划与施工规格表导出。</string>
+    <string name="sub_comparison_title">免费版与 Pro 版功能对比</string>
+    <string name="sub_comparison_columns">免费 · PRO</string>
+    <string name="sub_cd_included_free">免费版包含</string>
+    <string name="sub_cd_pro_only">仅限 Pro</string>
+    <string name="sub_cd_included_pro">Pro 版包含</string>
+    <string name="sub_choose_plan">选择方案</string>
+    <string name="sub_btn_switch_free">切回免费方案</string>
+    <string name="sub_btn_unlock_plan_format">解锁 Pro (%1$s)</string>
+    <string name="sub_btn_restore">恢复购买</string>
+    <string name="sub_btn_manage_play">在 Play 管理</string>
+    <string name="sub_dialog_preview_title">免费体验 PlumbArc Pro</string>
+    <string name="sub_dialog_preview_foss">立即激活 Pro 预览，免费测试所有斜切、楼梯、离线顾问及规格表导出功能。</string>
+    <string name="sub_dialog_preview_play">%1$s 方案的 Play 商店结账将在正式发布时接入。您现在可以免费激活 Pro 预览测试全部功能。</string>
+    <string name="sub_dialog_preview_confirm">激活 Pro 预览</string>
+    <string name="sub_dialog_preview_dismiss">暂不</string>
+
+    <string name="plan_monthly_title">按月</string>
+    <string name="plan_monthly_price">$2.99 / 月</string>
+    <string name="plan_monthly_subtitle">灵活按月订阅</string>
+    <string name="plan_yearly_title">按年</string>
+    <string name="plan_yearly_price">$14.99 / 年</string>
+    <string name="plan_yearly_badge" formatted="false">立省 58%</string>
+    <string name="plan_yearly_subtitle">施工人员超值之选</string>
+    <string name="plan_lifetime_title">终身版</string>
+    <string name="plan_lifetime_price">$29.99 买断</string>
+    <string name="plan_lifetime_badge">一次付费</string>
+    <string name="plan_lifetime_subtitle">一次付费，永久拥有 Pro 工具</string>
+
+    <string name="plan_feat_levels">360° 牛眼、水平与垂直水平仪</string>
+    <string name="plan_feat_units" formatted="false">角度、% 坡度、屋顶坡比 (X:12) 与 mm/m</string>
+    <string name="plan_feat_calibration">两点校准、相对归零与卡位提示</string>
+    <string name="plan_feat_miter">复合斜切与顶角线锯切计算器</string>
+    <string name="plan_feat_stair_ramp">IRC 楼梯斜梁与 ADA 坡道规划</string>
+    <string name="plan_feat_ai">AI 木工排障助手</string>
+    <string name="plan_feat_logbook">工地角度记录本 + PDF / PNG 规格表</string>
+</resources>

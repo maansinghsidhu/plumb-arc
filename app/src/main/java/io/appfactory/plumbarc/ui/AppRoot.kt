@@ -28,6 +28,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,6 +42,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.appfactory.plumbarc.AppContainer
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.data.export.SpecSheetExportResult
 import io.appfactory.plumbarc.data.preferences.ThemeMode
 import io.appfactory.plumbarc.domain.model.SlopeUnit
@@ -148,7 +150,7 @@ private fun AppRootEffects(
         val result =
             snackbarHostState.showSnackbar(
                 message = message,
-                actionLabel = if (exportResult != null) "Share" else null,
+                actionLabel = if (exportResult != null) context.getString(R.string.action_share) else null,
                 duration = SnackbarDuration.Short,
             )
         if (result == SnackbarResult.ActionPerformed && exportResult != null) {
@@ -195,7 +197,12 @@ private fun shareExportedFile(context: Context, exported: SpecSheetExportResult)
                 putExtra(Intent.EXTRA_STREAM, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-        context.startActivity(Intent.createChooser(shareIntent, "Share ${exported.file.name}"))
+        context.startActivity(
+            Intent.createChooser(
+                shareIntent,
+                context.getString(R.string.export_share_chooser_title, exported.file.name),
+            ),
+        )
     }
 }
 
@@ -203,6 +210,7 @@ private fun shareExportedFile(context: Context, exported: SpecSheetExportResult)
 private fun PlumbArcBottomBar(currentRoute: String, navController: NavHostController) {
     NavigationBar {
         PlumbArcDestination.entries.forEach { dest ->
+            val label = stringResource(dest.labelRes)
             NavigationBarItem(
                 selected = currentRoute == dest.route,
                 onClick = {
@@ -212,8 +220,8 @@ private fun PlumbArcBottomBar(currentRoute: String, navController: NavHostContro
                         restoreState = true
                     }
                 },
-                icon = { Icon(dest.icon, contentDescription = dest.label) },
-                label = { Text(dest.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                icon = { Icon(dest.icon, contentDescription = label) },
+                label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag(dest.navTag),
             )
         }

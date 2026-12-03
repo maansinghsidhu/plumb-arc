@@ -1,8 +1,20 @@
 package io.appfactory.plumbarc.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.plumbarc.R
+
 enum class MiterMode(val label: String) {
     SIMPLE_MITER("Simple Miter"),
     COMPOUND_CROWN("Compound Crown"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SIMPLE_MITER -> R.string.miter_mode_simple
+                COMPOUND_CROWN -> R.string.miter_mode_compound
+            }
 }
 
 data class MiterInput(
@@ -25,6 +37,15 @@ data class MiterResult(
 enum class StairRampMode(val label: String) {
     STAIR_STRINGER("Stair Stringer"),
     ADA_RAMP("ADA Ramp"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                STAIR_STRINGER -> R.string.planner_mode_stair
+                ADA_RAMP -> R.string.planner_mode_ramp
+            }
 }
 
 data class StairInput(

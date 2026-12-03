@@ -1,0 +1,17 @@
+PlumbArc est la boîte à outils de nivellement de précision ultime pour les menuisiers, artisans et bricoleurs sur Android. Associant instruments de mesure professionnels et calculs avancés, PlumbArc garantit une précision absolue pour poser des placards, charpenter un toit, tracer un escalier ou contrôler une rampe ADA.
+
+### Fonctionnalités clés et instruments de précision
+
+* **Niveaux à bulle 360° et linéaires haute précision** : Niveaux horizontal et vertical avec crans haptiques et sonores à 0°/45°/90°, calibration en 2 points et tare relative.
+* **Lectures instantanées multi-unités** : Passez sans effort des Degrés au % de pente, Pente de toit (X:12) et mm/m.
+* **Calculateur d'onglet composé et corniches** : Calculez les angles exacts d'onglet et de biseau avec schémas de coupe en direct.
+* **Planificateur d'escaliers IRC et rampes ADA** : Concevez des escaliers et rampes conformes aux normes IRC et ADA en un instant.
+* **Assistant IA de menuiserie** : Heuristiques intégrées hors ligne (et assistance Gemini AI facultative dans la version Google Play).
+* **Carnet d'angles et exportation** : Enregistrez vos mesures et exportez des fiches techniques imprimables en PDF et PNG sur le chantier.
+* **Atouts natifs Android** : Widget Glance sur l'écran d'accueil et tuile de Réglages rapides pour un accès instantané.
+
+### Confidentialité, distribution et formules
+
+* **100% open source et FOSS hors ligne** : La version FOSS fonctionne totalement hors ligne, sans permission réseau, sans télémétrie ni publicité.
+* **Sauvegarde cloud facultative** : La version Google Play propose une sauvegarde chiffrée optionnelle ainsi que l'export JSON local.
+* **Offres Gratuit et Pro transparentes** : Niveau, unités, calibration et tare sont gratuits. Débloquez Pro pour les onglets composés, plans IRC/ADA, l'IA et l'export PDF/PNG.

@@ -19,9 +19,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.domain.model.LevelMode
 import io.appfactory.plumbarc.ui.theme.LocalPlumbArcColors
 import io.appfactory.plumbarc.ui.theme.PlumbArcColors
@@ -73,12 +75,15 @@ fun LevelVialCanvas(
             LevelMode.VERTICAL -> modifier.fillMaxWidth().height(220.dp)
         }
 
+    val modeName = stringResource(mode.labelRes)
+    val gaugeContentDescription = stringResource(R.string.level_vial_cd_format, modeName)
+
     Canvas(
         modifier =
         canvasModifier
             .testTag("level_vial_canvas")
             .semantics {
-                contentDescription = "Spirit level gauge in ${mode.label} mode"
+                contentDescription = gaugeContentDescription
             },
     ) {
         val spec =

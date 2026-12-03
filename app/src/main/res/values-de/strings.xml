@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PlumbArc</string>
+    <string name="tile_instant_level">Wasserwaage</string>
+    <string name="widget_description">Schnellreferenz für gespeicherte Winkel und Dachneigung</string>
+    <string name="shortcut_level_short">Wasserwaage</string>
+    <string name="shortcut_level_long">Kalibrierte Wasserwaage öffnen</string>
+    <string name="shortcut_pitch_short">Dachneigung</string>
+    <string name="shortcut_pitch_long">Dachneigung messen (X:12)</string>
+    <string name="shortcut_miter_short">Gehrung</string>
+    <string name="shortcut_miter_long">Gehrungs- &amp; Zierleistenrechner öffnen</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">Waage</string>
+    <string name="nav_carpentry">Holzbau</string>
+    <string name="nav_logbook">Logbuch</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Zurück</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_continue">Weiter</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_hide">Ausblenden</string>
+    <string name="action_show">Anzeigen</string>
+    <string name="action_share">Teilen</string>
+    <string name="export_share_chooser_title">%1$s teilen</string>
+    <string name="brand_emblem_cd">PlumbArc Präzisions-Wasserwaagen-Emblem</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Systemstandard</string>
+    <string name="settings_language_title">Sprache</string>
+    <string name="settings_language_change">Ändern</string>
+    <string name="settings_language_dialog_title">Sprache wählen</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">360°-Dosenlibelle</string>
+    <string name="level_mode_bullseye_short">Dosenlibelle</string>
+    <string name="level_mode_horizontal_label">Horizontal-Libelle</string>
+    <string name="level_mode_horizontal_short">Horizontal</string>
+    <string name="level_mode_vertical_label">Vertikal-Lot</string>
+    <string name="level_mode_vertical_short">Vertikal</string>
+
+    <string name="slope_unit_degrees_label">Grad</string>
+    <string name="slope_unit_degrees_short">Grad</string>
+    <string name="slope_unit_percent_label">Prozent Gefälle</string>
+    <string name="slope_unit_percent_short" formatted="false">% Gefälle</string>
+    <string name="slope_unit_pitch_label">Dachneigung</string>
+    <string name="slope_unit_pitch_short">Neigung</string>
+    <string name="slope_unit_mm_label">mm / Meter</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">Einfache Gehrung</string>
+    <string name="miter_mode_compound">Kombischnitt</string>
+    <string name="planner_mode_stair">Treppenwange</string>
+    <string name="planner_mode_ramp">ADA-Rampe</string>
+    <string name="advisor_query_crown">Zierleisten- &amp; Gehrungs-Setup</string>
+    <string name="advisor_query_stair">IRC-Treppenprüfung</string>
+    <string name="advisor_query_ramp">ADA-Rampenprüfung</string>
+    <string name="advisor_query_custom">Eigene Frage</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · NEIGUNG</string>
+    <string name="widget_no_logs">Noch keine Flächen erfasst</string>
+    <string name="widget_btn_open_level">Waage öffnen</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">2-Punkt-kalibriert · Offline-Instrument</string>
+    <string name="level_status_factory_zero">Werks-Nullpunkt · Tippe Kalibrieren (2-Punkt)</string>
+    <string name="level_sim_chip">Sim</string>
+    <string name="level_tip_title">Präzisions-Tipp</string>
+    <string name="level_tip_body">Nutze 2-Punkt-Kalibrierung (180° drehen) auf einer ebenen Fläche und Tara zum Vergleichen relativer Neigungen.</string>
+    <string name="level_tip_dismiss_cd">Tipp schließen</string>
+    <string name="level_x_roll_format">X-Rollen: %1$.1f°</string>
+    <string name="level_y_pitch_format">Y-Neigung: %1$.1f°</string>
+    <string name="level_badge_hold">HALTEN</string>
+    <string name="level_badge_lock_format">RAST %1$d°</string>
+    <string name="level_tare_active">TARA AKTIV</string>
+    <string name="level_btn_held">Gehalten</string>
+    <string name="level_btn_hold">Halten</string>
+    <string name="level_btn_clear_tare">Tara löschen</string>
+    <string name="level_btn_tare_zero">Tara Null</string>
+    <string name="level_btn_flip_180">180° drehen (2/2)</string>
+    <string name="level_btn_calibrate">Kalibrieren</string>
+    <string name="level_btn_log_angle">Speichern</string>
+    <string name="level_btn_log_pro">Log (Pro)</string>
+    <string name="level_quick_log_title_format">%1$s-Fläche</string>
+    <string name="level_quick_log_notes">Live von der Wasserwaage erfasst</string>
+    <string name="level_sim_bench_title">Simulierte Neigungsbank (deterministisch)</string>
+    <string name="level_sim_preset_0">0° Waage</string>
+    <string name="level_sim_preset_roof">4:12 Dach (18.4°)</string>
+    <string name="level_sim_preset_45">45° Gehrung</string>
+    <string name="level_sim_preset_90">90° Lot</string>
+    <string name="level_sim_roll_format">Rollen: %1$.1f°</string>
+    <string name="level_sim_pitch_format">Neigung: %1$.1f°</string>
+    <string name="level_vial_cd_format">Wasserwaagen-Anzeige im Modus %1$s</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">Holzbau &amp; Sägelabor</string>
+    <string name="carpentry_pro_gate_title">Gehrung, Treppe &amp; KI-Berater freischalten</string>
+    <string name="carpentry_pro_gate_desc">Teste PlumbArc Pro für kombinierte Zierleistenschnitte, IRC-Treppenwangen, ADA-Rampen und den KI-Holzbauberater.</string>
+    <string name="pro_gate_preview_btn">Pro-Funktionen testen</string>
+    <string name="pro_gate_compare_btn">Tarife vergleichen</string>
+    <string name="carpentry_miter_title">Kapp-, Gehrungs- &amp; Zierleistensäge</string>
+    <string name="carpentry_wall_corner_format">Wandeckenwinkel: %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">Leisten-Neigungswinkel: %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">%1$d° Winkel</string>
+    <string name="carpentry_stair_ramp_title">Treppenwangen- &amp; ADA-Rampenplaner</string>
+    <string name="carpentry_stair_summary_format">%1$d Steigungen @ %2$.2f\" · %3$d Auftritte @ %4$.1f\" · Wange %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">Neigung %1$.1f° · Lot %2$.1f° · Sohlschnitt %3$.1f°</string>
+    <string name="carpentry_total_rise_format">Gesamthöhe: %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">Auftrittstiefe: %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · Länge %4$.1f\" · Podeste: %5$d</string>
+    <string name="carpentry_ramp_ratio_format">Zielverhältnis (1:X): 1:%1$.1f</string>
+    <string name="carpentry_ai_title">KI-Holzbau-Problemlöser</string>
+    <string name="carpentry_ai_chip_crown">Zierleiste erklären</string>
+    <string name="carpentry_ai_chip_stair">Treppennorm prüfen</string>
+    <string name="carpentry_ai_chip_ramp">ADA-Rampe prüfen</string>
+    <string name="carpentry_ai_input_label">Frage zu Gehrung, Leiste, Treppe oder Dachneigung</string>
+    <string name="carpentry_ai_run_btn">Berater starten</string>
+    <string name="carpentry_ai_warning_format">Warnung: %1$s</string>
+    <string name="carpentry_ai_engine_format">Engine: %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">Gehrungssägen-Schnittdiagramm: %1$s</string>
+    <string name="carpentry_stair_diagram_cd">Treppenwangen-Diagramm</string>
+    <string name="carpentry_ramp_diagram_cd">ADA-Rampenneigungs-Diagramm</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">Baustellen-Winkellogbuch</string>
+    <string name="logbook_pro_gate_title">Raum-Logbuch &amp; Datenblatt-Export freischalten</string>
+    <string name="logbook_pro_gate_desc">Teste PlumbArc Pro, um kalibrierte Flächenmessungen nach Projekt-Tag zu speichern, Abweichungen zu vergleichen und PDF/PNG-Datenblätter zu exportieren.</string>
+    <string name="logbook_empty_title">Noch keine Flächenwinkel gespeichert</string>
+    <string name="logbook_empty_body">Erfasse oben deine erste Messung, um Dachneigungen, Treppen und Differenzen zu verfolgen.</string>
+    <string name="logbook_btn_export_pdf">PDF exportieren</string>
+    <string name="logbook_btn_export_png">PNG exportieren</string>
+    <string name="logbook_save_live_format">Live-Messwert speichern (%1$s)</string>
+    <string name="logbook_label_input">Flächenname (z. B. Nordsparren)</string>
+    <string name="logbook_note_input">Optionale Baustellennotiz</string>
+    <string name="logbook_btn_save">Flächenwinkel speichern</string>
+    <string name="logbook_entry_metrics_format">%1$s (Rollen %2$.1f° · Neigung %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">Messung löschen</string>
+    <string name="logbook_tag_all">Alle</string>
+    <string name="logbook_tag_roof">Dach</string>
+    <string name="logbook_tag_stairs">Treppe</string>
+    <string name="logbook_tag_trim">Leiste</string>
+    <string name="logbook_tag_deck">Terrasse</string>
+    <string name="logbook_tag_general">Allgemein</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Geräteeinstellungen</string>
+    <string name="settings_foss_title">Offline-FOSS-Speicher</string>
+    <string name="settings_foss_subtitle">Keine Internetberechtigung · Alle Logs &amp; Kalibrierung bleiben lokal.</string>
+    <string name="settings_foss_btn">Offline-Datenschutzgarantie</string>
+    <string name="settings_account_title">Konto &amp; Cloud-Sync</string>
+    <string name="settings_account_desc">Optionales kostenloses Cloud-Backup sichert dein Flächen-Logbuch und die 2-Punkt-Kalibrierung beim Gerätewechsel. Kernwerkzeuge arbeiten immer offline.</string>
+    <string name="settings_btn_sign_in_create">Anmelden / Konto erstellen</string>
+    <string name="settings_syncing">Synchronisiere…</string>
+    <string name="settings_btn_sync_now">Jetzt synchronisieren</string>
+    <string name="settings_btn_log_out">Abmelden</string>
+    <string name="settings_sync_ready">Cloud-Sync: Bereit</string>
+    <string name="settings_sync_in_progress">Cloud-Sync: Läuft…</string>
+    <string name="settings_synced_at_format">Synchronisiert um %1$s · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc Free</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">FREE</string>
+    <string name="settings_sub_pro_desc">Alle Holzbau-, Treppen-/ADA-, KI- und Datenblatt-Exportfunktionen freigeschaltet.</string>
+    <string name="settings_sub_free_desc">Vergleiche Free &amp; Pro für Kombischnitte, Treppenplanung &amp; PDF-Exporte.</string>
+    <string name="settings_btn_sub_details">Abo &amp; Tarifdetails</string>
+    <string name="settings_defaults_title">Gerätestandards &amp; Sensor</string>
+    <string name="settings_cal_offset_format">Kalibrierungs-Offset — Rollen: %1$.2f° · Neigung: %2$.2f°</string>
+    <string name="settings_btn_reset_cal">Kalibrierung auf Werk 0.0° zurücksetzen</string>
+    <string name="settings_default_unit_label">Standard-Neigungseinheit</string>
+    <string name="settings_haptics_title">Haptische 0°/45°/90°-Rastung</string>
+    <string name="settings_haptics_subtitle">Sanft vibrieren bei Erreichen der Hauptwinkel</string>
+    <string name="settings_audio_title">Akustischer Rastton</string>
+    <string name="settings_audio_subtitle">Freihändige Tonbestätigung bei Winkelrastung</string>
+    <string name="settings_sim_title">Simulierte Neigungsbank</string>
+    <string name="settings_sim_subtitle">Manuelle Schieberegler für Vorschau &amp; Tests</string>
+    <string name="settings_appearance_title">Darstellung</string>
+    <string name="settings_dynamic_color_title">Material You Dynamische Farben</string>
+    <string name="settings_dynamic_color_subtitle">Palette durch System-Hintergrundfarben ersetzen</string>
+    <string name="settings_data_privacy_title">Daten &amp; Datenschutz</string>
+    <string name="settings_btn_backup_json">JSON-Backup</string>
+    <string name="settings_btn_clear_cache">Cache leeren</string>
+    <string name="settings_about_title">Über &amp; Feedback</string>
+    <string name="settings_btn_rate">Bewerten</string>
+    <string name="settings_share_app_text">Entdecke PlumbArc — präzise Wasserwaage, Dachneigung und Gehrungssägen-Rechner: https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">PlumbArc teilen</string>
+    <string name="settings_btn_feedback">Feedback senden</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">Lizenzen</string>
+    <string name="settings_dev_title">Entwickler &amp; Vorschau</string>
+    <string name="settings_dev_preview_pro">Pro-Stufe testen</string>
+    <string name="settings_dev_active_tier_format">Aktiver Tarif: %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">Aus Cloud-Sync abmelden?</string>
+    <string name="dialog_logout_body">Deine gespeicherten Flächen-Logs, Kalibrierungen und Einstellungen bleiben sicher auf diesem Gerät. Der Cloud-Sync pausiert, bis du dich erneut anmeldest.</string>
+    <string name="dialog_delete_step1_title">Cloud-Konto löschen?</string>
+    <string name="dialog_delete_step1_body">Dies löscht dein PlumbArc-Cloud-Konto und alle synchronisierten Backups dauerhaft. Deine lokalen Gerätedaten werden nicht gelöscht.</string>
+    <string name="dialog_delete_step1_body_email">Dies löscht dein PlumbArc-Cloud-Konto (%1$s) und alle synchronisierten Backups dauerhaft. Deine lokalen Gerätedaten werden nicht gelöscht.</string>
+    <string name="dialog_delete_step2_title">Dauerhafte Löschung bestätigen</string>
+    <string name="dialog_delete_step2_body">Dieser Vorgang kann nicht rückgängig gemacht werden. Deine Cloud-Backups und dein Anmeldeprofil werden dauerhaft von den PlumbArc-Servern entfernt.</string>
+    <string name="dialog_delete_step2_confirm">Dauerhaft löschen</string>
+    <string name="dialog_delete_step2_keep">Konto behalten</string>
+    <string name="dialog_reauth_title">Anmeldung bestätigen</string>
+    <string name="dialog_reauth_body">Bitte bestätige aus Sicherheitsgründen deine aktuelle Anmeldung, bevor du Konto und Cloud-Backups löschst.</string>
+    <string name="dialog_reauth_password_label">Aktuelles Passwort</string>
+    <string name="dialog_reauth_google_confirm">Mit Google bestätigen &amp; löschen</string>
+    <string name="dialog_reauth_password_confirm">Bestätigen &amp; löschen</string>
+    <string name="dialog_clear_cache_title">Export-Cache leeren?</string>
+    <string name="dialog_clear_cache_body">Entfernt temporäre exportierte PDF-, PNG- und JSON-Backups aus dem App-Cache. Dein Room-Flächenlogbuch bleibt unberührt.</string>
+    <string name="password_hide_cd">Passwort verbergen</string>
+    <string name="password_show_cd">Passwort anzeigen</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">Datenschutzerklärung</string>
+    <string name="legal_terms_title">Nutzungsbedingungen</string>
+    <string name="legal_licenses_title">Open-Source- &amp; Schriftlizenzen</string>
+    <string name="legal_privacy_h1">Offline-First-Instrument</string>
+    <string name="legal_privacy_b1">PlumbArc verarbeitet alle Beschleunigungssensor-Messwerte, 2-Punkt-Kalibrierungen, Gehrungs-/Treppenberechnungen und Logbuchdaten lokal auf deinem Gerät.</string>
+    <string name="legal_privacy_h2">Keine Werbung &amp; kein Tracking</string>
+    <string name="legal_privacy_b2">PlumbArc enthält keine Werbe-SDKs von Drittanbietern, keine Analyse-Tracker und kein Verhaltens-Profiling.</string>
+    <string name="legal_privacy_h3_format">Vertriebskanal (%1$s)</string>
+    <string name="legal_privacy_b3_foss">Die FOSS-Version fordert keinerlei Internetberechtigungen an und überträgt niemals Daten von deinem Gerät.</string>
+    <string name="legal_privacy_b3_play" formatted="false">In der Google-Play-Version sind Anmeldung und Cloud-Backup zu 100% optional. Bei Anmeldung mit Google oder E-Mail wird dein Backup streng isoliert im PlumbArc-Firebase-Mandanten unter deiner Benutzer-ID gespeichert.</string>
+    <string name="legal_privacy_h4">Kontolöschung</string>
+    <string name="legal_privacy_b4">Du kannst jederzeit ein lokales JSON-Backup exportieren oder dein Cloud-Konto samt Backups dauerhaft unter Einstellungen -&gt; Konto &amp; Cloud-Sync -&gt; Konto löschen entfernen.</string>
+    <string name="legal_terms_h1">Werkstatt-Referenzwerkzeug</string>
+    <string name="legal_terms_b1">PlumbArc bietet digitale Nivellier-, Neigungs-, Gehrungs-, Treppenwangen- und ADA-Rampen-Rechenhilfen als Referenz für Werkstatt und Baustelle.</string>
+    <string name="legal_terms_h2">Fachliche &amp; Normen-Prüfung</string>
+    <string name="legal_terms_b2">Überprüfe die Sensorkalibrierung stets mit einer physischen Referenz-Wasserwaage und beachte lokale Bauvorschriften (IRC/ADA/DIN) vor tragenden Zuschnitten.</string>
+    <string name="legal_terms_h3">Abonnements &amp; lokale Vorschau</string>
+    <string name="legal_terms_b3">Basis-Wasserwaage, Einheiten, 2-Punkt-Kalibrierung und Tara bleiben kostenlos. Pro-Tools können bei aktivierter Abrechnung über Google Play oder die Pro-Vorschau genutzt werden.</string>
+    <string name="legal_licenses_h1">PlumbArc-Quellcode-Lizenz</string>
+    <string name="legal_licenses_b1">Open Source unter der Apache-Lizenz 2.0. Repository: github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">Mitgelieferte Schriften (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">Chakra Petch, JetBrains Mono und IBM Plex Sans sind lokal eingebettet ohne externe Schriftabrufe.</string>
+    <string name="legal_licenses_h3">Android- &amp; Jetpack-Bibliotheken</string>
+    <string name="legal_licenses_b3">Erstellt mit Jetpack Compose, Material 3, Room, DataStore, Glance und Navigation unter Apache 2.0.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">Offline-Datenschutz</string>
+    <string name="auth_title_play">Cloud-Backup-Konto</string>
+    <string name="auth_foss_card_title" formatted="false">100% Offline-FOSS-Edition</string>
+    <string name="auth_foss_card_body">Dieser F-Droid- / GitHub-Build benötigt keine Internetberechtigung und kein Konto. Nutze das lokale JSON-Backup in den Einstellungen zum Exportieren deines Logbuchs.</string>
+    <string name="auth_btn_continue_offline">Offline fortfahren</string>
+    <string name="auth_play_hero_title">Optionales Cloud-Backup</string>
+    <string name="auth_play_hero_subtitle" formatted="false">Sichere dein Baustellen-Logbuch und deine 2-Punkt-Kalibrierung geräteübergreifend. Alle Waagen- und Sägewerkzeuge bleiben 100% offline.</string>
+    <string name="auth_btn_continue_offline_later">Offline fortfahren (Jetzt nicht)</string>
+    <string name="auth_btn_google">Weiter mit Google</string>
+    <string name="auth_or_email">ODER PER E-MAIL</string>
+    <string name="auth_field_name">Vollständiger Name (optional)</string>
+    <string name="auth_field_email">E-Mail-Adresse</string>
+    <string name="auth_btn_forgot_password">Passwort vergessen?</string>
+    <string name="auth_btn_create_account">Konto erstellen</string>
+    <string name="auth_btn_sign_in_email">Mit E-Mail anmelden</string>
+    <string name="auth_mode_sign_in">Anmelden</string>
+    <string name="auth_field_password">Passwort</string>
+    <string name="auth_password_min_length">Mindestens 6 Zeichen</string>
+    <string name="auth_reset_title">Passwort zurücksetzen</string>
+    <string name="auth_reset_body">Gib die E-Mail-Adresse deines Kontos ein, um einen Link zum Zurücksetzen zu erhalten.</string>
+    <string name="auth_reset_btn_send">Link senden</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">PlumbArc-Tarife</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO AKTIV</string>
+    <string name="sub_badge_free">PLUMBARC FREE</string>
+    <string name="sub_hero_pro_title">Komplette Werkstatt-Suite aktiv</string>
+    <string name="sub_hero_free_title">Upgrade auf PlumbArc Pro</string>
+    <string name="sub_hero_pro_desc">Gehrungs- &amp; Zierleistenrechner, IRC/ADA-Planung, KI-Berater und PDF/PNG-Datenblätter.</string>
+    <string name="sub_hero_free_desc">Schalte Kombischnitte, Treppen-/ADA-Planer und Datenblatt-Exporte frei.</string>
+    <string name="sub_comparison_title">Funktionen: Free vs. Pro</string>
+    <string name="sub_comparison_columns">FREE · PRO</string>
+    <string name="sub_cd_included_free">In Free enthalten</string>
+    <string name="sub_cd_pro_only">Nur Pro</string>
+    <string name="sub_cd_included_pro">In Pro enthalten</string>
+    <string name="sub_choose_plan">Tarif wählen</string>
+    <string name="sub_btn_switch_free">Zurück zum Free-Tarif</string>
+    <string name="sub_btn_unlock_plan_format">Pro freischalten (%1$s)</string>
+    <string name="sub_btn_restore">Wiederherstellen</string>
+    <string name="sub_btn_manage_play">Bei Play verwalten</string>
+    <string name="sub_dialog_preview_title">PlumbArc Pro kostenlos testen</string>
+    <string name="sub_dialog_preview_foss">Aktiviere jetzt die Pro-Vorschau, um Gehrung, Treppen, Offline-Berater und Datenblatt-Exporte kostenlos zu testen.</string>
+    <string name="sub_dialog_preview_play">Der Play-Store-Checkout für den Tarif %1$s wird zum Start angebunden. Du kannst jetzt kostenlos die Pro-Vorschau aktivieren.</string>
+    <string name="sub_dialog_preview_confirm">Pro-Vorschau aktivieren</string>
+    <string name="sub_dialog_preview_dismiss">Jetzt nicht</string>
+
+    <string name="plan_monthly_title">Monatlich</string>
+    <string name="plan_monthly_price">$2.99 / Mon.</string>
+    <string name="plan_monthly_subtitle">Flexibler Monatszugang</string>
+    <string name="plan_yearly_title">Jährlich</string>
+    <string name="plan_yearly_price">$14.99 / Jahr</string>
+    <string name="plan_yearly_badge" formatted="false">58% SPAREN</string>
+    <string name="plan_yearly_subtitle">Bester Wert für Handwerker</string>
+    <string name="plan_lifetime_title">Lebenslang</string>
+    <string name="plan_lifetime_price">$29.99 einmalig</string>
+    <string name="plan_lifetime_badge">EINMALZAHLUNG</string>
+    <string name="plan_lifetime_subtitle">Einmal zahlen, Pro für immer behalten</string>
+
+    <string name="plan_feat_levels">360°-Dosenlibelle, Horizontal- &amp; Vertikalwaage</string>
+    <string name="plan_feat_units" formatted="false">Grad, % Gefälle, Dachneigung (X:12) &amp; mm/m</string>
+    <string name="plan_feat_calibration">2-Punkt-Kalibrierung, relative Tara &amp; Rastungen</string>
+    <string name="plan_feat_miter">Kombinierter Gehrungs- &amp; Zierleistenrechner</string>
+    <string name="plan_feat_stair_ramp">IRC-Treppenwangen- &amp; ADA-Rampenplaner</string>
+    <string name="plan_feat_ai">KI-Holzbau-Problemlöser</string>
+    <string name="plan_feat_logbook">Winkellogbuch + PDF- / PNG-Datenblätter</string>
+</resources>

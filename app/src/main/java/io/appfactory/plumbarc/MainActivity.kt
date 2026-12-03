@@ -1,5 +1,6 @@
 package io.appfactory.plumbarc
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.appfactory.plumbarc.domain.model.SlopeUnit
+import io.appfactory.plumbarc.platform.AppLocaleManager
 import io.appfactory.plumbarc.ui.AppRoot
 import io.appfactory.plumbarc.ui.PlumbArcDestination
 
@@ -20,6 +22,10 @@ class MainActivity : ComponentActivity() {
 
     private var launchRoute by mutableStateOf(PlumbArcDestination.LEVEL.route)
     private var launchUnit by mutableStateOf<SlopeUnit?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

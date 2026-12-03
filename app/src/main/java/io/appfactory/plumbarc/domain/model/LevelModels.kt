@@ -1,9 +1,31 @@
 package io.appfactory.plumbarc.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.plumbarc.R
+
 enum class LevelMode(val label: String, val shortLabel: String) {
     BULLSEYE("360° Bullseye", "Bullseye"),
     HORIZONTAL("Horizontal Vial", "Horizontal"),
     VERTICAL("Vertical Plumb", "Vertical"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                BULLSEYE -> R.string.level_mode_bullseye_label
+                HORIZONTAL -> R.string.level_mode_horizontal_label
+                VERTICAL -> R.string.level_mode_vertical_label
+            }
+
+    @get:StringRes
+    val shortLabelRes: Int
+        get() =
+            when (this) {
+                BULLSEYE -> R.string.level_mode_bullseye_short
+                HORIZONTAL -> R.string.level_mode_horizontal_short
+                VERTICAL -> R.string.level_mode_vertical_short
+            }
 }
 
 enum class SlopeUnit(val label: String, val shortLabel: String, val symbol: String) {
@@ -11,6 +33,27 @@ enum class SlopeUnit(val label: String, val shortLabel: String, val symbol: Stri
     PERCENT_GRADE("Percent Grade", "% Grade", "%"),
     ROOF_PITCH("Roof Pitch", "Pitch", ":12"),
     MM_PER_METER("mm / Meter", "mm/m", "mm/m"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                DEGREES -> R.string.slope_unit_degrees_label
+                PERCENT_GRADE -> R.string.slope_unit_percent_label
+                ROOF_PITCH -> R.string.slope_unit_pitch_label
+                MM_PER_METER -> R.string.slope_unit_mm_label
+            }
+
+    @get:StringRes
+    val shortLabelRes: Int
+        get() =
+            when (this) {
+                DEGREES -> R.string.slope_unit_degrees_short
+                PERCENT_GRADE -> R.string.slope_unit_percent_short
+                ROOF_PITCH -> R.string.slope_unit_pitch_short
+                MM_PER_METER -> R.string.slope_unit_mm_short
+            }
 }
 
 enum class TiltSource {

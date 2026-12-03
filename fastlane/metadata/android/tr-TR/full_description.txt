@@ -1,0 +1,17 @@
+PlumbArc, Android için marangozlar, ustalar ve kendin yap meraklıları için geliştirilmiş hassas bir tesviye ve açı ölçüm setidir. Profesyonel ölçüm araçlarını gelişmiş hesaplama yardımcılarıyla birleştirerek dolap montajı, çatı kurulumu, merdiven planlama ve ADA rampa denetimlerinde mutlak doğruluk sağlar.
+
+### Temel Özellikler ve Hassas Araçlar
+
+* **Hassas 360° Dairesel ve Doğrusal Su Terazisi**: 0°/45°/90° dokunsal ve sesli duraklara sahip yatay ve dikey teraziler, 2 Noktalı Kalibrasyon ve göreli sıfırlama (Dara).
+* **Anlık Çoklu Birim Okumaları**: Derece, % Eğim, Çatı Eğimi (X:12) ve mm/m arasında zahmetsizce geçiş yapın.
+* **Bileşik Gönye ve Kartonpiyer Hesaplayıcı**: Canlı kesim diyagramlarıyla şev ve gönye açılarını hassas şekilde hesaplayın.
+* **IRC Merdiven Kirişi ve ADA Rampa Planlayıcı**: IRC ve ADA standartlarına uygun merdivenleri ve rampaları anında planlayın.
+* **YZ Marangozluk Danışmanı**: Yerleşik çevrimdışı kılavuz (Google Play sürümünde isteğe bağlı Gemini AI desteği ile).
+* **Şantiye Açı Kayıt Defteri ve Dışa Aktarım**: Notlarla ölçüm kaydedin, yazdırılabilir PDF ve PNG teknik sayfalarını doğrudan şantiyeden dışa aktarın.
+* **Android Gücü**: Ana ekran için Glance Widget ve anında erişim için Hızlı Ayarlar Karesi.
+
+### Gizlilik, Dağıtım ve Planlar
+
+* **%100 Açık Kaynak ve Çevrimdışı FOSS**: FOSS sürümü internet izni, telemetri ve reklam olmadan tamamen çevrimdışı çalışır.
+* **İsteğe Bağlı Bulut Yedekleme**: Google Play sürümü yerel JSON yedeğinin yanında isteğe bağlı şifreli bulut yedekleme sunar.
+* **Şeffaf Ücretsiz ve Pro Katmanları**: Temel terazi, birimler, kalibrasyon ve dara tamamen ücretsizdir. Bileşik gönye, merdiven/ADA planlama, YZ ve PDF/PNG ihracı için Pro'yu açın.

@@ -1,0 +1,17 @@
+PlumbArc adalah perangkat ukur kerataan presisi untuk tukang kayu, kontraktor, dan pengguna DIY di Android. Menggabungkan instrumen pengukuran profesional dengan utilitas kalkulasi canggih, PlumbArc memastikan akurasi tinggi saat memasang kabinet, merakit rangka atap, merancang tangga, atau memeriksa kemiringan rampa ADA.
+
+### Fitur Utama & Instrumen Presisi
+
+* **Waterpas 360° Bullseye & Linier Presisi**: Waterpas horizontal dan vertikal dengan pengunci haptik & audio pada 0°/45°/90°, Kalibrasi 2-Titik, serta Tare relatif untuk mengukur selisih sudut.
+* **Pembacaan Multi-Unit Instan**: Beralih mudah antara Derajat, % Kemiringan, Kemiringan Atap (X:12), dan mm/m.
+* **Kalkulator Miter Majemuk & Lis Mahkota**: Hitung sudut bevel dan miter secara tepat dengan diagram potongan langsung.
+* **Perencana Rangka Tangga IRC & Rampa ADA**: Rancang tangga dan rampa sesuai standar kode IRC dan ADA dalam sekejap.
+* **Asisten Masalah Pertukangan AI**: Heuristik offline bawaan (serta dukungan opsional Gemini AI di versi Google Play).
+* **Buku Catatan Sudut & Ekspor**: Simpan pengukuran beserta catatan dan ekspor lembar spesifikasi PDF & PNG siap cetak langsung dari lokasi proyek.
+* **Kekuatan Native Android**: Widget Glance di layar utama dan Tile Pengaturan Cepat untuk akses instan.
+
+### Privasi, Distribusi & Paket
+
+* **100% Open Source & Offline FOSS**: Build FOSS berjalan sepenuhnya offline tanpa izin internet, tanpa telemetri, dan bebas iklan.
+* **Cadangan Cloud Opsional**: Versi Google Play menyediakan cadangan cloud terenkripsi opsional bersama ekspor cadangan JSON lokal.
+* **Paket Gratis & Pro Transparan**: Fitur waterpas inti, unit, kalibrasi, dan tare gratis sepenuhnya. Buka Pro untuk rumus miter majemuk, perencana tangga/ADA, AI, dan ekspor PDF/PNG.

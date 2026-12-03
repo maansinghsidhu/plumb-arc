@@ -1,0 +1,17 @@
+PlumbArc è il toolkit definitivo di livellamento di precisione per falegnami, artigiani e fai-da-te su Android. Unendo strumenti di misura professionali e calcolatori avanzati, garantisce precisione assoluta per posa di mobili, tetti, scale e rampe ADA.
+
+### Funzioni chiave e strumenti di precisione
+
+* **Livelle a bolla 360° e lineari di precisione**: Livelle orizzontali e verticali con scatti aptici e sonori a 0°/45°/90°, calibrazione a 2 punti e tara relativa.
+* **Letture istantanee multi-unità**: Passa con facilità tra Gradi, Pendenza %, Falda del tetto (X:12) e mm/m.
+* **Calcolatrice troncatrice composta e cornici**: Calcola gli angoli esatti di taglio obliquo e smusso con diagrammi dal vivo.
+* **Pianificatore scale IRC e rampe ADA**: Progetta all'istante scale e rampe accessibili conformi alle norme IRC e ADA.
+* **Assistente IA falegnameria**: Euristiche offline integrate (con assistenza Gemini AI opzionale nella versione Google Play).
+* **Registro angoli di cantiere ed esportazione**: Salva le misure con note ed esporta schede tecniche PDF e PNG stampabili.
+* **Funzioni native Android**: Widget Glance sulla schermata Home e riquadro Impostazioni rapide.
+
+### Privacy, distribuzione e piani
+
+* **100% Open Source e FOSS offline**: La versione FOSS funziona interamente offline senza permessi internet, telemetria o pubblicità.
+* **Backup cloud opzionale**: La versione Google Play offre backup cloud crittografato opzionale oltre all'esportazione locale JSON.
+* **Livelli Free e Pro trasparenti**: Livella, unità, calibrazione e tara sono gratuiti. Sblocca Pro per tagli composti, pianificatori IRC/ADA, IA ed esportazione PDF/PNG.

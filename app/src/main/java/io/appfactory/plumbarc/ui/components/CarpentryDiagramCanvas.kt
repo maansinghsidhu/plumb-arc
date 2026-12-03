@@ -13,9 +13,11 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.domain.model.MiterResult
 import io.appfactory.plumbarc.domain.model.RampResult
 import io.appfactory.plumbarc.domain.model.StairResult
@@ -33,6 +35,8 @@ fun MiterCutDiagramCanvas(result: MiterResult, modifier: Modifier = Modifier) {
     val surface = MaterialTheme.colorScheme.surfaceVariant
     val onSurface = MaterialTheme.colorScheme.onSurfaceVariant
 
+    val diagramDescription = stringResource(R.string.carpentry_miter_diagram_cd_format, result.sawTableSettingLabel)
+
     Canvas(
         modifier =
         modifier
@@ -40,7 +44,7 @@ fun MiterCutDiagramCanvas(result: MiterResult, modifier: Modifier = Modifier) {
             .height(172.dp)
             .testTag("miter_diagram_canvas")
             .semantics {
-                contentDescription = "Miter saw cut diagram: ${result.sawTableSettingLabel}"
+                contentDescription = diagramDescription
             },
     ) {
         drawRect(color = surface)
@@ -126,6 +130,11 @@ fun StairRampDiagramCanvas(stairResult: StairResult?, rampResult: RampResult?, m
     val errorColor = MaterialTheme.colorScheme.error
     val onSurface = MaterialTheme.colorScheme.onSurfaceVariant
 
+    val diagramDescription =
+        stringResource(
+            if (stairResult != null) R.string.carpentry_stair_diagram_cd else R.string.carpentry_ramp_diagram_cd,
+        )
+
     Canvas(
         modifier =
         modifier
@@ -133,7 +142,7 @@ fun StairRampDiagramCanvas(stairResult: StairResult?, rampResult: RampResult?, m
             .height(160.dp)
             .testTag("stair_ramp_diagram_canvas")
             .semantics {
-                contentDescription = if (stairResult != null) "Stair stringer diagram" else "ADA ramp slope diagram"
+                contentDescription = diagramDescription
             },
     ) {
         drawRect(color = surface)

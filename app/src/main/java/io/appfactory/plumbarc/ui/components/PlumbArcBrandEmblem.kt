@@ -9,10 +9,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.ui.theme.LocalPlumbArcColors
 import kotlin.math.PI
 import kotlin.math.cos
@@ -22,11 +24,8 @@ import kotlin.math.sin
  * Custom Canvas emblem matching PlumbArc's anodized machinist & laser-etched brass level identity.
  */
 @Composable
-fun PlumbArcBrandEmblem(
-    modifier: Modifier = Modifier,
-    sizeDp: Dp = 88.dp,
-    description: String = "PlumbArc precision spirit level emblem",
-) {
+fun PlumbArcBrandEmblem(modifier: Modifier = Modifier, sizeDp: Dp = 88.dp, description: String? = null) {
+    val resolvedDescription = description ?: stringResource(R.string.brand_emblem_cd)
     val extras = LocalPlumbArcColors.current
     val surfaceVariant = MaterialTheme.colorScheme.surfaceVariant
     val primary = MaterialTheme.colorScheme.primary
@@ -35,7 +34,7 @@ fun PlumbArcBrandEmblem(
         modifier =
         modifier
             .size(sizeDp)
-            .semantics { contentDescription = description },
+            .semantics { contentDescription = resolvedDescription },
     ) {
         val radius = size.minDimension * 0.44f
         val center = Offset(size.width / 2f, size.height / 2f)

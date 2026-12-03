@@ -8,6 +8,7 @@ import android.service.quicksettings.TileService
 import androidx.core.service.quicksettings.PendingIntentActivityWrapper
 import androidx.core.service.quicksettings.TileServiceCompat
 import io.appfactory.plumbarc.MainActivity
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.ui.PlumbArcDestination
 
 /**
@@ -18,9 +19,9 @@ class InstantLevelTileService : TileService() {
         super.onStartListening()
         qsTile?.apply {
             state = Tile.STATE_ACTIVE
-            label = "Bubble Level"
+            label = getString(R.string.tile_instant_level)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                subtitle = "PlumbArc"
+                subtitle = getString(R.string.app_name)
             }
             updateTile()
         }

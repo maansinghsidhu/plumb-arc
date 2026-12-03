@@ -2,6 +2,7 @@ package io.appfactory.plumbarc.ui.screens
 
 import android.content.Intent
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,33 +48,55 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.platform.AppTier
 import io.appfactory.plumbarc.platform.DistributionInfo
 import io.appfactory.plumbarc.ui.PlumbArcAction
 import io.appfactory.plumbarc.ui.PlumbArcUiState
 import io.appfactory.plumbarc.ui.components.PlumbArcBrandEmblem
 
-private enum class BillingPlanOption(val title: String, val price: String, val badge: String?, val subtitle: String) {
-    MONTHLY("Monthly", "$2.99 / mo", null, "Flexible month-to-month access"),
-    YEARLY("Yearly", "$14.99 / yr", "SAVE 58%", "Best value for active contractors"),
-    LIFETIME("Lifetime", "$29.99 once", "ONE-TIME", "Pay once, keep Pro tools forever"),
+private enum class BillingPlanOption(
+    @StringRes val titleRes: Int,
+    @StringRes val priceRes: Int,
+    @StringRes val badgeRes: Int?,
+    @StringRes val subtitleRes: Int,
+) {
+    MONTHLY(
+        R.string.plan_monthly_title,
+        R.string.plan_monthly_price,
+        null,
+        R.string.plan_monthly_subtitle,
+    ),
+    YEARLY(
+        R.string.plan_yearly_title,
+        R.string.plan_yearly_price,
+        R.string.plan_yearly_badge,
+        R.string.plan_yearly_subtitle,
+    ),
+    LIFETIME(
+        R.string.plan_lifetime_title,
+        R.string.plan_lifetime_price,
+        R.string.plan_lifetime_badge,
+        R.string.plan_lifetime_subtitle,
+    ),
 }
 
-private data class PlanFeatureRow(val feature: String, val inFree: Boolean, val inPro: Boolean = true)
+private data class PlanFeatureRow(@StringRes val featureRes: Int, val inFree: Boolean)
 
 private val PLUMB_ARC_FEATURES =
     listOf(
-        PlanFeatureRow("360° Bullseye, Horizontal & Vertical Level", inFree = true),
-        PlanFeatureRow("Degrees, % Grade, Roof Pitch (X:12) & mm/m", inFree = true),
-        PlanFeatureRow("2-Point Calibration, Relative Tare & Detents", inFree = true),
-        PlanFeatureRow("Compound Miter & Crown-Molding Saw Calc", inFree = false),
-        PlanFeatureRow("IRC Stair Stringer & ADA Ramp Code Planner", inFree = false),
-        PlanFeatureRow("AI Carpentry Troubleshooter", inFree = false),
-        PlanFeatureRow("Jobsite Angle Logbook + PDF / PNG Spec Sheets", inFree = false),
+        PlanFeatureRow(R.string.plan_feat_levels, inFree = true),
+        PlanFeatureRow(R.string.plan_feat_units, inFree = true),
+        PlanFeatureRow(R.string.plan_feat_calibration, inFree = true),
+        PlanFeatureRow(R.string.plan_feat_miter, inFree = false),
+        PlanFeatureRow(R.string.plan_feat_stair_ramp, inFree = false),
+        PlanFeatureRow(R.string.plan_feat_ai, inFree = false),
+        PlanFeatureRow(R.string.plan_feat_logbook, inFree = false),
     )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -94,10 +117,19 @@ fun SubscriptionScreen(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
-                title = { Text("PlumbArc Plans", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = {
+                    Text(
+                        stringResource(R.string.sub_screen_title),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack, modifier = Modifier.testTag("btn_subscription_back")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back),
+                        )
                     }
                 },
             )
@@ -141,7 +173,7 @@ fun SubscriptionScreen(
 
     if (showPreviewActivateDialog) {
         PreBillingActivationDialog(
-            planTitle = selectedPlan.title,
+            planTitle = stringResource(selectedPlan.titleRes),
             onDismiss = { showPreviewActivateDialog = false },
             onActivatePreview = {
                 onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO))
@@ -186,7 +218,10 @@ private fun CurrentPlanHeroCard(isPro: Boolean) {
                     shape = MaterialTheme.shapes.small,
                 ) {
                     Text(
-                        text = if (isPro) "PLUMBARC PRO ACTIVE" else "PLUMBARC FREE",
+                        text =
+                        stringResource(
+                            if (isPro) R.string.sub_badge_pro_active else R.string.sub_badge_free,
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color =
                         if (isPro) {
@@ -201,22 +236,18 @@ private fun CurrentPlanHeroCard(isPro: Boolean) {
                 }
                 Text(
                     text =
-                    if (isPro) {
-                        "Full Workshop Suite Unlocked"
-                    } else {
-                        "Upgrade to PlumbArc Pro"
-                    },
+                    stringResource(
+                        if (isPro) R.string.sub_hero_pro_title else R.string.sub_hero_free_title,
+                    ),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text =
-                    if (isPro) {
-                        "Miter & crown saw math, IRC stair/ramp layouts, AI troubleshooter, and PDF/PNG spec sheets."
-                    } else {
-                        "Unlock compound miter & crown formulas, stair/ADA code layout, and spec-sheet exports."
-                    },
+                    stringResource(
+                        if (isPro) R.string.sub_hero_pro_desc else R.string.sub_hero_free_desc,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color =
                     if (isPro) {
@@ -246,11 +277,15 @@ private fun FeatureComparisonCard() {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Free vs Pro Capabilities",
+                    text = stringResource(R.string.sub_comparison_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
-                Text("FREE · PRO", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                Text(
+                    stringResource(R.string.sub_comparison_columns),
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                )
             }
             HorizontalDivider()
             PLUMB_ARC_FEATURES.forEach { row ->
@@ -260,13 +295,16 @@ private fun FeatureComparisonCard() {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text = row.feature,
+                        text = stringResource(row.featureRes),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f),
                     )
                     Icon(
                         imageVector = if (row.inFree) Icons.Default.CheckCircle else Icons.Default.Lock,
-                        contentDescription = if (row.inFree) "Included in Free" else "Pro only",
+                        contentDescription =
+                        stringResource(
+                            if (row.inFree) R.string.sub_cd_included_free else R.string.sub_cd_pro_only,
+                        ),
                         tint =
                         if (row.inFree) {
                             MaterialTheme.colorScheme.secondary
@@ -277,7 +315,7 @@ private fun FeatureComparisonCard() {
                     )
                     Icon(
                         imageVector = Icons.Default.WorkspacePremium,
-                        contentDescription = "Included in Pro",
+                        contentDescription = stringResource(R.string.sub_cd_included_pro),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp),
                     )
@@ -295,76 +333,90 @@ private fun PricingOptionsCard(
     onContinue: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Choose a Plan", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.sub_choose_plan), style = MaterialTheme.typography.titleMedium)
         BillingPlanOption.entries.forEach { option ->
-            val selected = option == selectedPlan
-            Card(
-                onClick = { onSelectPlan(option) },
-                colors =
-                CardDefaults.cardColors(
-                    containerColor =
-                    if (selected) {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.surface
-                    },
-                ),
-                border =
-                if (selected) {
-                    BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
-                } else {
-                    BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                },
-                modifier = Modifier.fillMaxWidth().testTag("plan_card_${option.name.lowercase()}"),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text(option.title, style = MaterialTheme.typography.titleSmall)
-                            option.badge?.let { badge ->
-                                Surface(
-                                    color = MaterialTheme.colorScheme.primaryContainer,
-                                    shape = MaterialTheme.shapes.extraSmall,
-                                ) {
-                                    Text(
-                                        text = badge,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                                    )
-                                }
-                            }
-                        }
-                        Text(
-                            text = option.subtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Text(
-                        text = option.price,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-            }
+            PlanOptionCard(
+                option = option,
+                selected = option == selectedPlan,
+                onSelect = { onSelectPlan(option) },
+            )
         }
 
+        val selectedPlanTitle = stringResource(selectedPlan.titleRes)
         Button(
             onClick = onContinue,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_subscription_upgrade"),
         ) {
             Text(
-                text = if (isPro) "Switch Back to Free Plan" else "Unlock Pro (${selectedPlan.title})",
+                text =
+                if (isPro) {
+                    stringResource(R.string.sub_btn_switch_free)
+                } else {
+                    stringResource(R.string.sub_btn_unlock_plan_format, selectedPlanTitle)
+                },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlanOptionCard(option: BillingPlanOption, selected: Boolean, onSelect: () -> Unit) {
+    Card(
+        onClick = onSelect,
+        colors =
+        CardDefaults.cardColors(
+            containerColor =
+            if (selected) {
+                MaterialTheme.colorScheme.secondaryContainer
+            } else {
+                MaterialTheme.colorScheme.surface
+            },
+        ),
+        border =
+        if (selected) {
+            BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+        } else {
+            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        },
+        modifier = Modifier.fillMaxWidth().testTag("plan_card_${option.name.lowercase()}"),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleSmall)
+                    option.badgeRes?.let { badgeRes ->
+                        Surface(
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            shape = MaterialTheme.shapes.extraSmall,
+                        ) {
+                            Text(
+                                text = stringResource(badgeRes),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            )
+                        }
+                    }
+                }
+                Text(
+                    text = stringResource(option.subtitleRes),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(
+                text = stringResource(option.priceRes),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
             )
         }
     }
@@ -391,22 +443,26 @@ private fun SubscriptionActionsCard(
                         onClick = onRestorePurchases,
                         modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_restore_purchases"),
                     ) {
-                        Text("Restore", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.sub_btn_restore), maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                     OutlinedButton(
                         onClick = onManagePlaySubscription,
                         modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_manage_play_subscription"),
                     ) {
-                        Text("Manage on Play", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            stringResource(R.string.sub_btn_manage_play),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 TextButton(onClick = onOpenTerms, modifier = Modifier.testTag("btn_sub_terms")) {
-                    Text("Terms of Service")
+                    Text(stringResource(R.string.legal_terms_title))
                 }
                 TextButton(onClick = onOpenPrivacy, modifier = Modifier.testTag("btn_sub_privacy")) {
-                    Text("Privacy Policy")
+                    Text(stringResource(R.string.legal_privacy_title))
                 }
             }
         }
@@ -419,28 +475,25 @@ private fun PreBillingActivationDialog(planTitle: String, onDismiss: () -> Unit,
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Try PlumbArc Pro Free") },
+        title = { Text(stringResource(R.string.sub_dialog_preview_title)) },
         text = {
             Text(
                 text =
                 if (DistributionInfo.IS_FOSS) {
-                    "Activate Pro Preview right now to test every miter, stair, offline advisor, and " +
-                        "spec-sheet export feature at no charge."
+                    stringResource(R.string.sub_dialog_preview_foss)
                 } else {
-                    "Play Store checkout for the $planTitle plan will be connected at launch. " +
-                        "You can activate Pro Preview right now to test every miter, stair, AI, and spec-sheet " +
-                        "export feature at no charge."
+                    stringResource(R.string.sub_dialog_preview_play, planTitle)
                 },
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
         confirmButton = {
             Button(onClick = onActivatePreview, modifier = Modifier.testTag("btn_confirm_activate_preview")) {
-                Text("Activate Pro Preview")
+                Text(stringResource(R.string.sub_dialog_preview_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Not Now") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.sub_dialog_preview_dismiss)) }
         },
     )
 }

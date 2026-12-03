@@ -29,6 +29,7 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.plumbarc.AppContainer
 import io.appfactory.plumbarc.MainActivity
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.domain.engine.SlopeMathEngine
 import io.appfactory.plumbarc.domain.model.SlopeUnit
 import io.appfactory.plumbarc.ui.PlumbArcDestination
@@ -58,7 +59,10 @@ class PlumbArcGlanceWidget : GlanceAppWidget() {
             } else {
                 "4:12 = 18.4°"
             }
-        val labelText = latest?.title ?: "No logged surfaces yet"
+        val labelText = latest?.title ?: context.getString(R.string.widget_no_logs)
+        val headerText = context.getString(R.string.widget_header)
+        val openLevelText = context.getString(R.string.widget_btn_open_level)
+        val miterCalcText = context.getString(R.string.shortcut_miter_short)
 
         val levelIntent =
             Intent(context, MainActivity::class.java).apply {
@@ -71,9 +75,12 @@ class PlumbArcGlanceWidget : GlanceAppWidget() {
 
         provideContent {
             GlanceWidgetBody(
+                headerText = headerText,
                 angleText = angleText,
                 pitchRef = pitchRef,
                 labelText = labelText,
+                openLevelText = openLevelText,
+                miterCalcText = miterCalcText,
                 levelIntent = levelIntent,
                 miterIntent = miterIntent,
             )
@@ -83,9 +90,12 @@ class PlumbArcGlanceWidget : GlanceAppWidget() {
 
 @Composable
 private fun GlanceWidgetBody(
+    headerText: String,
     angleText: String,
     pitchRef: String,
     labelText: String,
+    openLevelText: String,
+    miterCalcText: String,
     levelIntent: Intent,
     miterIntent: Intent,
 ) {
@@ -98,7 +108,7 @@ private fun GlanceWidgetBody(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "PLUMBARC · PITCH REF",
+            text = headerText,
             style =
             TextStyle(
                 color = ColorProvider(Color(0xFF84CC16)),
@@ -123,7 +133,7 @@ private fun GlanceWidgetBody(
         Spacer(modifier = GlanceModifier.height(10.dp))
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             Text(
-                text = "Open Level",
+                text = openLevelText,
                 style =
                 TextStyle(
                     color = ColorProvider(Color(0xFF132200)),
@@ -138,7 +148,7 @@ private fun GlanceWidgetBody(
             )
             Spacer(modifier = GlanceModifier.width(8.dp))
             Text(
-                text = "Miter Calc",
+                text = miterCalcText,
                 style =
                 TextStyle(
                     color = ColorProvider(Color(0xFFA5F3FC)),

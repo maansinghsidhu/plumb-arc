@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">प्लम्बआर्क</string>
+    <string name="tile_instant_level">बबल लेवल</string>
+    <string name="widget_description">सहेजे गए सतह कोण और छत की ढलान का त्वरित संदर्भ</string>
+    <string name="shortcut_level_short">स्पिरिट लेवल</string>
+    <string name="shortcut_level_long">कैलिब्रेटेड स्पिरिट लेवल खोलें</string>
+    <string name="shortcut_pitch_short">छत ढलान</string>
+    <string name="shortcut_pitch_long">छत की ढलान मापें (X:12)</string>
+    <string name="shortcut_miter_short">माइटर कैल्क</string>
+    <string name="shortcut_miter_long">माइटर और क्राउन सॉ कैलकुलेटर खोलें</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">लेवल</string>
+    <string name="nav_carpentry">बढ़ईगीरी</string>
+    <string name="nav_logbook">लॉगबुक</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">वापस</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_hide">छिपाएं</string>
+    <string name="action_show">दिखाएं</string>
+    <string name="action_share">साझा करें</string>
+    <string name="export_share_chooser_title">%1$s साझा करें</string>
+    <string name="brand_emblem_cd">PlumbArc सटीक स्पिरिट लेवल प्रतीक</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">360° बुल्सआई</string>
+    <string name="level_mode_bullseye_short">बुल्सआई</string>
+    <string name="level_mode_horizontal_label">क्षैतिज वायल</string>
+    <string name="level_mode_horizontal_short">क्षैतिज</string>
+    <string name="level_mode_vertical_label">ऊर्ध्वाधर प्लम्ब</string>
+    <string name="level_mode_vertical_short">ऊर्ध्वाधर</string>
+
+    <string name="slope_unit_degrees_label">डिग्री</string>
+    <string name="slope_unit_degrees_short">डिग्री</string>
+    <string name="slope_unit_percent_label">प्रतिशत ग्रेड</string>
+    <string name="slope_unit_percent_short" formatted="false">% ग्रेड</string>
+    <string name="slope_unit_pitch_label">छत ढलान</string>
+    <string name="slope_unit_pitch_short">ढलान</string>
+    <string name="slope_unit_mm_label">मिमी / मीटर</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">सरल माइटर</string>
+    <string name="miter_mode_compound">कंपाउंड क्राउन</string>
+    <string name="planner_mode_stair">सीढ़ी स्ट्रिंगर</string>
+    <string name="planner_mode_ramp">ADA रैंप</string>
+    <string name="advisor_query_crown">क्राउन और माइटर सेटअप</string>
+    <string name="advisor_query_stair">IRC सीढ़ी जांच</string>
+    <string name="advisor_query_ramp">ADA रैंप जांच</string>
+    <string name="advisor_query_custom">कस्टम प्रश्न</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · ढलान संदर्भ</string>
+    <string name="widget_no_logs">अभी तक कोई सतह लॉग नहीं</string>
+    <string name="widget_btn_open_level">लेवल खोलें</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">2-पॉइंट कैलिब्रेटेड · ऑफ़लाइन उपकरण</string>
+    <string name="level_status_factory_zero">फ़ैक्टरी ज़ीरो · 2-पॉइंट के लिए कैलिब्रेट टैप करें</string>
+    <string name="level_sim_chip">सिम</string>
+    <string name="level_tip_title">सटीक बेंच टिप</string>
+    <string name="level_tip_body">किसी भी समतल सतह पर 2-पॉइंट कैलिब्रेट (180° घुमाएं) और सापेक्ष ढलान की तुलना के लिए टेयर का उपयोग करें।</string>
+    <string name="level_tip_dismiss_cd">टिप बंद करें</string>
+    <string name="level_x_roll_format">X रोल: %1$.1f°</string>
+    <string name="level_y_pitch_format">Y पिच: %1$.1f°</string>
+    <string name="level_badge_hold">होल्ड</string>
+    <string name="level_badge_lock_format">लॉक %1$d°</string>
+    <string name="level_tare_active">टेयर सक्रिय</string>
+    <string name="level_btn_held">होल्ड है</string>
+    <string name="level_btn_hold">होल्ड</string>
+    <string name="level_btn_clear_tare">टेयर साफ़ करें</string>
+    <string name="level_btn_tare_zero">टेयर ज़ीरो</string>
+    <string name="level_btn_flip_180">180° घुमाएं (2/2)</string>
+    <string name="level_btn_calibrate">कैलिब्रेट</string>
+    <string name="level_btn_log_angle">कोण सहेजें</string>
+    <string name="level_btn_log_pro">लॉग (Pro)</string>
+    <string name="level_quick_log_title_format">%1$s सतह</string>
+    <string name="level_quick_log_notes">लाइव स्पिरिट लेवल से लिया गया</string>
+    <string name="level_sim_bench_title">सिम्युलेटेड टिल्ट बेंच (नियतात्मक)</string>
+    <string name="level_sim_preset_0">0° समतल</string>
+    <string name="level_sim_preset_roof">4:12 छत (18.4°)</string>
+    <string name="level_sim_preset_45">45° माइटर</string>
+    <string name="level_sim_preset_90">90° प्लम्ब</string>
+    <string name="level_sim_roll_format">रोल: %1$.1f°</string>
+    <string name="level_sim_pitch_format">पिच: %1$.1f°</string>
+    <string name="level_vial_cd_format">%1$s मोड में स्पिरिट लेवल गेज</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">बढ़ईगीरी व आरा लैब</string>
+    <string name="carpentry_pro_gate_title">माइटर, सीढ़ी और AI समस्या-निवारक अनलॉक करें</string>
+    <string name="carpentry_pro_gate_desc">कंपाउंड क्राउन-मोल्डिंग कट, IRC सीढ़ी स्ट्रिंगर, ADA रैंप की गणना और AI बढ़ईगीरी सलाहकार चलाने के लिए PlumbArc Pro पूर्वावलोकन आज़माएं।</string>
+    <string name="pro_gate_preview_btn">Pro सुविधाएं देखें</string>
+    <string name="pro_gate_compare_btn">प्लान की तुलना करें</string>
+    <string name="carpentry_miter_title">माइटर और क्राउन-मोल्डिंग आरा</string>
+    <string name="carpentry_wall_corner_format">दीवार कोने का कोण: %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">क्राउन स्प्रिंग कोण: %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">%1$d° स्प्रिंग</string>
+    <string name="carpentry_stair_ramp_title">सीढ़ी स्ट्रिंगर व ADA रैंप प्लानर</string>
+    <string name="carpentry_stair_summary_format">%1$d राइज़र @ %2$.2f\" · %3$d ट्रेड @ %4$.1f\" · स्ट्रिंगर %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">पिच %1$.1f° · प्लम्ब %2$.1f° · हील %3$.1f°</string>
+    <string name="carpentry_total_rise_format">कुल ऊंचाई: %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">ट्रेड गहराई: %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · लंबाई %4$.1f\" · लैंडिंग: %5$d</string>
+    <string name="carpentry_ramp_ratio_format">लक्ष्य अनुपात (1:X): 1:%1$.1f</string>
+    <string name="carpentry_ai_title">AI बढ़ईगीरी समस्या-निवारक</string>
+    <string name="carpentry_ai_chip_crown">क्राउन कट समझाएं</string>
+    <string name="carpentry_ai_chip_stair">सीढ़ी कोड जांचें</string>
+    <string name="carpentry_ai_chip_ramp">ADA रैंप जांचें</string>
+    <string name="carpentry_ai_input_label">माइटर, क्राउन, सीढ़ी या छत की ढलान पूछें</string>
+    <string name="carpentry_ai_run_btn">सलाहकार चलाएं</string>
+    <string name="carpentry_ai_warning_format">चेतावनी: %1$s</string>
+    <string name="carpentry_ai_engine_format">इंजन: %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">माइटर आरा कट आरेख: %1$s</string>
+    <string name="carpentry_stair_diagram_cd">सीढ़ी स्ट्रिंगर आरेख</string>
+    <string name="carpentry_ramp_diagram_cd">ADA रैंप ढलान आरेख</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">कार्यस्थल कोण लॉगबुक</string>
+    <string name="logbook_pro_gate_title">रूम लॉगबुक और स्पेक शीट निर्यात अनलॉक करें</string>
+    <string name="logbook_pro_gate_desc">कमरे/प्रोजेक्ट टैग के अनुसार कैलिब्रेटेड सतह माप सहेजने, कोण अंतर की तुलना करने और PDF/PNG स्पेक शीट निर्यात करने के लिए PlumbArc Pro पूर्वावलोकन आज़माएं।</string>
+    <string name="logbook_empty_title">अभी तक कोई सतह कोण लॉग नहीं</string>
+    <string name="logbook_empty_body">छत की ढलान, सीढ़ियां और कोण अंतर ट्रैक करने के लिए ऊपर अपना पहला माप सहेजें।</string>
+    <string name="logbook_btn_export_pdf">PDF निर्यात</string>
+    <string name="logbook_btn_export_png">PNG निर्यात</string>
+    <string name="logbook_save_live_format">लाइव रीडिंग सहेजें (%1$s)</string>
+    <string name="logbook_label_input">सतह का नाम (जैसे उत्तरी राफ़्टर)</string>
+    <string name="logbook_note_input">वैकल्पिक कार्यस्थल नोट</string>
+    <string name="logbook_btn_save">सतह कोण सहेजें</string>
+    <string name="logbook_entry_metrics_format">%1$s (रोल %2$.1f° · पिच %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">माप हटाएं</string>
+    <string name="logbook_tag_all">सभी</string>
+    <string name="logbook_tag_roof">छत</string>
+    <string name="logbook_tag_stairs">सीढ़ी</string>
+    <string name="logbook_tag_trim">ट्रिम</string>
+    <string name="logbook_tag_deck">डेक</string>
+    <string name="logbook_tag_general">सामान्य</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">उपकरण सेटिंग्स</string>
+    <string name="settings_foss_title">ऑफ़लाइन FOSS संग्रहण</string>
+    <string name="settings_foss_subtitle">शून्य इंटरनेट अनुमति · सभी लॉग और कैलिब्रेशन डिवाइस पर स्थानीय रहते हैं।</string>
+    <string name="settings_foss_btn">ऑफ़लाइन गोपनीयता गारंटी</string>
+    <string name="settings_account_title">खाता और क्लाउड सिंक</string>
+    <string name="settings_account_desc">वैकल्पिक मुफ़्त क्लाउड बैकअप फ़ोन बदलने पर आपकी कार्यस्थल लॉगबुक और 2-पॉइंट कैलिब्रेशन सुरक्षित रखता है। मुख्य उपकरण हमेशा ऑफ़लाइन काम करते हैं।</string>
+    <string name="settings_btn_sign_in_create">साइन इन / खाता बनाएं</string>
+    <string name="settings_syncing">सिंक हो रहा है…</string>
+    <string name="settings_btn_sync_now">अभी सिंक करें</string>
+    <string name="settings_btn_log_out">लॉग आउट</string>
+    <string name="settings_sync_ready">क्लाउड सिंक: तैयार</string>
+    <string name="settings_sync_in_progress">क्लाउड सिंक: जारी है…</string>
+    <string name="settings_synced_at_format">%1$s पर सिंक हुआ · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc मुफ़्त</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">मुफ़्त</string>
+    <string name="settings_sub_pro_desc">सभी बढ़ईगीरी, सीढ़ी/ADA कोड, AI और स्पेक-शीट निर्यात उपकरण अनलॉक हैं।</string>
+    <string name="settings_sub_free_desc">कंपाउंड माइटर गणित, सीढ़ी लेआउट और PDF निर्यात के लिए मुफ़्त बनाम Pro प्लान की तुलना करें।</string>
+    <string name="settings_btn_sub_details">सदस्यता और प्लान विवरण</string>
+    <string name="settings_defaults_title">उपकरण डिफ़ॉल्ट और सेंसर</string>
+    <string name="settings_cal_offset_format">कैलिब्रेशन ऑफ़सेट — रोल: %1$.2f° · पिच: %2$.2f°</string>
+    <string name="settings_btn_reset_cal">फ़ैक्टरी 0.0° पर रीसेट करें</string>
+    <string name="settings_default_unit_label">डिफ़ॉल्ट ढलान इकाई</string>
+    <string name="settings_haptics_title">हैप्टिक 0°/45°/90° डिटेंट</string>
+    <string name="settings_haptics_subtitle">मुख्य समतल कोणों पर पहुंचने पर हल्का कंपन</string>
+    <string name="settings_audio_title">ऑडियो डिटेंट बीप</string>
+    <string name="settings_audio_subtitle">मुख्य कोण लॉक पर हैंड्स-फ़्री ध्वनि पुष्टि</string>
+    <string name="settings_sim_title">सिम्युलेटेड टिल्ट बेंच</string>
+    <string name="settings_sim_subtitle">कार्यशाला पूर्वावलोकन व परीक्षण के लिए मैनुअल स्लाइडर</string>
+    <string name="settings_appearance_title">स्वरूप</string>
+    <string name="settings_dynamic_color_title">Material You डायनेमिक रंग</string>
+    <string name="settings_dynamic_color_subtitle">सिस्टम वॉलपेपर के रंगों से पैलेट बदलें</string>
+    <string name="settings_data_privacy_title">डेटा और गोपनीयता</string>
+    <string name="settings_btn_backup_json">JSON बैकअप</string>
+    <string name="settings_btn_clear_cache">कैश साफ़ करें</string>
+    <string name="settings_about_title">जानकारी और फ़ीडबैक</string>
+    <string name="settings_btn_rate">रेटिंग दें</string>
+    <string name="settings_share_app_text">PlumbArc देखें — सटीक बबल लेवल, छत की ढलान और माइटर सॉ कैलकुलेटर: https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">PlumbArc साझा करें</string>
+    <string name="settings_btn_feedback">फ़ीडबैक भेजें</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">लाइसेंस</string>
+    <string name="settings_dev_title">डेवलपर और पूर्वावलोकन</string>
+    <string name="settings_dev_preview_pro">Pro टियर पूर्वावलोकन</string>
+    <string name="settings_dev_active_tier_format">सक्रिय टियर: %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">क्लाउड सिंक से लॉग आउट करें?</string>
+    <string name="dialog_logout_body">आपके सहेजे गए सतह लॉग, कैलिब्रेशन ऑफ़सेट और प्राथमिकताएं इस डिवाइस पर सुरक्षित रहेंगी। दोबारा साइन इन करने तक क्लाउड सिंक रुक जाएगा।</string>
+    <string name="dialog_delete_step1_title">क्लाउड खाता हटाएं?</string>
+    <string name="dialog_delete_step1_body">यह आपके PlumbArc क्लाउड खाते और सभी सिंक किए गए बैकअप को स्थायी रूप से हटा देता है। आपके स्थानीय लॉग नहीं मिटेंगे।</string>
+    <string name="dialog_delete_step1_body_email">यह आपके PlumbArc क्लाउड खाते (%1$s) और सभी सिंक किए गए बैकअप को स्थायी रूप से हटा देता है। आपके स्थानीय लॉग नहीं मिटेंगे।</string>
+    <string name="dialog_delete_step2_title">स्थायी विलोपन की पुष्टि करें</string>
+    <string name="dialog_delete_step2_body">यह क्रिया पूर्ववत नहीं की जा सकती। आपके क्लाउड बैकअप और प्रमाणीकरण प्रोफ़ाइल PlumbArc सर्वर से स्थायी रूप से हटा दिए जाएंगे।</string>
+    <string name="dialog_delete_step2_confirm">स्थायी रूप से हटाएं</string>
+    <string name="dialog_delete_step2_keep">खाता रखें</string>
+    <string name="dialog_reauth_title">अपना साइन-इन सत्यापित करें</string>
+    <string name="dialog_reauth_body">सुरक्षा के लिए, अपना खाता और क्लाउड बैकअप हटाने से पहले कृपया हाल ही के साइन-इन की पुष्टि करें।</string>
+    <string name="dialog_reauth_password_label">वर्तमान पासवर्ड</string>
+    <string name="dialog_reauth_google_confirm">Google से सत्यापित कर हटाएं</string>
+    <string name="dialog_reauth_password_confirm">सत्यापित कर हटाएं</string>
+    <string name="dialog_clear_cache_title">निर्यात कैश साफ़ करें?</string>
+    <string name="dialog_clear_cache_body">ऐप कैश से अस्थायी PDF, PNG और JSON बैकअप फ़ाइलें हटाता है। आपकी Room सतह लॉगबुक प्रभावित नहीं होगी।</string>
+    <string name="password_hide_cd">पासवर्ड छिपाएं</string>
+    <string name="password_show_cd">पासवर्ड दिखाएं</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">गोपनीयता नीति</string>
+    <string name="legal_terms_title">सेवा की शर्तें</string>
+    <string name="legal_licenses_title">ओपन-सोर्स और फ़ॉन्ट लाइसेंस</string>
+    <string name="legal_privacy_h1">ऑफ़लाइन-प्रथम उपकरण</string>
+    <string name="legal_privacy_b1">PlumbArc सभी एक्सेलेरोमीटर झुकाव रीडिंग, 2-पॉइंट कैलिब्रेशन, माइटर/सीढ़ी गणना और लॉगबुक डेटा को आपके डिवाइस पर स्थानीय रूप से संसाधित करता है।</string>
+    <string name="legal_privacy_h2">शून्य विज्ञापन और शून्य ट्रैकर</string>
+    <string name="legal_privacy_b2">PlumbArc में कोई तृतीय-पक्ष विज्ञापन SDK, विश्लेषण ट्रैकर या व्यवहार प्रोफ़ाइलिंग नहीं है।</string>
+    <string name="legal_privacy_h3_format">वितरण चैनल (%1$s)</string>
+    <string name="legal_privacy_b3_foss">FOSS बिल्ड कोई इंटरनेट अनुमति नहीं मांगता और डिवाइस से बाहर कोई डेटा नहीं भेजता।</string>
+    <string name="legal_privacy_b3_play" formatted="false">Google Play बिल्ड में साइन-इन और क्लाउड बैकअप 100% वैकल्पिक हैं। Google या ईमेल से साइन इन करने पर आपका बैकअप आपकी उपयोगकर्ता ID के तहत PlumbArc के पृथक Firebase डेटाबेस में सुरक्षित रहता है।</string>
+    <string name="legal_privacy_h4">खाता हटाना</string>
+    <string name="legal_privacy_b4">आप सेटिंग्स -&gt; खाता और क्लाउड सिंक -&gt; खाता हटाएं से कभी भी स्थानीय JSON बैकअप निर्यात कर सकते हैं या क्लाउड खाता स्थायी रूप से हटा सकते हैं।</string>
+    <string name="legal_terms_h1">कार्यशाला संदर्भ उपकरण</string>
+    <string name="legal_terms_b1">PlumbArc कार्यशाला और फील्ड लेआउट संदर्भ के लिए डिजिटल लेवलिंग, पिच, माइटर, सीढ़ी स्ट्रिंगर और ADA रैंप गणना सहायता प्रदान करता है।</string>
+    <string name="legal_terms_h2">ठेकेदार और कोड सत्यापन</string>
+    <string name="legal_terms_b2">संरचनात्मक कटाई या स्थायी स्थापना से पहले हमेशा भौतिक संदर्भ स्तर से सेंसर कैलिब्रेशन जांचें और स्थानीय IRC/ADA भवन नियमों की पुष्टि करें।</string>
+    <string name="legal_terms_h3">सदस्यता और स्थानीय पूर्वावलोकन</string>
+    <string name="legal_terms_b3">मुख्य स्पिरिट लेवल, इकाइयां, 2-पॉइंट कैलिब्रेशन और टेयर मुफ़्त रहते हैं। Pro उपकरण लाइव बिलिंग सक्षम होने पर Google Play से या Pro पूर्वावलोकन द्वारा आज़माए जा सकते हैं।</string>
+    <string name="legal_licenses_h1">PlumbArc स्रोत लाइसेंस</string>
+    <string name="legal_licenses_b1">Apache License 2.0 के तहत ओपन-सोर्स। रिपॉजिटरी: github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">बंडल की गई टाइपोग्राफी (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">Chakra Petch, JetBrains Mono और IBM Plex Sans बिना किसी रिमोट कॉल के स्थानीय रूप से शामिल हैं।</string>
+    <string name="legal_licenses_h3">Android और Jetpack लाइब्रेरी</string>
+    <string name="legal_licenses_b3">Apache 2.0 के तहत Jetpack Compose, Material 3, Room, DataStore, Glance और Navigation के साथ निर्मित।</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">ऑफ़लाइन गोपनीयता</string>
+    <string name="auth_title_play">क्लाउड बैकअप खाता</string>
+    <string name="auth_foss_card_title" formatted="false">100% ऑफ़लाइन FOSS संस्करण</string>
+    <string name="auth_foss_card_body">यह F-Droid / GitHub बिल्ड कोई इंटरनेट अनुमति नहीं मांगता और इसे किसी खाते की आवश्यकता नहीं है। लॉगबुक निर्यात करने के लिए सेटिंग्स में स्थानीय JSON बैकअप उपयोग करें।</string>
+    <string name="auth_btn_continue_offline">ऑफ़लाइन जारी रखें</string>
+    <string name="auth_play_hero_title">वैकल्पिक क्लाउड बैकअप</string>
+    <string name="auth_play_hero_subtitle" formatted="false">डिवाइसों के बीच अपनी कार्यस्थल लॉगबुक और 2-पॉइंट कैलिब्रेशन का बैकअप लें। सभी लेवल और आरा टूल 100% ऑफ़लाइन रहते हैं।</string>
+    <string name="auth_btn_continue_offline_later">ऑफ़लाइन जारी रखें (अभी नहीं)</string>
+    <string name="auth_btn_google">Google के साथ जारी रखें</string>
+    <string name="auth_or_email">या ईमेल से</string>
+    <string name="auth_field_name">पूरा नाम (वैकल्पिक)</string>
+    <string name="auth_field_email">ईमेल पता</string>
+    <string name="auth_btn_forgot_password">पासवर्ड भूल गए?</string>
+    <string name="auth_btn_create_account">खाता बनाएं</string>
+    <string name="auth_btn_sign_in_email">ईमेल से साइन इन करें</string>
+    <string name="auth_mode_sign_in">साइन इन</string>
+    <string name="auth_field_password">पासवर्ड</string>
+    <string name="auth_password_min_length">कम से कम 6 अक्षर</string>
+    <string name="auth_reset_title">पासवर्ड रीसेट करें</string>
+    <string name="auth_reset_body">अपना खाता ईमेल दर्ज करें और हम पासवर्ड रीसेट लिंक भेजेंगे।</string>
+    <string name="auth_reset_btn_send">रीसेट लिंक भेजें</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">PlumbArc प्लान</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO सक्रिय</string>
+    <string name="sub_badge_free">PLUMBARC मुफ़्त</string>
+    <string name="sub_hero_pro_title">संपूर्ण कार्यशाला सूट अनलॉक</string>
+    <string name="sub_hero_free_title">PlumbArc Pro में अपग्रेड करें</string>
+    <string name="sub_hero_pro_desc">माइटर और क्राउन सॉ गणित, IRC सीढ़ी/रैंप लेआउट, AI सलाहकार और PDF/PNG स्पेक शीट।</string>
+    <string name="sub_hero_free_desc">कंपाउंड माइटर व क्राउन फ़ॉर्मूले, सीढ़ी/ADA कोड लेआउट और स्पेक-शीट निर्यात अनलॉक करें।</string>
+    <string name="sub_comparison_title">मुफ़्त बनाम Pro क्षमताएं</string>
+    <string name="sub_comparison_columns">मुफ़्त · PRO</string>
+    <string name="sub_cd_included_free">मुफ़्त में शामिल</string>
+    <string name="sub_cd_pro_only">केवल Pro</string>
+    <string name="sub_cd_included_pro">Pro में शामिल</string>
+    <string name="sub_choose_plan">एक प्लान चुनें</string>
+    <string name="sub_btn_switch_free">मुफ़्त प्लान पर वापस जाएं</string>
+    <string name="sub_btn_unlock_plan_format">Pro अनलॉक करें (%1$s)</string>
+    <string name="sub_btn_restore">पुनर्स्थापित करें</string>
+    <string name="sub_btn_manage_play">Play पर प्रबंधित करें</string>
+    <string name="sub_dialog_preview_title">PlumbArc Pro मुफ़्त आज़माएं</string>
+    <string name="sub_dialog_preview_foss">बिना किसी शुल्क के हर माइटर, सीढ़ी, ऑफ़लाइन सलाहकार और स्पेक-शीट निर्यात सुविधा जांचने के लिए अभी Pro पूर्वावलोकन सक्रिय करें।</string>
+    <string name="sub_dialog_preview_play">%1$s प्लान के लिए Play Store चेकआउट लॉन्च पर जोड़ा जाएगा। आप अभी बिना किसी शुल्क के Pro पूर्वावलोकन सक्रिय कर सकते हैं।</string>
+    <string name="sub_dialog_preview_confirm">Pro पूर्वावलोकन सक्रिय करें</string>
+    <string name="sub_dialog_preview_dismiss">अभी नहीं</string>
+
+    <string name="plan_monthly_title">मासिक</string>
+    <string name="plan_monthly_price">$2.99 / माह</string>
+    <string name="plan_monthly_subtitle">लचीला मासिक एक्सेस</string>
+    <string name="plan_yearly_title">वार्षिक</string>
+    <string name="plan_yearly_price">$14.99 / वर्ष</string>
+    <string name="plan_yearly_badge" formatted="false">58% बचाएं</string>
+    <string name="plan_yearly_subtitle">सक्रिय ठेकेदारों के लिए सर्वोत्तम मूल्य</string>
+    <string name="plan_lifetime_title">आजीवन</string>
+    <string name="plan_lifetime_price">$29.99 एकमुश्त</string>
+    <string name="plan_lifetime_badge">एक बार भुगतान</string>
+    <string name="plan_lifetime_subtitle">एक बार भुगतान करें, Pro हमेशा के लिए रखें</string>
+
+    <string name="plan_feat_levels">360° बुल्सआई, क्षैतिज और ऊर्ध्वाधर लेवल</string>
+    <string name="plan_feat_units" formatted="false">डिग्री, % ग्रेड, छत ढलान (X:12) और mm/m</string>
+    <string name="plan_feat_calibration">2-पॉइंट कैलिब्रेशन, सापेक्ष टेयर और डिटेंट</string>
+    <string name="plan_feat_miter">कंपाउंड माइटर और क्राउन-मोल्डिंग आरा कैल्क</string>
+    <string name="plan_feat_stair_ramp">IRC सीढ़ी स्ट्रिंगर व ADA रैंप कोड प्लानर</string>
+    <string name="plan_feat_ai">AI बढ़ईगीरी समस्या-निवारक</string>
+    <string name="plan_feat_logbook">कार्यस्थल कोण लॉगबुक + PDF / PNG स्पेक शीट</string>
+</resources>

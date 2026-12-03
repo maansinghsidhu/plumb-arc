@@ -1,5 +1,6 @@
 package io.appfactory.plumbarc.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -36,18 +38,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.data.local.db.SurfaceLogEntity
 import io.appfactory.plumbarc.domain.engine.SlopeMathEngine
 import io.appfactory.plumbarc.domain.model.SlopeUnit
 import io.appfactory.plumbarc.platform.AppTier
 import io.appfactory.plumbarc.ui.PlumbArcAction
 import io.appfactory.plumbarc.ui.PlumbArcUiState
-import java.util.Locale
 
 private val LOG_TAGS = listOf("All", "Roof", "Stairs", "Trim", "Deck", "General")
 private val SAVE_TAGS = listOf("Roof", "Stairs", "Trim", "Deck", "General")
+
+@StringRes
+private fun logTagLabelRes(tag: String): Int = when (tag) {
+    "All" -> R.string.logbook_tag_all
+    "Roof" -> R.string.logbook_tag_roof
+    "Stairs" -> R.string.logbook_tag_stairs
+    "Trim" -> R.string.logbook_tag_trim
+    "Deck" -> R.string.logbook_tag_deck
+    else -> R.string.logbook_tag_general
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -70,7 +83,7 @@ fun LogbookScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            text = "Jobsite Angle Logbook",
+            text = stringResource(R.string.logbook_title),
             style = MaterialTheme.typography.headlineMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -78,10 +91,8 @@ fun LogbookScreen(
 
         if (!uiState.isPro) {
             ProFeatureGateCard(
-                title = "Unlock Room Logbook & Spec Sheet Export",
-                description =
-                "Preview PlumbArc Pro to log calibrated surface measurements by room/project tag, compare " +
-                    "angle deltas, and export printable PDF/PNG jobsite spec sheets.",
+                title = stringResource(R.string.logbook_pro_gate_title),
+                description = stringResource(R.string.logbook_pro_gate_desc),
                 buttonTag = "logbook_unlock_pro_btn",
                 onEnablePro = { onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO)) },
                 onComparePlans = onOpenPlans,
@@ -139,10 +150,9 @@ private fun LogbookEmptyCard() {
             modifier = Modifier.fillMaxWidth().padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text("No logged surface angles yet", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.logbook_empty_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text =
-                "Capture your first surface reading above to track roof pitches, stairs, and delta checks.",
+                text = stringResource(R.string.logbook_empty_body),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -167,14 +177,16 @@ private fun ExportAndFilterSection(
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_export_pdf"),
         ) {
             Icon(Icons.Default.PictureAsPdf, contentDescription = null)
-            Text(" Export PDF", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(stringResource(R.string.logbook_btn_export_pdf), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = onExportPng,
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_export_png"),
         ) {
             Icon(Icons.Default.Image, contentDescription = null)
-            Text(" Export PNG", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(stringResource(R.string.logbook_btn_export_png), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 
@@ -186,7 +198,7 @@ private fun ExportAndFilterSection(
             FilterChip(
                 selected = selectedTag == tag,
                 onClick = { onSelectTag(tag) },
-                label = { Text(tag, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(logTagLabelRes(tag)), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
     }
@@ -212,11 +224,14 @@ private fun SaveReadingFormCard(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(text = "Save Live Reading ($liveFormatted)", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.logbook_save_live_format, liveFormatted),
+                style = MaterialTheme.typography.titleMedium,
+            )
             OutlinedTextField(
                 value = titleInput,
                 onValueChange = onTitleChange,
-                label = { Text("Surface label (e.g. North Rafter)") },
+                label = { Text(stringResource(R.string.logbook_label_input)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("logbook_title_input"),
             )
@@ -228,14 +243,16 @@ private fun SaveReadingFormCard(
                     FilterChip(
                         selected = chosenTag == tag,
                         onClick = { onTagChange(tag) },
-                        label = { Text(tag, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(stringResource(logTagLabelRes(tag)), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        },
                     )
                 }
             }
             OutlinedTextField(
                 value = notesInput,
                 onValueChange = onNotesChange,
-                label = { Text("Optional jobsite note") },
+                label = { Text(stringResource(R.string.logbook_note_input)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -243,7 +260,7 @@ private fun SaveReadingFormCard(
                 onClick = onSave,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("logbook_save_btn"),
             ) {
-                Text("Save Surface Angle", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.logbook_btn_save), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -253,6 +270,7 @@ private fun SaveReadingFormCard(
 private fun LogEntryCard(entry: SurfaceLogEntity, deltaFromLatest: Double, onDelete: () -> Unit) {
     val unit = runCatching { SlopeUnit.valueOf(entry.unitName) }.getOrDefault(SlopeUnit.DEGREES)
     val primary = SlopeMathEngine.formatReading(entry.activeAngleDeg, unit)
+    val tagLabel = stringResource(logTagLabelRes(entry.projectTag))
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = Modifier.fillMaxWidth(),
@@ -263,16 +281,15 @@ private fun LogEntryCard(entry: SurfaceLogEntity, deltaFromLatest: Double, onDel
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = "${entry.title} · [${entry.projectTag}]",
+                    text = "${entry.title} · [$tagLabel]",
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text =
-                    String.format(
-                        Locale.US,
-                        "%s (Roll %.1f° · Pitch %.1f° · Δ %.1f°)",
+                    stringResource(
+                        R.string.logbook_entry_metrics_format,
                         primary,
                         entry.rollDeg,
                         entry.pitchDeg,
@@ -294,7 +311,7 @@ private fun LogEntryCard(entry: SurfaceLogEntity, deltaFromLatest: Double, onDel
                 }
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, contentDescription = "Delete measurement")
+                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.logbook_delete_cd))
             }
         }
     }

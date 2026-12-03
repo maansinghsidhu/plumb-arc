@@ -1,0 +1,1 @@
+Prima versione v1.0.0 di PlumbArc. Include livella a bolla calibrata, inclinometro, calcolatrice pendenza tetto, angoli troncatrice, registro superfici e design Material 3 senza pubblicità con garanzia FOSS.

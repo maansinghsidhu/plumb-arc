@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PlumbArc</string>
+    <string name="tile_instant_level">Niveau à bulle</string>
+    <string name="widget_description">Référence rapide d\'angles enregistrés et pente de toit</string>
+    <string name="shortcut_level_short">Niveau</string>
+    <string name="shortcut_level_long">Ouvrir le niveau à bulle calibré</string>
+    <string name="shortcut_pitch_short">Pente toit</string>
+    <string name="shortcut_pitch_long">Mesurer la pente de toit (X:12)</string>
+    <string name="shortcut_miter_short">Onglet</string>
+    <string name="shortcut_miter_long">Ouvrir le calculateur d\'onglet et moulure</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">Niveau</string>
+    <string name="nav_carpentry">Menuiserie</string>
+    <string name="nav_logbook">Carnet</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Retour</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_continue">Continuer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_hide">Masquer</string>
+    <string name="action_show">Afficher</string>
+    <string name="action_share">Partager</string>
+    <string name="export_share_chooser_title">Partager %1$s</string>
+    <string name="brand_emblem_cd">Emblème du niveau de précision PlumbArc</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Langue du système</string>
+    <string name="settings_language_title">Langue</string>
+    <string name="settings_language_change">Modifier</string>
+    <string name="settings_language_dialog_title">Choisir la langue</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">Œil-de-bœuf 360°</string>
+    <string name="level_mode_bullseye_short">Circulaire</string>
+    <string name="level_mode_horizontal_label">Niveau horizontal</string>
+    <string name="level_mode_horizontal_short">Horizontal</string>
+    <string name="level_mode_vertical_label">Fil à plomb vertical</string>
+    <string name="level_mode_vertical_short">Vertical</string>
+
+    <string name="slope_unit_degrees_label">Degrés</string>
+    <string name="slope_unit_degrees_short">Deg</string>
+    <string name="slope_unit_percent_label">Pente en %</string>
+    <string name="slope_unit_percent_short" formatted="false">% Pente</string>
+    <string name="slope_unit_pitch_label">Pente de toit</string>
+    <string name="slope_unit_pitch_short">Pente</string>
+    <string name="slope_unit_mm_label">mm / Mètre</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">Onglet simple</string>
+    <string name="miter_mode_compound">Corniche composée</string>
+    <string name="planner_mode_stair">Limon d\'escalier</string>
+    <string name="planner_mode_ramp">Rampe ADA</string>
+    <string name="advisor_query_crown">Réglage corniche et onglet</string>
+    <string name="advisor_query_stair">Audit escalier IRC</string>
+    <string name="advisor_query_ramp">Audit rampe ADA</string>
+    <string name="advisor_query_custom">Question personnalisée</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · RÉF. PENTE</string>
+    <string name="widget_no_logs">Aucune surface enregistrée</string>
+    <string name="widget_btn_open_level">Ouvrir niveau</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">Calibré 2 points · Instrument hors ligne</string>
+    <string name="level_status_factory_zero">Zéro d\'usine · Touchez Calibrer (2 points)</string>
+    <string name="level_sim_chip">Sim</string>
+    <string name="level_tip_title">Astuce de précision</string>
+    <string name="level_tip_body">Utilisez Calibrer 2 points (rotation 180°) sur une surface plane et Tare pour comparer les pentes relatives.</string>
+    <string name="level_tip_dismiss_cd">Fermer l\'astuce</string>
+    <string name="level_x_roll_format">Roulis X : %1$.1f°</string>
+    <string name="level_y_pitch_format">Tangage Y : %1$.1f°</string>
+    <string name="level_badge_hold">FIGÉ</string>
+    <string name="level_badge_lock_format">VERR %1$d°</string>
+    <string name="level_tare_active">TARE ACTIVE</string>
+    <string name="level_btn_held">Figé</string>
+    <string name="level_btn_hold">Figer</string>
+    <string name="level_btn_clear_tare">Effacer tare</string>
+    <string name="level_btn_tare_zero">Tare zéro</string>
+    <string name="level_btn_flip_180">Pivoter 180° (2/2)</string>
+    <string name="level_btn_calibrate">Calibrer</string>
+    <string name="level_btn_log_angle">Enregistrer</string>
+    <string name="level_btn_log_pro">Noter (Pro)</string>
+    <string name="level_quick_log_title_format">Surface %1$s</string>
+    <string name="level_quick_log_notes">Capturé depuis le niveau à bulle</string>
+    <string name="level_sim_bench_title">Banc d\'inclinaison simulé (déterministe)</string>
+    <string name="level_sim_preset_0">Niveau 0°</string>
+    <string name="level_sim_preset_roof">Toit 4:12 (18.4°)</string>
+    <string name="level_sim_preset_45">Onglet 45°</string>
+    <string name="level_sim_preset_90">Plomb 90°</string>
+    <string name="level_sim_roll_format">Roulis : %1$.1f°</string>
+    <string name="level_sim_pitch_format">Tangage : %1$.1f°</string>
+    <string name="level_vial_cd_format">Jauge de niveau à bulle en mode %1$s</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">Atelier menuiserie</string>
+    <string name="carpentry_pro_gate_title">Débloquez onglets, escaliers et assistant IA</string>
+    <string name="carpentry_pro_gate_desc">Essayez PlumbArc Pro pour calculer les coupes composées de corniches, les limons d\'escalier IRC, les rampes ADA et lancer l\'assistant IA.</string>
+    <string name="pro_gate_preview_btn">Aperçu des fonctions Pro</string>
+    <string name="pro_gate_compare_btn">Comparer les offres</string>
+    <string name="carpentry_miter_title">Scie à onglet et corniches</string>
+    <string name="carpentry_wall_corner_format">Angle du coin mural : %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">Angle d\'inclinaison corniche : %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">Angle %1$d°</string>
+    <string name="carpentry_stair_ramp_title">Planificateur escalier IRC &amp; rampe ADA</string>
+    <string name="carpentry_stair_summary_format">%1$d contremarches @ %2$.2f\" · %3$d marches @ %4$.1f\" · Limon %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">Pente %1$.1f° · Aplomb %2$.1f° · Talon %3$.1f°</string>
+    <string name="carpentry_total_rise_format">Hauteur totale : %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">Giron de marche : %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · Long. %4$.1f\" · Paliers : %5$d</string>
+    <string name="carpentry_ramp_ratio_format">Ratio cible (1:X) : 1:%1$.1f</string>
+    <string name="carpentry_ai_title">Assistant IA de menuiserie</string>
+    <string name="carpentry_ai_chip_crown">Expliquer coupe corniche</string>
+    <string name="carpentry_ai_chip_stair">Auditer escalier IRC</string>
+    <string name="carpentry_ai_chip_ramp">Auditer rampe ADA</string>
+    <string name="carpentry_ai_input_label">Question sur onglet, corniche, escalier ou pente</string>
+    <string name="carpentry_ai_run_btn">Lancer l\'assistant</string>
+    <string name="carpentry_ai_warning_format">Avertissement : %1$s</string>
+    <string name="carpentry_ai_engine_format">Moteur : %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">Schéma de coupe scie à onglet : %1$s</string>
+    <string name="carpentry_stair_diagram_cd">Schéma du limon d\'escalier</string>
+    <string name="carpentry_ramp_diagram_cd">Schéma de pente de rampe ADA</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">Carnet d\'angles de chantier</string>
+    <string name="logbook_pro_gate_title">Débloquez le carnet et l\'export PDF/PNG</string>
+    <string name="logbook_pro_gate_desc">Essayez PlumbArc Pro pour enregistrer des mesures calibrées par projet, comparer les écarts d\'angle et exporter des fiches PDF/PNG.</string>
+    <string name="logbook_empty_title">Aucun angle enregistré pour l\'instant</string>
+    <string name="logbook_empty_body">Capturez votre première mesure ci-dessus pour suivre pentes de toit, escaliers et écarts.</string>
+    <string name="logbook_btn_export_pdf">Exporter PDF</string>
+    <string name="logbook_btn_export_png">Exporter PNG</string>
+    <string name="logbook_save_live_format">Enregistrer la mesure (%1$s)</string>
+    <string name="logbook_label_input">Nom de la surface (ex. Chevron nord)</string>
+    <string name="logbook_note_input">Note de chantier optionnelle</string>
+    <string name="logbook_btn_save">Enregistrer l\'angle</string>
+    <string name="logbook_entry_metrics_format">%1$s (Roulis %2$.1f° · Tangage %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">Supprimer la mesure</string>
+    <string name="logbook_tag_all">Tout</string>
+    <string name="logbook_tag_roof">Toit</string>
+    <string name="logbook_tag_stairs">Escaliers</string>
+    <string name="logbook_tag_trim">Moulure</string>
+    <string name="logbook_tag_deck">Terrasse</string>
+    <string name="logbook_tag_general">Général</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Paramètres de l\'instrument</string>
+    <string name="settings_foss_title">Stockage FOSS hors ligne</string>
+    <string name="settings_foss_subtitle">Aucune permission réseau · Journaux et calibration restent locaux.</string>
+    <string name="settings_foss_btn">Garantie de confidentialité hors ligne</string>
+    <string name="settings_account_title">Compte et synchronisation cloud</string>
+    <string name="settings_account_desc">La sauvegarde cloud gratuite et facultative protège votre carnet de chantier et la calibration 2 points en cas de changement d\'appareil. Tous les outils fonctionnent hors ligne.</string>
+    <string name="settings_btn_sign_in_create">Se connecter / Créer un compte</string>
+    <string name="settings_syncing">Synchronisation…</string>
+    <string name="settings_btn_sync_now">Synchroniser maintenant</string>
+    <string name="settings_btn_log_out">Déconnexion</string>
+    <string name="settings_sync_ready">Sync cloud : Prête</string>
+    <string name="settings_sync_in_progress">Sync cloud : En cours…</string>
+    <string name="settings_synced_at_format">Synchronisé à %1$s · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc Gratuit</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">GRATUIT</string>
+    <string name="settings_sub_pro_desc">Tous les outils de menuiserie, normes IRC/ADA, IA et exports PDF/PNG débloqués.</string>
+    <string name="settings_sub_free_desc">Comparez Gratuit et Pro pour les onglets composés, escaliers et exports PDF.</string>
+    <string name="settings_btn_sub_details">Abonnement et détails des offres</string>
+    <string name="settings_defaults_title">Réglages par défaut et capteur</string>
+    <string name="settings_cal_offset_format">Décalage calibration — Roulis : %1$.2f° · Tangage : %2$.2f°</string>
+    <string name="settings_btn_reset_cal">Réinitialiser la calibration à 0.0°</string>
+    <string name="settings_default_unit_label">Unité de pente par défaut</string>
+    <string name="settings_haptics_title">Crans haptiques 0°/45°/90°</string>
+    <string name="settings_haptics_subtitle">Vibrer doucement aux angles cardinaux</string>
+    <string name="settings_audio_title">Bip sonore de verrouillage</string>
+    <string name="settings_audio_subtitle">Confirmation sonore mains libres aux angles clés</string>
+    <string name="settings_sim_title">Banc d\'inclinaison simulé</string>
+    <string name="settings_sim_subtitle">Curseurs manuels pour aperçu et tests d\'atelier</string>
+    <string name="settings_appearance_title">Apparence</string>
+    <string name="settings_dynamic_color_title">Couleurs dynamiques Material You</string>
+    <string name="settings_dynamic_color_subtitle">Adapter la palette aux couleurs du fond d\'écran</string>
+    <string name="settings_data_privacy_title">Données et confidentialité</string>
+    <string name="settings_btn_backup_json">Sauvegarde JSON</string>
+    <string name="settings_btn_clear_cache">Vider le cache</string>
+    <string name="settings_about_title">À propos et retours</string>
+    <string name="settings_btn_rate">Noter</string>
+    <string name="settings_share_app_text">Découvrez PlumbArc — niveau à bulle de précision, pente de toit et calculateur d\'onglet : https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">Partager PlumbArc</string>
+    <string name="settings_btn_feedback">Envoyer un avis</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">Licences</string>
+    <string name="settings_dev_title">Développeur et aperçu</string>
+    <string name="settings_dev_preview_pro">Aperçu du niveau Pro</string>
+    <string name="settings_dev_active_tier_format">Niveau actif : %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">Se déconnecter du cloud ?</string>
+    <string name="dialog_logout_body">Vos mesures enregistrées, la calibration et les préférences restent en sécurité sur cet appareil. La synchronisation sera suspendue jusqu\'à votre reconnexion.</string>
+    <string name="dialog_delete_step1_title">Supprimer le compte cloud ?</string>
+    <string name="dialog_delete_step1_body">Cela supprime définitivement votre compte cloud PlumbArc et toutes les sauvegardes synchronisées. Vos mesures locales ne sont pas effacées.</string>
+    <string name="dialog_delete_step1_body_email">Cela supprime définitivement votre compte cloud PlumbArc (%1$s) et toutes les sauvegardes synchronisées. Vos mesures locales ne sont pas effacées.</string>
+    <string name="dialog_delete_step2_title">Confirmer la suppression définitive</string>
+    <string name="dialog_delete_step2_body">Cette action est irréversible. Vos sauvegardes cloud et votre profil d\'authentification seront définitivement supprimés des serveurs PlumbArc.</string>
+    <string name="dialog_delete_step2_confirm">Supprimer définitivement</string>
+    <string name="dialog_delete_step2_keep">Conserver le compte</string>
+    <string name="dialog_reauth_title">Vérifiez votre connexion</string>
+    <string name="dialog_reauth_body">Pour votre sécurité, veuillez confirmer votre connexion récente avant de supprimer votre compte et vos sauvegardes.</string>
+    <string name="dialog_reauth_password_label">Mot de passe actuel</string>
+    <string name="dialog_reauth_google_confirm">Vérifier avec Google et supprimer</string>
+    <string name="dialog_reauth_password_confirm">Vérifier et supprimer</string>
+    <string name="dialog_clear_cache_title">Vider le cache d\'export ?</string>
+    <string name="dialog_clear_cache_body">Supprime les fichiers temporaires PDF, PNG et JSON du cache. Votre carnet de surfaces Room n\'est pas affecté.</string>
+    <string name="password_hide_cd">Masquer le mot de passe</string>
+    <string name="password_show_cd">Afficher le mot de passe</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">Politique de confidentialité</string>
+    <string name="legal_terms_title">Conditions d\'utilisation</string>
+    <string name="legal_licenses_title">Licences open source et polices</string>
+    <string name="legal_privacy_h1">Instrument local hors ligne</string>
+    <string name="legal_privacy_b1">PlumbArc traite toutes les mesures de l\'accéléromètre, les calibrations 2 points, les calculs d\'onglet/escalier et le carnet localement sur votre appareil.</string>
+    <string name="legal_privacy_h2">Zéro publicité et zéro traceur</string>
+    <string name="legal_privacy_b2">PlumbArc ne contient aucun SDK publicitaire tiers, aucun outil d\'analyse ni profilage comportemental.</string>
+    <string name="legal_privacy_h3_format">Canal de distribution (%1$s)</string>
+    <string name="legal_privacy_b3_foss">La version FOSS ne demande aucune permission internet et ne transmet jamais de données hors de votre appareil.</string>
+    <string name="legal_privacy_b3_play" formatted="false">Dans la version Google Play, la connexion et la sauvegarde cloud sont 100% facultatives. Si vous vous connectez avec Google ou par e-mail, votre sauvegarde est stockée uniquement dans le locataire Firebase isolé de PlumbArc sous votre identifiant.</string>
+    <string name="legal_privacy_h4">Suppression de compte</string>
+    <string name="legal_privacy_b4">Vous pouvez exporter une sauvegarde JSON locale ou supprimer définitivement votre compte et vos sauvegardes cloud à tout moment depuis Paramètres -&gt; Compte et synchronisation -&gt; Supprimer le compte.</string>
+    <string name="legal_terms_h1">Outil de référence d\'atelier</string>
+    <string name="legal_terms_b1">PlumbArc fournit des outils de mise à niveau numérique, pente, onglet, limon d\'escalier et rampe ADA à titre de référence sur chantier.</string>
+    <string name="legal_terms_h2">Vérification professionnelle et normes</string>
+    <string name="legal_terms_b2">Vérifiez toujours la calibration du capteur avec un niveau physique de référence et confirmez les normes locales IRC/ADA avant toute coupe structurelle ou installation définitive.</string>
+    <string name="legal_terms_h3">Abonnements et aperçu local</string>
+    <string name="legal_terms_b3">Le niveau à bulle de base, les unités, la calibration 2 points et la tare restent gratuits. Les outils Pro peuvent être débloqués via Google Play ou testés via l\'Aperçu Pro.</string>
+    <string name="legal_licenses_h1">Licence du code source PlumbArc</string>
+    <string name="legal_licenses_b1">Open source sous licence Apache 2.0. Dépôt : github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">Typographies intégrées (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">Chakra Petch, JetBrains Mono et IBM Plex Sans sont embarquées localement sans aucun appel réseau.</string>
+    <string name="legal_licenses_h3">Bibliothèques Android et Jetpack</string>
+    <string name="legal_licenses_b3">Construit avec Jetpack Compose, Material 3, Room, DataStore, Glance et Navigation sous licence Apache 2.0.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">Confidentialité hors ligne</string>
+    <string name="auth_title_play">Compte de sauvegarde cloud</string>
+    <string name="auth_foss_card_title" formatted="false">Édition FOSS 100% hors ligne</string>
+    <string name="auth_foss_card_body">Cette version F-Droid / GitHub ne demande aucune permission internet et ne nécessite aucun compte. Utilisez la sauvegarde JSON locale dans Paramètres pour exporter votre carnet.</string>
+    <string name="auth_btn_continue_offline">Continuer hors ligne</string>
+    <string name="auth_play_hero_title">Sauvegarde cloud facultative</string>
+    <string name="auth_play_hero_subtitle" formatted="false">Sauvegardez votre carnet de chantier et votre calibration 2 points entre appareils. Tous les outils de niveau et de scie restent 100% hors ligne.</string>
+    <string name="auth_btn_continue_offline_later">Continuer hors ligne (Plus tard)</string>
+    <string name="auth_btn_google">Continuer avec Google</string>
+    <string name="auth_or_email">OU PAR E-MAIL</string>
+    <string name="auth_field_name">Nom complet (facultatif)</string>
+    <string name="auth_field_email">Adresse e-mail</string>
+    <string name="auth_btn_forgot_password">Mot de passe oublié ?</string>
+    <string name="auth_btn_create_account">Créer un compte</string>
+    <string name="auth_btn_sign_in_email">Connexion par e-mail</string>
+    <string name="auth_mode_sign_in">Connexion</string>
+    <string name="auth_field_password">Mot de passe</string>
+    <string name="auth_password_min_length">Au moins 6 caractères</string>
+    <string name="auth_reset_title">Réinitialiser le mot de passe</string>
+    <string name="auth_reset_body">Saisissez l\'adresse e-mail de votre compte pour recevoir un lien de réinitialisation.</string>
+    <string name="auth_reset_btn_send">Envoyer le lien</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">Offres PlumbArc</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO ACTIF</string>
+    <string name="sub_badge_free">PLUMBARC GRATUIT</string>
+    <string name="sub_hero_pro_title">Suite complète débloquée</string>
+    <string name="sub_hero_free_title">Passer à PlumbArc Pro</string>
+    <string name="sub_hero_pro_desc">Calculs d\'onglet et corniche, escaliers/rampes IRC/ADA, assistant IA et fiches PDF/PNG.</string>
+    <string name="sub_hero_free_desc">Débloquez les formules d\'onglet composé, les plans d\'escalier/ADA et l\'export de fiches techniques.</string>
+    <string name="sub_comparison_title">Fonctions Gratuit vs Pro</string>
+    <string name="sub_comparison_columns">GRATUIT · PRO</string>
+    <string name="sub_cd_included_free">Inclus en Gratuit</string>
+    <string name="sub_cd_pro_only">Pro uniquement</string>
+    <string name="sub_cd_included_pro">Inclus en Pro</string>
+    <string name="sub_choose_plan">Choisir une offre</string>
+    <string name="sub_btn_switch_free">Revenir à l\'offre Gratuite</string>
+    <string name="sub_btn_unlock_plan_format">Débloquer Pro (%1$s)</string>
+    <string name="sub_btn_restore">Restaurer</string>
+    <string name="sub_btn_manage_play">Gérer sur Play</string>
+    <string name="sub_dialog_preview_title">Essayer PlumbArc Pro gratuitement</string>
+    <string name="sub_dialog_preview_foss">Activez l\'Aperçu Pro dès maintenant pour tester gratuitement les onglets, escaliers, l\'assistant hors ligne et l\'export de fiches.</string>
+    <string name="sub_dialog_preview_play">Le paiement Play Store pour l\'offre %1$s sera activé au lancement. Vous pouvez activer l\'Aperçu Pro maintenant pour tout tester gratuitement.</string>
+    <string name="sub_dialog_preview_confirm">Activer l\'Aperçu Pro</string>
+    <string name="sub_dialog_preview_dismiss">Plus tard</string>
+
+    <string name="plan_monthly_title">Mensuel</string>
+    <string name="plan_monthly_price">2,99 $ / mois</string>
+    <string name="plan_monthly_subtitle">Accès flexible mois par mois</string>
+    <string name="plan_yearly_title">Annuel</string>
+    <string name="plan_yearly_price">14,99 $ / an</string>
+    <string name="plan_yearly_badge" formatted="false">ÉCONOMISEZ 58%</string>
+    <string name="plan_yearly_subtitle">Meilleur rapport pour les artisans</string>
+    <string name="plan_lifetime_title">À vie</string>
+    <string name="plan_lifetime_price">29,99 $ une fois</string>
+    <string name="plan_lifetime_badge">PAIEMENT UNIQUE</string>
+    <string name="plan_lifetime_subtitle">Payez une fois, gardez Pro à vie</string>
+
+    <string name="plan_feat_levels">Niveau circulaire 360°, horizontal et vertical</string>
+    <string name="plan_feat_units" formatted="false">Degrés, % pente, toit (X:12) et mm/m</string>
+    <string name="plan_feat_calibration">Calibration 2 points, tare relative et crans</string>
+    <string name="plan_feat_miter">Calculateur d\'onglet composé et corniche</string>
+    <string name="plan_feat_stair_ramp">Planificateur escalier IRC et rampe ADA</string>
+    <string name="plan_feat_ai">Assistant IA de menuiserie</string>
+    <string name="plan_feat_logbook">Carnet d\'angles + fiches PDF / PNG</string>
+</resources>

@@ -34,9 +34,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.domain.model.AdvisorQueryType
+import io.appfactory.plumbarc.domain.model.AdvisorResponse
 import io.appfactory.plumbarc.domain.model.MiterMode
 import io.appfactory.plumbarc.domain.model.StairRampMode
 import io.appfactory.plumbarc.platform.AppTier
@@ -44,7 +47,6 @@ import io.appfactory.plumbarc.ui.PlumbArcAction
 import io.appfactory.plumbarc.ui.PlumbArcUiState
 import io.appfactory.plumbarc.ui.components.MiterCutDiagramCanvas
 import io.appfactory.plumbarc.ui.components.StairRampDiagramCanvas
-import java.util.Locale
 import kotlin.math.abs
 
 @Composable
@@ -63,7 +65,7 @@ fun CarpentryScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text(
-            text = "Carpentry & Saw Lab",
+            text = stringResource(R.string.carpentry_title),
             style = MaterialTheme.typography.headlineMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -71,10 +73,8 @@ fun CarpentryScreen(
 
         if (!uiState.isPro) {
             ProFeatureGateCard(
-                title = "Unlock Miter, Stair & AI Troubleshooter",
-                description =
-                "Preview PlumbArc Pro to calculate compound crown-molding cuts, IRC stair stringers, " +
-                    "ADA ramps, and run the AI Carpentry Troubleshooter.",
+                title = stringResource(R.string.carpentry_pro_gate_title),
+                description = stringResource(R.string.carpentry_pro_gate_desc),
                 buttonTag = "btn_unlock_pro_preview",
                 onEnablePro = { onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO)) },
                 onComparePlans = onOpenPlans,
@@ -130,14 +130,14 @@ fun ProFeatureGateCard(
                 onClick = onEnablePro,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(buttonTag),
             ) {
-                Text("Preview Pro Features", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.pro_gate_preview_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (onComparePlans != null) {
                 OutlinedButton(
                     onClick = onComparePlans,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${buttonTag}_plans"),
                 ) {
-                    Text("Compare Plans", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.pro_gate_compare_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -160,7 +160,7 @@ private fun MiterCalculatorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAct
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Default.Carpenter, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Text(
-                    text = "Miter & Crown-Molding Saw",
+                    text = stringResource(R.string.carpentry_miter_title),
                     style = MaterialTheme.typography.titleLarge,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -173,7 +173,7 @@ private fun MiterCalculatorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAct
                     FilterChip(
                         selected = input.mode == mode,
                         onClick = { onAction(PlumbArcAction.SetMiterMode(mode)) },
-                        label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(mode.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         modifier = Modifier.testTag(tag),
                     )
                 }
@@ -213,7 +213,7 @@ private fun MiterCalculatorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAct
 private fun MiterAngleControls(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -> Unit) {
     val input = uiState.miterInput
     Text(
-        text = String.format(Locale.US, "Wall Corner Angle: %.1f°", input.wallCornerDeg),
+        text = stringResource(R.string.carpentry_wall_corner_format, input.wallCornerDeg),
         style = MaterialTheme.typography.labelLarge,
     )
     Slider(
@@ -234,7 +234,7 @@ private fun MiterAngleControls(uiState: PlumbArcUiState, onAction: (PlumbArcActi
 
     if (input.mode == MiterMode.COMPOUND_CROWN) {
         Text(
-            text = String.format(Locale.US, "Crown Spring Angle: %.0f°", input.springAngleDeg),
+            text = stringResource(R.string.carpentry_spring_angle_format, input.springAngleDeg),
             style = MaterialTheme.typography.labelLarge,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -242,7 +242,7 @@ private fun MiterAngleControls(uiState: PlumbArcUiState, onAction: (PlumbArcActi
                 FilterChip(
                     selected = abs(input.springAngleDeg - spring) < 0.5,
                     onClick = { onAction(PlumbArcAction.UpdateSpringAngle(spring)) },
-                    label = { Text("${spring.toInt()}° Spring") },
+                    label = { Text(stringResource(R.string.carpentry_spring_preset_format, spring.toInt())) },
                     modifier = Modifier.testTag("spring_preset_${spring.toInt()}"),
                 )
             }
@@ -262,7 +262,7 @@ private fun StairAndRampCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = "Stair Stringer & ADA Ramp Planner",
+                text = stringResource(R.string.carpentry_stair_ramp_title),
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -273,7 +273,7 @@ private fun StairAndRampCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction
                     FilterChip(
                         selected = uiState.stairRampMode == mode,
                         onClick = { onAction(PlumbArcAction.SetStairRampMode(mode)) },
-                        label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(mode.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         modifier = Modifier.testTag(tag),
                     )
                 }
@@ -294,9 +294,8 @@ private fun StairLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActi
     StairRampDiagramCanvas(stairResult = stair, rampResult = null)
     Text(
         text =
-        String.format(
-            Locale.US,
-            "%d Risers @ %.2f\" · %d Treads @ %.1f\" · Stringer %.1f\"",
+        stringResource(
+            R.string.carpentry_stair_summary_format,
             stair.riserCount,
             stair.actualRiserIn,
             stair.treadCount,
@@ -308,9 +307,8 @@ private fun StairLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActi
     )
     Text(
         text =
-        String.format(
-            Locale.US,
-            "Pitch %.1f° · Plumb %.1f° · Heel %.1f°",
+        stringResource(
+            R.string.carpentry_stair_angles_format,
             stair.pitchDeg,
             stair.plumbCutDeg,
             stair.heelCutDeg,
@@ -319,7 +317,7 @@ private fun StairLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActi
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     Text(
-        text = String.format(Locale.US, "Total Rise: %.0f\"", uiState.stairInput.totalRiseIn),
+        text = stringResource(R.string.carpentry_total_rise_format, uiState.stairInput.totalRiseIn),
         style = MaterialTheme.typography.labelMedium,
     )
     Slider(
@@ -328,7 +326,7 @@ private fun StairLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActi
         valueRange = 24f..168f,
     )
     Text(
-        text = String.format(Locale.US, "Tread Run: %.1f\"", uiState.stairInput.desiredTreadRunIn),
+        text = stringResource(R.string.carpentry_tread_run_format, uiState.stairInput.desiredTreadRunIn),
         style = MaterialTheme.typography.labelMedium,
     )
     Slider(
@@ -347,9 +345,8 @@ private fun RampLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActio
     StairRampDiagramCanvas(stairResult = null, rampResult = ramp)
     Text(
         text =
-        String.format(
-            Locale.US,
-            "1:%.1f (%.2f%% / %.1f°) · Run %.1f\" · Landings: %d",
+        stringResource(
+            R.string.carpentry_ramp_summary_format,
             ramp.slopeRatio,
             ramp.slopePercent,
             ramp.slopeDeg,
@@ -360,7 +357,7 @@ private fun RampLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActio
         color = if (ramp.isAdaCompliant) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
     )
     Text(
-        text = String.format(Locale.US, "Total Rise: %.0f\"", uiState.rampInput.totalRiseIn),
+        text = stringResource(R.string.carpentry_total_rise_format, uiState.rampInput.totalRiseIn),
         style = MaterialTheme.typography.labelMedium,
     )
     Slider(
@@ -369,7 +366,7 @@ private fun RampLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActio
         valueRange = 4f..96f,
     )
     Text(
-        text = String.format(Locale.US, "Target Ratio (1:X): 1:%.1f", uiState.rampInput.targetRatioRunPerRise),
+        text = stringResource(R.string.carpentry_ramp_ratio_format, uiState.rampInput.targetRatioRunPerRise),
         style = MaterialTheme.typography.labelMedium,
     )
     Slider(
@@ -396,7 +393,7 @@ private fun AiAdvisorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
                 Text(
-                    text = "AI Carpentry Troubleshooter",
+                    text = stringResource(R.string.carpentry_ai_title),
                     style = MaterialTheme.typography.titleLarge,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -408,24 +405,24 @@ private fun AiAdvisorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -
             ) {
                 AssistChip(
                     onClick = { onAction(PlumbArcAction.RunAiAdvisor(AdvisorQueryType.CROWN_MITER_SETUP)) },
-                    label = { Text("Explain Crown Cut") },
+                    label = { Text(stringResource(R.string.carpentry_ai_chip_crown)) },
                     modifier = Modifier.testTag("ai_audit_crown_btn"),
                 )
                 AssistChip(
                     onClick = { onAction(PlumbArcAction.RunAiAdvisor(AdvisorQueryType.STAIR_CODE_AUDIT)) },
-                    label = { Text("Audit Stair Code") },
+                    label = { Text(stringResource(R.string.carpentry_ai_chip_stair)) },
                     modifier = Modifier.testTag("ai_audit_stair_btn"),
                 )
                 AssistChip(
                     onClick = { onAction(PlumbArcAction.RunAiAdvisor(AdvisorQueryType.ADA_RAMP_AUDIT)) },
-                    label = { Text("Audit ADA Ramp") },
+                    label = { Text(stringResource(R.string.carpentry_ai_chip_ramp)) },
                     modifier = Modifier.testTag("ai_audit_ramp_btn"),
                 )
             }
             OutlinedTextField(
                 value = uiState.advisorQuestion,
                 onValueChange = { onAction(PlumbArcAction.UpdateAdvisorQuestion(it)) },
-                label = { Text("Ask about miter, crown, stair, or roof pitch") },
+                label = { Text(stringResource(R.string.carpentry_ai_input_label)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("ai_question_input"),
             )
@@ -434,7 +431,7 @@ private fun AiAdvisorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -
                 enabled = !uiState.advisorLoading,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("ai_ask_btn"),
             ) {
-                Text("Run Troubleshooter", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.carpentry_ai_run_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
 
             if (uiState.advisorLoading) {
@@ -449,7 +446,7 @@ private fun AiAdvisorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -
 }
 
 @Composable
-private fun AiAdvisorResponseCard(response: io.appfactory.plumbarc.domain.model.AdvisorResponse) {
+private fun AiAdvisorResponseCard(response: AdvisorResponse) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
         shape = MaterialTheme.shapes.medium,
@@ -470,13 +467,13 @@ private fun AiAdvisorResponseCard(response: io.appfactory.plumbarc.domain.model.
             }
             response.warnings.forEach { warn ->
                 Text(
-                    text = "Warning: $warn",
+                    text = stringResource(R.string.carpentry_ai_warning_format, warn),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )
             }
             Text(
-                text = "Engine: ${response.engineLabel}",
+                text = stringResource(R.string.carpentry_ai_engine_format, response.engineLabel),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

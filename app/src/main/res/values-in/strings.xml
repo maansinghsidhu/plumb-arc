@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PlumbArc</string>
+    <string name="tile_instant_level">Waterpas</string>
+    <string name="widget_description">Referensi cepat sudut tersimpan dan kemiringan atap</string>
+    <string name="shortcut_level_short">Waterpas</string>
+    <string name="shortcut_level_long">Buka waterpas terkalibrasi</string>
+    <string name="shortcut_pitch_short">Kemiringan Atap</string>
+    <string name="shortcut_pitch_long">Ukur kemiringan atap (X:12)</string>
+    <string name="shortcut_miter_short">Kalkulator Miter</string>
+    <string name="shortcut_miter_long">Buka kalkulator gergaji miter &amp; lis</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">Waterpas</string>
+    <string name="nav_carpentry">Pertukangan</string>
+    <string name="nav_logbook">Catatan</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Kembali</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_hide">Sembunyikan</string>
+    <string name="action_show">Tampilkan</string>
+    <string name="action_share">Bagikan</string>
+    <string name="export_share_chooser_title">Bagikan %1$s</string>
+    <string name="brand_emblem_cd">Emblem waterpas presisi PlumbArc</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">Bullseye 360°</string>
+    <string name="level_mode_bullseye_short">Bullseye</string>
+    <string name="level_mode_horizontal_label">Tabung Horizontal</string>
+    <string name="level_mode_horizontal_short">Horizontal</string>
+    <string name="level_mode_vertical_label">Unting-unting Vertikal</string>
+    <string name="level_mode_vertical_short">Vertikal</string>
+
+    <string name="slope_unit_degrees_label">Derajat</string>
+    <string name="slope_unit_degrees_short">Derajat</string>
+    <string name="slope_unit_percent_label">Persen Kemiringan</string>
+    <string name="slope_unit_percent_short" formatted="false">% Miring</string>
+    <string name="slope_unit_pitch_label">Kemiringan Atap</string>
+    <string name="slope_unit_pitch_short">Atap</string>
+    <string name="slope_unit_mm_label">mm / Meter</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">Miter Tunggal</string>
+    <string name="miter_mode_compound">Lis Mahkota Majemuk</string>
+    <string name="planner_mode_stair">Rangka Tangga</string>
+    <string name="planner_mode_ramp">Rampa ADA</string>
+    <string name="advisor_query_crown">Setelan Lis &amp; Miter</string>
+    <string name="advisor_query_stair">Audit Tangga IRC</string>
+    <string name="advisor_query_ramp">Audit Rampa ADA</string>
+    <string name="advisor_query_custom">Pertanyaan Khusus</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · REF. MIRING</string>
+    <string name="widget_no_logs">Belum ada permukaan tercatat</string>
+    <string name="widget_btn_open_level">Buka Waterpas</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">Terkalibrasi 2-Titik · Instrumen Offline</string>
+    <string name="level_status_factory_zero">Nol Pabrik · Ketuk Kalibrasi untuk 2-Titik</string>
+    <string name="level_sim_chip">Sim</string>
+    <string name="level_tip_title">Tip Meja Presisi</string>
+    <string name="level_tip_body">Gunakan Kalibrasi 2-Titik (putar 180°) di permukaan datar, dan Tare untuk membandingkan kemiringan relatif.</string>
+    <string name="level_tip_dismiss_cd">Tutup tip</string>
+    <string name="level_x_roll_format">Gulung X: %1$.1f°</string>
+    <string name="level_y_pitch_format">Angguk Y: %1$.1f°</string>
+    <string name="level_badge_hold">TAHAN</string>
+    <string name="level_badge_lock_format">KUNCI %1$d°</string>
+    <string name="level_tare_active">TARE AKTIF</string>
+    <string name="level_btn_held">Ditahan</string>
+    <string name="level_btn_hold">Tahan</string>
+    <string name="level_btn_clear_tare">Hapus Tare</string>
+    <string name="level_btn_tare_zero">Nol Tare</string>
+    <string name="level_btn_flip_180">Putar 180° (2/2)</string>
+    <string name="level_btn_calibrate">Kalibrasi</string>
+    <string name="level_btn_log_angle">Catat Sudut</string>
+    <string name="level_btn_log_pro">Catat (Pro)</string>
+    <string name="level_quick_log_title_format">Permukaan %1$s</string>
+    <string name="level_quick_log_notes">Diambil dari waterpas langsung</string>
+    <string name="level_sim_bench_title">Meja Kemiringan Simulasi (Deterministik)</string>
+    <string name="level_sim_preset_0">0° Datar</string>
+    <string name="level_sim_preset_roof">Atap 4:12 (18.4°)</string>
+    <string name="level_sim_preset_45">Miter 45°</string>
+    <string name="level_sim_preset_90">Tegak 90°</string>
+    <string name="level_sim_roll_format">Gulung: %1$.1f°</string>
+    <string name="level_sim_pitch_format">Angguk: %1$.1f°</string>
+    <string name="level_vial_cd_format">Pengukur waterpas dalam mode %1$s</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">Lab Pertukangan &amp; Gergaji</string>
+    <string name="carpentry_pro_gate_title">Buka Miter, Tangga &amp; Asisten AI</string>
+    <string name="carpentry_pro_gate_desc">Pratinjau PlumbArc Pro untuk menghitung potongan lis mahkota majemuk, rangka tangga IRC, rampa ADA, dan menjalankan Asisten AI Pertukangan.</string>
+    <string name="pro_gate_preview_btn">Pratinjau Fitur Pro</string>
+    <string name="pro_gate_compare_btn">Bandingkan Paket</string>
+    <string name="carpentry_miter_title">Gergaji Miter &amp; Lis Mahkota</string>
+    <string name="carpentry_wall_corner_format">Sudut Pojok Dinding: %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">Sudut Pegas Lis: %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">Pegas %1$d°</string>
+    <string name="carpentry_stair_ramp_title">Perencana Tangga IRC &amp; Rampa ADA</string>
+    <string name="carpentry_stair_summary_format">%1$d Tanjakan @ %2$.2f\" · %3$d Pijakan @ %4$.1f\" · Rangka %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">Kemiringan %1$.1f° · Tegak %2$.1f° · Alas %3$.1f°</string>
+    <string name="carpentry_total_rise_format">Tinggi Total: %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">Lebar Pijakan: %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · Panjang %4$.1f\" · Bordes: %5$d</string>
+    <string name="carpentry_ramp_ratio_format">Rasio Target (1:X): 1:%1$.1f</string>
+    <string name="carpentry_ai_title">Asisten Masalah Pertukangan AI</string>
+    <string name="carpentry_ai_chip_crown">Jelaskan Potongan Lis</string>
+    <string name="carpentry_ai_chip_stair">Audit Kode Tangga</string>
+    <string name="carpentry_ai_chip_ramp">Audit Rampa ADA</string>
+    <string name="carpentry_ai_input_label">Tanya tentang miter, lis, tangga, atau kemiringan atap</string>
+    <string name="carpentry_ai_run_btn">Jalankan Asisten</string>
+    <string name="carpentry_ai_warning_format">Peringatan: %1$s</string>
+    <string name="carpentry_ai_engine_format">Mesin: %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">Diagram potong gergaji miter: %1$s</string>
+    <string name="carpentry_stair_diagram_cd">Diagram rangka tangga</string>
+    <string name="carpentry_ramp_diagram_cd">Diagram kemiringan rampa ADA</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">Buku Catatan Sudut Proyek</string>
+    <string name="logbook_pro_gate_title">Buka Buku Catatan &amp; Ekspor Lembar Spek</string>
+    <string name="logbook_pro_gate_desc">Pratinjau PlumbArc Pro untuk mencatat pengukuran terkalibrasi per tag proyek, membandingkan selisih sudut, dan mengekspor lembar spek PDF/PNG siap cetak.</string>
+    <string name="logbook_empty_title">Belum ada sudut permukaan tercatat</string>
+    <string name="logbook_empty_body">Ambil pembacaan permukaan pertama di atas untuk memantau kemiringan atap, tangga, dan selisih sudut.</string>
+    <string name="logbook_btn_export_pdf">Ekspor PDF</string>
+    <string name="logbook_btn_export_png">Ekspor PNG</string>
+    <string name="logbook_save_live_format">Simpan Pembacaan Langsung (%1$s)</string>
+    <string name="logbook_label_input">Label permukaan (mis. Kasau Utara)</string>
+    <string name="logbook_note_input">Catatan proyek opsional</string>
+    <string name="logbook_btn_save">Simpan Sudut Permukaan</string>
+    <string name="logbook_entry_metrics_format">%1$s (Gulung %2$.1f° · Angguk %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">Hapus pengukuran</string>
+    <string name="logbook_tag_all">Semua</string>
+    <string name="logbook_tag_roof">Atap</string>
+    <string name="logbook_tag_stairs">Tangga</string>
+    <string name="logbook_tag_trim">Lis</string>
+    <string name="logbook_tag_deck">Dek</string>
+    <string name="logbook_tag_general">Umum</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Pengaturan Instrumen</string>
+    <string name="settings_foss_title">Penyimpanan FOSS Offline</string>
+    <string name="settings_foss_subtitle">Tanpa izin internet · Semua catatan &amp; kalibrasi tetap di perangkat.</string>
+    <string name="settings_foss_btn">Jaminan Privasi Offline</string>
+    <string name="settings_account_title">Akun &amp; Sinkronisasi Cloud</string>
+    <string name="settings_account_desc">Cadangan cloud gratis opsional menjaga catatan proyek dan kalibrasi 2-titik tetap aman jika ganti ponsel. Fitur inti selalu bekerja offline.</string>
+    <string name="settings_btn_sign_in_create">Masuk / Buat Akun</string>
+    <string name="settings_syncing">Menyinkronkan…</string>
+    <string name="settings_btn_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_btn_log_out">Keluar</string>
+    <string name="settings_sync_ready">Sinkronisasi Cloud: Siap</string>
+    <string name="settings_sync_in_progress">Sinkronisasi Cloud: Berjalan…</string>
+    <string name="settings_synced_at_format">Disinkronkan pada %1$s · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc Gratis</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">GRATIS</string>
+    <string name="settings_sub_pro_desc">Semua alat pertukangan, kode tangga/ADA, AI, dan ekspor lembar spek terbuka.</string>
+    <string name="settings_sub_free_desc">Bandingkan paket Gratis vs Pro untuk hitungan miter majemuk, tata letak tangga &amp; ekspor PDF.</string>
+    <string name="settings_btn_sub_details">Langganan &amp; Detail Paket</string>
+    <string name="settings_defaults_title">Default Instrumen &amp; Sensor</string>
+    <string name="settings_cal_offset_format">Offset Kalibrasi — Gulung: %1$.2f° · Angguk: %2$.2f°</string>
+    <string name="settings_btn_reset_cal">Atur Ulang Kalibrasi ke 0.0° Pabrik</string>
+    <string name="settings_default_unit_label">Unit Kemiringan Default</string>
+    <string name="settings_haptics_title">Deten Haptik 0°/45°/90°</string>
+    <string name="settings_haptics_subtitle">Getar lembut saat menyentuh sudut utama</string>
+    <string name="settings_audio_title">Bunyi Kunci Sudut</string>
+    <string name="settings_audio_subtitle">Konfirmasi nada bebas genggam saat mengunci sudut utama</string>
+    <string name="settings_sim_title">Meja Kemiringan Simulasi</string>
+    <string name="settings_sim_subtitle">Penggeser manual untuk pratinjau bengkel &amp; pengujian</string>
+    <string name="settings_appearance_title">Tampilan</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_subtitle">Ganti palet instrumen dengan warna wallpaper sistem</string>
+    <string name="settings_data_privacy_title">Data &amp; Privasi</string>
+    <string name="settings_btn_backup_json">Cadangkan JSON</string>
+    <string name="settings_btn_clear_cache">Hapus Cache</string>
+    <string name="settings_about_title">Tentang &amp; Masukan</string>
+    <string name="settings_btn_rate">Beri Nilai</string>
+    <string name="settings_share_app_text">Coba PlumbArc — waterpas presisi, kemiringan atap, dan kalkulator gergaji miter: https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">Bagikan PlumbArc</string>
+    <string name="settings_btn_feedback">Kirim Masukan</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">Lisensi</string>
+    <string name="settings_dev_title">Pengembang &amp; Pratinjau</string>
+    <string name="settings_dev_preview_pro">Pratinjau Tingkat Pro</string>
+    <string name="settings_dev_active_tier_format">Tingkat aktif: %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">Keluar dari Sinkronisasi Cloud?</string>
+    <string name="dialog_logout_body">Catatan permukaan tersimpan, offset kalibrasi, dan preferensi tetap aman di perangkat ini. Sinkronisasi cloud dijeda hingga Anda masuk kembali.</string>
+    <string name="dialog_delete_step1_title">Hapus Akun Cloud?</string>
+    <string name="dialog_delete_step1_body">Tindakan ini menghapus permanen akun cloud PlumbArc Anda dan semua cadangan tersinkronisasi. Catatan offline di perangkat tidak dihapus.</string>
+    <string name="dialog_delete_step1_body_email">Tindakan ini menghapus permanen akun cloud PlumbArc Anda (%1$s) dan semua cadangan tersinkronisasi. Catatan offline di perangkat tidak dihapus.</string>
+    <string name="dialog_delete_step2_title">Konfirmasi Penghapusan Permanen</string>
+    <string name="dialog_delete_step2_body">Tindakan ini tidak dapat dibatalkan. Cadangan cloud dan profil autentikasi Anda akan dihapus permanen dari server PlumbArc.</string>
+    <string name="dialog_delete_step2_confirm">Hapus Permanen</string>
+    <string name="dialog_delete_step2_keep">Pertahankan Akun</string>
+    <string name="dialog_reauth_title">Verifikasi Login Anda</string>
+    <string name="dialog_reauth_body">Demi keamanan, verifikasi login terbaru Anda sebelum menghapus cadangan cloud dan akun.</string>
+    <string name="dialog_reauth_password_label">Kata Sandi Saat Ini</string>
+    <string name="dialog_reauth_google_confirm">Verifikasi dengan Google &amp; Hapus</string>
+    <string name="dialog_reauth_password_confirm">Verifikasi &amp; Hapus</string>
+    <string name="dialog_clear_cache_title">Hapus Cache Ekspor?</string>
+    <string name="dialog_clear_cache_body">Menghapus file sementara PDF, PNG, dan cadangan JSON dari cache aplikasi. Catatan permukaan Room Anda tidak terpengaruh.</string>
+    <string name="password_hide_cd">Sembunyikan kata sandi</string>
+    <string name="password_show_cd">Tampilkan kata sandi</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">Kebijakan Privasi</string>
+    <string name="legal_terms_title">Ketentuan Layanan</string>
+    <string name="legal_licenses_title">Lisensi Sumber Terbuka &amp; Font</string>
+    <string name="legal_privacy_h1">Instrumen Offline Pertama</string>
+    <string name="legal_privacy_b1">PlumbArc memproses seluruh pembacaan akselerometer, kalibrasi 2-titik, perhitungan miter/tangga, dan catatan permukaan secara lokal di perangkat Anda.</string>
+    <string name="legal_privacy_h2">Tanpa Iklan &amp; Tanpa Pelacak</string>
+    <string name="legal_privacy_b2">PlumbArc tidak mengandung SDK iklan pihak ketiga, pelacak analitik, atau pembuatan profil perilaku.</string>
+    <string name="legal_privacy_h3_format">Saluran Distribusi (%1$s)</string>
+    <string name="legal_privacy_b3_foss">Versi FOSS tidak meminta izin internet dan tidak pernah mengirimkan data keluar dari perangkat Anda.</string>
+    <string name="legal_privacy_b3_play" formatted="false">Di versi Google Play, Masuk dan Cadangan Cloud 100% opsional. Jika masuk dengan Google atau Email, cadangan disimpan khusus di ruang Firebase terisolasi PlumbArc di bawah ID pengguna Anda.</string>
+    <string name="legal_privacy_h4">Penghapusan Akun</string>
+    <string name="legal_privacy_b4">Anda dapat mengekspor cadangan JSON lokal atau menghapus permanen akun dan cadangan cloud kapan saja dari Pengaturan -&gt; Akun &amp; Sinkronisasi Cloud -&gt; Hapus Akun.</string>
+    <string name="legal_terms_h1">Alat Referensi Bengkel</string>
+    <string name="legal_terms_b1">PlumbArc menyediakan alat bantu ukur kemiringan digital, miter, rangka tangga, dan rampa ADA sebagai referensi bengkel dan lapangan.</string>
+    <string name="legal_terms_h2">Verifikasi Kontraktor &amp; Kode Bangunan</string>
+    <string name="legal_terms_b2">Selalu verifikasi kalibrasi sensor dengan waterpas fisik acuan dan pastikan aturan bangunan IRC/ADA setempat sebelum memotong rangka struktural atau pemasangan permanen.</string>
+    <string name="legal_terms_h3">Langganan &amp; Pratinjau Lokal</string>
+    <string name="legal_terms_b3">Waterpas dasar, unit, kalibrasi 2-titik, dan tare tetap gratis. Alat Pro dapat dibuka lewat Google Play saat penagihan aktif, atau dievaluasi melalui Pratinjau Pro.</string>
+    <string name="legal_licenses_h1">Lisensi Kode Sumber PlumbArc</string>
+    <string name="legal_licenses_b1">Sumber terbuka di bawah Lisensi Apache 2.0. Repositori: github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">Tipografi Terbundel (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">Chakra Petch, JetBrains Mono, dan IBM Plex Sans dibundel secara lokal tanpa panggilan font jarak jauh.</string>
+    <string name="legal_licenses_h3">Pustaka Android &amp; Jetpack</string>
+    <string name="legal_licenses_b3">Dibangun dengan Jetpack Compose, Material 3, Room, DataStore, Glance, dan Navigation di bawah lisensi Apache 2.0.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">Privasi Offline</string>
+    <string name="auth_title_play">Akun Cadangan Cloud</string>
+    <string name="auth_foss_card_title" formatted="false">Edisi FOSS 100% Offline</string>
+    <string name="auth_foss_card_body">Build F-Droid / GitHub ini tidak meminta izin internet dan tidak memerlukan akun. Gunakan Cadangan JSON Lokal di Pengaturan untuk mengekspor catatan Anda.</string>
+    <string name="auth_btn_continue_offline">Lanjutkan Offline</string>
+    <string name="auth_play_hero_title">Cadangan Cloud Opsional</string>
+    <string name="auth_play_hero_subtitle" formatted="false">Cadangkan catatan proyek dan kalibrasi 2-titik antarperangkat. Semua alat waterpas &amp; gergaji tetap 100% offline.</string>
+    <string name="auth_btn_continue_offline_later">Lanjutkan Offline (Nanti Saja)</string>
+    <string name="auth_btn_google">Lanjutkan dengan Google</string>
+    <string name="auth_or_email">ATAU DENGAN EMAIL</string>
+    <string name="auth_field_name">Nama Lengkap (opsional)</string>
+    <string name="auth_field_email">Alamat Email</string>
+    <string name="auth_btn_forgot_password">Lupa Kata Sandi?</string>
+    <string name="auth_btn_create_account">Buat Akun</string>
+    <string name="auth_btn_sign_in_email">Masuk dengan Email</string>
+    <string name="auth_mode_sign_in">Masuk</string>
+    <string name="auth_field_password">Kata Sandi</string>
+    <string name="auth_password_min_length">Minimal 6 karakter</string>
+    <string name="auth_reset_title">Atur Ulang Kata Sandi</string>
+    <string name="auth_reset_body">Masukkan email akun Anda dan kami akan mengirimkan tautan pengaturan ulang kata sandi.</string>
+    <string name="auth_reset_btn_send">Kirim Tautan</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">Paket PlumbArc</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO AKTIF</string>
+    <string name="sub_badge_free">PLUMBARC GRATIS</string>
+    <string name="sub_hero_pro_title">Suite Bengkel Lengkap Terbuka</string>
+    <string name="sub_hero_free_title">Tingkatkan ke PlumbArc Pro</string>
+    <string name="sub_hero_pro_desc">Hitungan gergaji miter &amp; lis, tata letak tangga/rampa IRC/ADA, asisten AI, dan lembar spek PDF/PNG.</string>
+    <string name="sub_hero_free_desc">Buka rumus miter &amp; lis majemuk, tata letak tangga/ADA, dan ekspor lembar spek.</string>
+    <string name="sub_comparison_title">Fitur Gratis vs Pro</string>
+    <string name="sub_comparison_columns">GRATIS · PRO</string>
+    <string name="sub_cd_included_free">Termasuk di Gratis</string>
+    <string name="sub_cd_pro_only">Khusus Pro</string>
+    <string name="sub_cd_included_pro">Termasuk di Pro</string>
+    <string name="sub_choose_plan">Pilih Paket</string>
+    <string name="sub_btn_switch_free">Kembali ke Paket Gratis</string>
+    <string name="sub_btn_unlock_plan_format">Buka Pro (%1$s)</string>
+    <string name="sub_btn_restore">Pulihkan</string>
+    <string name="sub_btn_manage_play">Kelola di Play</string>
+    <string name="sub_dialog_preview_title">Coba PlumbArc Pro Gratis</string>
+    <string name="sub_dialog_preview_foss">Aktifkan Pratinjau Pro sekarang untuk menguji semua fitur miter, tangga, penasihat offline, dan ekspor lembar spek tanpa biaya.</string>
+    <string name="sub_dialog_preview_play">Pembayaran Play Store untuk paket %1$s akan dihubungkan saat rilis. Anda dapat mengaktifkan Pratinjau Pro sekarang secara gratis.</string>
+    <string name="sub_dialog_preview_confirm">Aktifkan Pratinjau Pro</string>
+    <string name="sub_dialog_preview_dismiss">Nanti Saja</string>
+
+    <string name="plan_monthly_title">Bulanan</string>
+    <string name="plan_monthly_price">$2.99 / bln</string>
+    <string name="plan_monthly_subtitle">Akses fleksibel per bulan</string>
+    <string name="plan_yearly_title">Tahunan</string>
+    <string name="plan_yearly_price">$14.99 / thn</string>
+    <string name="plan_yearly_badge" formatted="false">HEMAT 58%</string>
+    <string name="plan_yearly_subtitle">Nilai terbaik untuk kontraktor aktif</string>
+    <string name="plan_lifetime_title">Seumur Hidup</string>
+    <string name="plan_lifetime_price">$29.99 sekali</string>
+    <string name="plan_lifetime_badge">SEKALI BAYAR</string>
+    <string name="plan_lifetime_subtitle">Bayar sekali, simpan Pro selamanya</string>
+
+    <string name="plan_feat_levels">Waterpas 360° Bullseye, Horizontal &amp; Vertikal</string>
+    <string name="plan_feat_units" formatted="false">Derajat, % Miring, Atap (X:12) &amp; mm/m</string>
+    <string name="plan_feat_calibration">Kalibrasi 2-Titik, Tare Relatif &amp; Deten</string>
+    <string name="plan_feat_miter">Kalkulator Miter Majemuk &amp; Lis Mahkota</string>
+    <string name="plan_feat_stair_ramp">Perencana Tangga IRC &amp; Rampa ADA</string>
+    <string name="plan_feat_ai">Asisten Masalah Pertukangan AI</string>
+    <string name="plan_feat_logbook">Catatan Sudut Proyek + Lembar Spek PDF / PNG</string>
+</resources>

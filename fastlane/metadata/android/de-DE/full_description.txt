@@ -1,0 +1,17 @@
+PlumbArc ist das präzise Nivellier-Toolkit für Tischler, Handwerker und Heimwerker auf Android. Durch die Kombination professioneller Messinstrumente mit fortschrittlichen Rechenhilfen sorgt PlumbArc für höchste Genauigkeit beim Ausrichten von Schränken, Dachstühlen, Treppen und ADA-Rampen.
+
+### Hauptfunktionen & Präzisionsinstrumente
+
+* **Präzise 360°-Dosenlibelle & lineare Wasserwaage**: Horizontale und vertikale Libellen mit haptischer und akustischer Rastung bei 0°/45°/90°, 2-Punkt-Kalibrierung und relativer Tara.
+* **Sofortige Mehrfacheinheiten**: Wechseln Sie nahtlos zwischen Grad, % Gefälle, Dachneigung (X:12) und mm/m.
+* **Kapp- & Gehrungsrechner für Zierleisten**: Berechnen Sie exakte Neigungs- und Gehrungswinkel samt Live-Schnittdiagramm.
+* **IRC-Treppenwangen- & ADA-Rampenplaner**: Planen Sie normgerechte Treppen und barrierefreie Rampen im Handumdrehen.
+* **KI-Holzbau-Problemlöser**: Integrierte Offline-Heuristiken (plus optionale Gemini-KI-Hilfe in der Google-Play-Version).
+* **Baustellen-Winkellogbuch & Export**: Messungen mit Notizen sichern und druckfertige PDF- & PNG-Datenblätter direkt vor Ort exportieren.
+* **Android-Extras**: Glance-Startbildschirm-Widget und Schnelleinstellungs-Kachel für den Sofortstart.
+
+### Datenschutz, Distribution & Tarife
+
+* **100% Open Source & Offline-FOSS**: Der FOSS-Build arbeitet komplett offline ohne Internetberechtigung, Telemetrie oder Werbung.
+* **Optionales Cloud-Backup**: Die Google-Play-Version bietet optional verschlüsseltes Cloud-Backup sowie lokalen JSON-Export.
+* **Klare Free- & Pro-Stufen**: Waage, Einheiten, Kalibrierung und Tara sind kostenlos. Pro schaltet Kombischnitte, Treppen-/ADA-Planer, KI und PDF/PNG-Export frei.

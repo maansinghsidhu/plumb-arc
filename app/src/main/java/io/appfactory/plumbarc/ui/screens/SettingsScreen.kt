@@ -2,6 +2,7 @@ package io.appfactory.plumbarc.ui.screens
 
 import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -23,17 +24,18 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Feedback
-import androidx.compose.material.icons.filled.Login
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.StarRate
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.WorkspacePremium
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -57,12 +59,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.plumbarc.BuildConfig
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.data.preferences.ThemeMode
 import io.appfactory.plumbarc.domain.model.SlopeUnit
 import io.appfactory.plumbarc.platform.AccountState
+import io.appfactory.plumbarc.platform.AppLocaleManager
 import io.appfactory.plumbarc.platform.AppTier
 import io.appfactory.plumbarc.platform.DistributionInfo
 import io.appfactory.plumbarc.platform.SyncStatus
@@ -81,10 +86,11 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = context.findActivity()
     var showLogoutConfirm by rememberSaveable { mutableStateOf(false) }
     var deleteStep by rememberSaveable { mutableStateOf(0) }
     var showClearCacheConfirm by rememberSaveable { mutableStateOf(false) }
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var activeLegalDoc by rememberSaveable { mutableStateOf<LegalDocumentType?>(null) }
     var devExpanded by rememberSaveable { mutableStateOf(false) }
 
@@ -97,12 +103,11 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            text = "Instrument Settings",
+            text = stringResource(R.string.settings_title),
             style = MaterialTheme.typography.headlineMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-
         AccountSyncSectionCard(
             uiState = uiState,
             onOpenAuth = onNavigateToAuth,
@@ -110,14 +115,10 @@ fun SettingsScreen(
             onRequestLogout = { showLogoutConfirm = true },
             onRequestDeleteAccount = { deleteStep = 1 },
         )
-
-        SubscriptionSummaryCard(
-            isPro = uiState.isPro,
-            onManagePlan = onNavigateToSubscription,
-        )
-
+        SubscriptionSummaryCard(isPro = uiState.isPro, onManagePlan = onNavigateToSubscription)
         CalibrationAndFeedbackCard(uiState = uiState, onAction = onAction)
         AppearanceCard(uiState = uiState, onAction = onAction)
+        LanguageSettingsCard(onOpenLanguagePicker = { showLanguageDialog = true })
         DataAndPrivacyCard(
             onExportBackup = { onAction(PlumbArcAction.ExportLocalBackup) },
             onClearCache = { showClearCacheConfirm = true },
@@ -143,6 +144,7 @@ fun SettingsScreen(
         showLogoutConfirm = showLogoutConfirm,
         deleteStep = deleteStep,
         showClearCacheConfirm = showClearCacheConfirm,
+        showLanguageDialog = showLanguageDialog,
         activeLegalDoc = activeLegalDoc,
         onDismissLogout = { showLogoutConfirm = false },
         onConfirmLogout = {
@@ -155,6 +157,7 @@ fun SettingsScreen(
             showClearCacheConfirm = false
             onAction(PlumbArcAction.ClearExportCache)
         },
+        onDismissLanguage = { showLanguageDialog = false },
         onDismissLegal = { activeLegalDoc = null },
         onAction = onAction,
     )
@@ -167,19 +170,20 @@ private fun SettingsDialogHost(
     showLogoutConfirm: Boolean,
     deleteStep: Int,
     showClearCacheConfirm: Boolean,
+    showLanguageDialog: Boolean,
     activeLegalDoc: LegalDocumentType?,
     onDismissLogout: () -> Unit,
     onConfirmLogout: () -> Unit,
     onSetDeleteStep: (Int) -> Unit,
     onDismissClearCache: () -> Unit,
     onConfirmClearCache: () -> Unit,
+    onDismissLanguage: () -> Unit,
     onDismissLegal: () -> Unit,
     onAction: (PlumbArcAction) -> Unit,
 ) {
     if (showLogoutConfirm) {
         LogoutConfirmationDialog(onDismiss = onDismissLogout, onConfirmLogout = onConfirmLogout)
     }
-
     val signedInEmail = (uiState.accountState as? AccountState.SignedIn)?.email.orEmpty()
     if (deleteStep == 1) {
         DeleteAccountStepOneDialog(
@@ -197,7 +201,6 @@ private fun SettingsDialogHost(
             },
         )
     }
-
     uiState.deleteAccountReauthRequired?.let { req ->
         DeleteAccountReauthDialog(
             requirement = req,
@@ -209,13 +212,63 @@ private fun SettingsDialogHost(
             onReauthPassword = { onAction(PlumbArcAction.ReauthPasswordAndDelete(it)) },
         )
     }
-
     if (showClearCacheConfirm) {
         ClearCacheConfirmDialog(onDismiss = onDismissClearCache, onConfirmClear = onConfirmClearCache)
     }
-
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = onDismissLanguage)
+    }
     activeLegalDoc?.let { doc ->
         LegalDocumentDialog(type = doc, onDismiss = onDismissLegal)
+    }
+}
+
+@Composable
+private fun LanguageSettingsCard(onOpenLanguagePicker: () -> Unit) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            tag = AppLocaleManager.getSelectedLocaleTag(context),
+            systemDefaultLabel = stringResource(R.string.language_system_default),
+        )
+    Card(
+        onClick = onOpenLanguagePicker,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("language_settings_card"),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_language_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.settings_language_change),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
     }
 }
 
@@ -242,9 +295,9 @@ private fun AccountSyncSectionCard(
                 ) {
                     Icon(Icons.Default.CloudOff, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Offline FOSS Storage", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.settings_foss_title), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "Zero internet permissions · All logs & calibration stay local on device.",
+                            text = stringResource(R.string.settings_foss_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -254,7 +307,7 @@ private fun AccountSyncSectionCard(
                     onClick = onOpenAuth,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_open_auth"),
                 ) {
-                    Text("Offline Privacy Guarantee", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.settings_foss_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             } else {
                 when (val account = uiState.accountState) {
@@ -274,10 +327,9 @@ private fun AccountSyncSectionCard(
 
 @Composable
 private fun SignedOutCloudCard(onOpenAuth: () -> Unit) {
-    Text("Account & Cloud Sync", style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.settings_account_title), style = MaterialTheme.typography.titleMedium)
     Text(
-        text = "Optional free cloud backup keeps your jobsite surface logbook and 2-point calibration " +
-            "safe if you switch phones. Core tools always work offline.",
+        text = stringResource(R.string.settings_account_desc),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -285,9 +337,9 @@ private fun SignedOutCloudCard(onOpenAuth: () -> Unit) {
         onClick = onOpenAuth,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_open_auth"),
     ) {
-        Icon(Icons.Default.Login, contentDescription = null)
+        Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null)
         Spacer(modifier = Modifier.width(8.dp))
-        Text("Sign In / Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.settings_btn_sign_in_create), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -314,7 +366,11 @@ private fun SignedInAccountContent(
             Icon(Icons.Default.Sync, contentDescription = null)
         }
         Spacer(modifier = Modifier.width(8.dp))
-        Text(if (isSyncing) "Syncing..." else "Sync Now", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            text = stringResource(if (isSyncing) R.string.settings_syncing else R.string.settings_btn_sync_now),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -322,7 +378,7 @@ private fun SignedInAccountContent(
             onClick = onRequestLogout,
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_account_sign_out"),
         ) {
-            Text("Log Out", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.settings_btn_log_out), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = onRequestDeleteAccount,
@@ -336,7 +392,7 @@ private fun SignedInAccountContent(
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-                text = "Delete",
+                text = stringResource(R.string.action_delete),
                 color = MaterialTheme.colorScheme.error,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -405,11 +461,11 @@ private fun AccountAvatarHeader(account: AccountState.SignedIn) {
 private fun SyncStatusRow(syncStatus: SyncStatus, lastSyncedMs: Long?) {
     val label =
         when (syncStatus) {
-            SyncStatus.Idle -> "Cloud Sync: Ready"
-            SyncStatus.Syncing -> "Cloud Sync: Syncing..."
+            SyncStatus.Idle -> stringResource(R.string.settings_sync_ready)
+            SyncStatus.Syncing -> stringResource(R.string.settings_sync_in_progress)
             is SyncStatus.Synced -> {
                 val formatted = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(syncStatus.timestampEpochMs))
-                "Synced at $formatted · ${syncStatus.summary}"
+                stringResource(R.string.settings_synced_at_format, formatted, syncStatus.summary)
             }
             is SyncStatus.Error -> syncStatus.message
         }
@@ -459,11 +515,9 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onManagePlan: () -> Unit) {
             SubscriptionSummaryHeader(isPro = isPro)
             Text(
                 text =
-                if (isPro) {
-                    "All carpentry, stair/ADA code, AI, and spec-sheet export tools unlocked."
-                } else {
-                    "Compare Free vs Pro plans for compound miter math, stair layouts & PDF exports."
-                },
+                stringResource(
+                    if (isPro) R.string.settings_sub_pro_desc else R.string.settings_sub_free_desc,
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = onContainer,
             )
@@ -471,7 +525,7 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onManagePlan: () -> Unit) {
                 onClick = onManagePlan,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_open_subscription"),
             ) {
-                Text("Subscription & Plan Details", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.settings_btn_sub_details), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -496,7 +550,10 @@ private fun SubscriptionSummaryHeader(isPro: Boolean) {
                 if (isPro) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = if (isPro) "PlumbArc Pro" else "PlumbArc Free",
+                text =
+                stringResource(
+                    if (isPro) R.string.settings_sub_pro_title else R.string.settings_sub_free_title,
+                ),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -504,7 +561,10 @@ private fun SubscriptionSummaryHeader(isPro: Boolean) {
         }
         Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
             Text(
-                text = if (isPro) "PRO" else "FREE",
+                text =
+                stringResource(
+                    if (isPro) R.string.settings_tier_badge_pro else R.string.settings_tier_badge_free,
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
@@ -525,12 +585,11 @@ private fun CalibrationAndFeedbackCard(uiState: PlumbArcUiState, onAction: (Plum
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Instrument Defaults & Sensor", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_defaults_title), style = MaterialTheme.typography.titleMedium)
             Text(
                 text =
-                String.format(
-                    Locale.US,
-                    "Calibration Offset — Roll: %.2f° · Pitch: %.2f°",
+                stringResource(
+                    R.string.settings_cal_offset_format,
                     prefs.calibration.rollOffsetDeg,
                     prefs.calibration.pitchOffsetDeg,
                 ),
@@ -541,35 +600,37 @@ private fun CalibrationAndFeedbackCard(uiState: PlumbArcUiState, onAction: (Plum
                 onClick = { onAction(PlumbArcAction.ResetCalibration) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_reset_calibration"),
             ) {
-                Text("Reset Calibration to Factory 0.0°", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.settings_btn_reset_cal), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text("Default Slope Unit", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.settings_default_unit_label), style = MaterialTheme.typography.labelLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SlopeUnit.entries.forEach { unit ->
                     FilterChip(
                         selected = prefs.selectedUnit == unit,
                         onClick = { onAction(PlumbArcAction.SelectUnit(unit)) },
-                        label = { Text(unit.shortLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(stringResource(unit.shortLabelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        },
                     )
                 }
             }
             ToggleRow(
-                title = "Haptic 0°/45°/90° Detents",
-                subtitle = "Vibrate softly when hitting cardinal level angles",
+                title = stringResource(R.string.settings_haptics_title),
+                subtitle = stringResource(R.string.settings_haptics_subtitle),
                 checked = prefs.hapticDetentsEnabled,
                 tag = "haptic_switch",
                 onCheckedChange = { onAction(PlumbArcAction.SetHapticDetents(it)) },
             )
             ToggleRow(
-                title = "Audio Detent Chirp",
-                subtitle = "Hands-free tone confirmation on cardinal lock",
+                title = stringResource(R.string.settings_audio_title),
+                subtitle = stringResource(R.string.settings_audio_subtitle),
                 checked = prefs.audioToneEnabled,
                 tag = "audio_switch",
                 onCheckedChange = { onAction(PlumbArcAction.SetAudioTone(it)) },
             )
             ToggleRow(
-                title = "Simulated Tilt Bench",
-                subtitle = "Manual roll/pitch sliders for workshop preview & testing",
+                title = stringResource(R.string.settings_sim_title),
+                subtitle = stringResource(R.string.settings_sim_subtitle),
                 checked = prefs.simulationModeEnabled,
                 tag = "sim_mode_switch",
                 onCheckedChange = { onAction(PlumbArcAction.SetSimulationMode(it)) },
@@ -590,20 +651,22 @@ private fun AppearanceCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) 
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Appearance", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ThemeMode.entries.forEach { mode ->
                     FilterChip(
                         selected = prefs.themeMode == mode,
                         onClick = { onAction(PlumbArcAction.SetThemeMode(mode)) },
-                        label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(stringResource(mode.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        },
                         modifier = Modifier.testTag("theme_${mode.name.lowercase(Locale.US)}"),
                     )
                 }
             }
             ToggleRow(
-                title = "Material You Dynamic Color",
-                subtitle = "Override anodized billet palette with system wallpaper colors",
+                title = stringResource(R.string.settings_dynamic_color_title),
+                subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
                 checked = prefs.dynamicColorEnabled,
                 tag = "dynamic_color_switch",
                 onCheckedChange = { onAction(PlumbArcAction.SetDynamicColor(it)) },
@@ -627,27 +690,35 @@ private fun DataAndPrivacyCard(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Data & Privacy", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_data_privacy_title), style = MaterialTheme.typography.titleMedium)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = onExportBackup,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_export_json_backup"),
                 ) {
-                    Text("Backup JSON", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.settings_btn_backup_json),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 OutlinedButton(
                     onClick = onClearCache,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_clear_cache"),
                 ) {
-                    Text("Clear Cache", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.settings_btn_clear_cache),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 TextButton(onClick = onOpenPrivacy, modifier = Modifier.testTag("btn_privacy_policy")) {
-                    Text("Privacy Policy")
+                    Text(stringResource(R.string.legal_privacy_title))
                 }
                 TextButton(onClick = onOpenTerms, modifier = Modifier.testTag("btn_terms_of_service")) {
-                    Text("Terms of Service")
+                    Text(stringResource(R.string.legal_terms_title))
                 }
             }
         }
@@ -664,44 +735,8 @@ private fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("About & Feedback", style = MaterialTheme.typography.titleMedium)
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
-                    onClick = {
-                        val url =
-                            if (DistributionInfo.IS_FOSS) {
-                                "https://github.com/maansinghsidhu/plumb-arc"
-                            } else {
-                                "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
-                            }
-                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
-                    },
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_rate_app"),
-                ) {
-                    Icon(Icons.Default.StarRate, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("Rate", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                OutlinedButton(
-                    onClick = {
-                        val shareIntent =
-                            Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(
-                                    Intent.EXTRA_TEXT,
-                                    "Check out PlumbArc — precision spirit level, roof pitch, and miter saw " +
-                                        "calculator: https://github.com/maansinghsidhu/plumb-arc",
-                                )
-                            }
-                        runCatching { context.startActivity(Intent.createChooser(shareIntent, "Share PlumbArc")) }
-                    },
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_share_app"),
-                ) {
-                    Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("Share", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            }
+            Text(stringResource(R.string.settings_about_title), style = MaterialTheme.typography.titleMedium)
+            AboutRateAndShareRow(context = context)
             OutlinedButton(
                 onClick = {
                     val url = "https://github.com/maansinghsidhu/plumb-arc/issues/new"
@@ -711,7 +746,7 @@ private fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
             ) {
                 Icon(Icons.Default.Feedback, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Send Feedback", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.settings_btn_feedback), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             HorizontalDivider()
             Row(
@@ -720,7 +755,13 @@ private fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${DistributionInfo.CHANNEL}",
+                    text =
+                    stringResource(
+                        R.string.settings_version_format,
+                        BuildConfig.VERSION_NAME,
+                        BuildConfig.VERSION_CODE,
+                        DistributionInfo.CHANNEL,
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -728,9 +769,56 @@ private fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
                     modifier = Modifier.weight(1f),
                 )
                 TextButton(onClick = onOpenLicenses, modifier = Modifier.testTag("btn_oss_licenses")) {
-                    Text("Licenses")
+                    Text(stringResource(R.string.settings_btn_licenses))
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun AboutRateAndShareRow(context: Context) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(
+            onClick = {
+                val url =
+                    if (DistributionInfo.IS_FOSS) {
+                        "https://github.com/maansinghsidhu/plumb-arc"
+                    } else {
+                        "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
+                    }
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_rate_app"),
+        ) {
+            Icon(Icons.Default.StarRate, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(stringResource(R.string.settings_btn_rate), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        OutlinedButton(
+            onClick = {
+                val shareIntent =
+                    Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(
+                            Intent.EXTRA_TEXT,
+                            context.getString(R.string.settings_share_app_text),
+                        )
+                    }
+                runCatching {
+                    context.startActivity(
+                        Intent.createChooser(
+                            shareIntent,
+                            context.getString(R.string.settings_share_app_chooser),
+                        ),
+                    )
+                }
+            },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_share_app"),
+        ) {
+            Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(stringResource(R.string.action_share), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -753,7 +841,7 @@ private fun DeveloperPreviewCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Developer & Preview",
+                    text = stringResource(R.string.settings_dev_title),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
@@ -762,7 +850,7 @@ private fun DeveloperPreviewCard(
                     onClick = onToggleExpanded,
                     modifier = Modifier.testTag("dev_preview_section_toggle"),
                 ) {
-                    Text(if (expanded) "Hide" else "Show")
+                    Text(stringResource(if (expanded) R.string.action_hide else R.string.action_show))
                     Icon(
                         imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                         contentDescription = null,
@@ -777,9 +865,12 @@ private fun DeveloperPreviewCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                        Text("Preview Pro Tier", style = MaterialTheme.typography.bodyMedium)
                         Text(
-                            text = "Active tier: ${uiState.tier.name}",
+                            stringResource(R.string.settings_dev_preview_pro),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_dev_active_tier_format, uiState.tier.name),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.testTag("tier_status_label"),
@@ -828,4 +919,10 @@ private fun ToggleRow(
         }
         Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = Modifier.testTag(tag))
     }
+}
+
+internal tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

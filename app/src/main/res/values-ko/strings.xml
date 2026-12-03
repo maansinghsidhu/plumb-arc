@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">플럼아크</string>
+    <string name="tile_instant_level">수평계</string>
+    <string name="widget_description">저장된 표면 각도 및 지붕 경사 빠른 참조</string>
+    <string name="shortcut_level_short">수평계</string>
+    <string name="shortcut_level_long">보정된 수평계 열기</string>
+    <string name="shortcut_pitch_short">지붕 경사</string>
+    <string name="shortcut_pitch_long">지붕 경사 측정 (X:12)</string>
+    <string name="shortcut_miter_short">마이터 계산</string>
+    <string name="shortcut_miter_long">마이터 및 몰딩 각도 계산기 열기</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">수평계</string>
+    <string name="nav_carpentry">목공</string>
+    <string name="nav_logbook">기록장</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">뒤로</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_close">닫기</string>
+    <string name="action_continue">계속</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_hide">숨기기</string>
+    <string name="action_show">표시</string>
+    <string name="action_share">공유</string>
+    <string name="export_share_chooser_title">%1$s 공유</string>
+    <string name="brand_emblem_cd">PlumbArc 정밀 수평계 엠블럼</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_change">변경</string>
+    <string name="settings_language_dialog_title">언어 선택</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">360° 원형 수평계</string>
+    <string name="level_mode_bullseye_short">원형</string>
+    <string name="level_mode_horizontal_label">수평 관형</string>
+    <string name="level_mode_horizontal_short">수평</string>
+    <string name="level_mode_vertical_label">수직 다림추</string>
+    <string name="level_mode_vertical_short">수직</string>
+
+    <string name="slope_unit_degrees_label">도 (°)</string>
+    <string name="slope_unit_degrees_short">도</string>
+    <string name="slope_unit_percent_label">백분율 경사</string>
+    <string name="slope_unit_percent_short" formatted="false">% 경사</string>
+    <string name="slope_unit_pitch_label">지붕 경사</string>
+    <string name="slope_unit_pitch_short">경사비</string>
+    <string name="slope_unit_mm_label">mm / 미터</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">단순 마이터</string>
+    <string name="miter_mode_compound">복합 크라운</string>
+    <string name="planner_mode_stair">계단 옆판</string>
+    <string name="planner_mode_ramp">ADA 경사로</string>
+    <string name="advisor_query_crown">크라운 및 마이터 설정</string>
+    <string name="advisor_query_stair">IRC 계단 규정 점검</string>
+    <string name="advisor_query_ramp">ADA 경사로 점검</string>
+    <string name="advisor_query_custom">직접 질문</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · 경사 참조</string>
+    <string name="widget_no_logs">기록된 표면이 없습니다</string>
+    <string name="widget_btn_open_level">수평계 열기</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">2점 보정 완료 · 오프라인 계측기</string>
+    <string name="level_status_factory_zero">공장 초기 0점 · 보정을 눌러 2점 보정</string>
+    <string name="level_sim_chip">시뮬</string>
+    <string name="level_tip_title">정밀 측정 팁</string>
+    <string name="level_tip_body">평평한 면에서 2점 보정(180° 회전)을 실행하고 영점(Tare)으로 상대 기울기를 비교하세요.</string>
+    <string name="level_tip_dismiss_cd">팁 닫기</string>
+    <string name="level_x_roll_format">X 롤: %1$.1f°</string>
+    <string name="level_y_pitch_format">Y 피치: %1$.1f°</string>
+    <string name="level_badge_hold">고정</string>
+    <string name="level_badge_lock_format">잠금 %1$d°</string>
+    <string name="level_tare_active">영점 활성</string>
+    <string name="level_btn_held">고정됨</string>
+    <string name="level_btn_hold">값 고정</string>
+    <string name="level_btn_clear_tare">영점 해제</string>
+    <string name="level_btn_tare_zero">상대 영점</string>
+    <string name="level_btn_flip_180">180° 회전 (2/2)</string>
+    <string name="level_btn_calibrate">2점 보정</string>
+    <string name="level_btn_log_angle">각도 기록</string>
+    <string name="level_btn_log_pro">기록 (Pro)</string>
+    <string name="level_quick_log_title_format">%1$s 측정면</string>
+    <string name="level_quick_log_notes">실시간 수평계에서 저장됨</string>
+    <string name="level_sim_bench_title">가상 기울기 벤치 (결정론적)</string>
+    <string name="level_sim_preset_0">0° 수평</string>
+    <string name="level_sim_preset_roof">4:12 지붕 (18.4°)</string>
+    <string name="level_sim_preset_45">45° 마이터</string>
+    <string name="level_sim_preset_90">90° 수직</string>
+    <string name="level_sim_roll_format">롤: %1$.1f°</string>
+    <string name="level_sim_pitch_format">피치: %1$.1f°</string>
+    <string name="level_vial_cd_format">%1$s 모드의 수평계 게이지</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">목공 및 톱질 연구실</string>
+    <string name="carpentry_pro_gate_title">마이터, 계단 및 AI 해결사 잠금 해제</string>
+    <string name="carpentry_pro_gate_desc">PlumbArc Pro 미리보기로 복합 크라운 몰딩 절단, IRC 계단 옆판, ADA 경사로 계산 및 AI 목공 해결사를 사용해 보세요.</string>
+    <string name="pro_gate_preview_btn">Pro 기능 미리보기</string>
+    <string name="pro_gate_compare_btn">요금제 비교</string>
+    <string name="carpentry_miter_title">마이터 및 크라운 몰딩 톱</string>
+    <string name="carpentry_wall_corner_format">벽 모서리 각도: %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">크라운 스프링 각도: %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">%1$d° 스프링</string>
+    <string name="carpentry_stair_ramp_title">IRC 계단 옆판 &amp; ADA 경사로 플래너</string>
+    <string name="carpentry_stair_summary_format">챌판 %1$d개 @ %2$.2f\" · 디딤판 %3$d개 @ %4$.1f\" · 옆판 %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">경사 %1$.1f° · 수직컷 %2$.1f° · 수평컷 %3$.1f°</string>
+    <string name="carpentry_total_rise_format">총 높이: %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">디딤판 깊이: %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · 길이 %4$.1f\" · 참: %5$d</string>
+    <string name="carpentry_ramp_ratio_format">목표 비율 (1:X): 1:%1$.1f</string>
+    <string name="carpentry_ai_title">AI 목공 문제 해결사</string>
+    <string name="carpentry_ai_chip_crown">크라운 절단 설명</string>
+    <string name="carpentry_ai_chip_stair">계단 규정 점검</string>
+    <string name="carpentry_ai_chip_ramp">ADA 경사로 점검</string>
+    <string name="carpentry_ai_input_label">마이터, 크라운, 계단, 지붕 경사 질문</string>
+    <string name="carpentry_ai_run_btn">해결사 실행</string>
+    <string name="carpentry_ai_warning_format">경고: %1$s</string>
+    <string name="carpentry_ai_engine_format">엔진: %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">마이터 톱 절단 도면: %1$s</string>
+    <string name="carpentry_stair_diagram_cd">계단 옆판 도면</string>
+    <string name="carpentry_ramp_diagram_cd">ADA 경사로 기울기 도면</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">현장 각도 기록장</string>
+    <string name="logbook_pro_gate_title">기록장 및 사양서 내보내기 해제</string>
+    <string name="logbook_pro_gate_desc">PlumbArc Pro 미리보기로 태그별 보정 측정값을 저장하고, 각도 편차를 비교하며 PDF/PNG 현장 사양서를 내보내세요.</string>
+    <string name="logbook_empty_title">아직 기록된 각도가 없습니다</string>
+    <string name="logbook_empty_body">위에서 첫 번째 측정값을 저장하여 지붕 경사, 계단 및 각도 차이를 추적하세요.</string>
+    <string name="logbook_btn_export_pdf">PDF 내보내기</string>
+    <string name="logbook_btn_export_png">PNG 내보내기</string>
+    <string name="logbook_save_live_format">실시간 값 저장 (%1$s)</string>
+    <string name="logbook_label_input">표면 이름 (예: 북쪽 서까래)</string>
+    <string name="logbook_note_input">선택적 현장 메모</string>
+    <string name="logbook_btn_save">표면 각도 저장</string>
+    <string name="logbook_entry_metrics_format">%1$s (롤 %2$.1f° · 피치 %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">측정 삭제</string>
+    <string name="logbook_tag_all">전체</string>
+    <string name="logbook_tag_roof">지붕</string>
+    <string name="logbook_tag_stairs">계단</string>
+    <string name="logbook_tag_trim">몰딩</string>
+    <string name="logbook_tag_deck">데크</string>
+    <string name="logbook_tag_general">일반</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">계측기 설정</string>
+    <string name="settings_foss_title">오프라인 FOSS 저장소</string>
+    <string name="settings_foss_subtitle">인터넷 권한 없음 · 모든 기록과 보정값이 기기에 저장됩니다.</string>
+    <string name="settings_foss_btn">오프라인 개인정보 보호 보증</string>
+    <string name="settings_account_title">계정 및 클라우드 동기화</string>
+    <string name="settings_account_desc">선택적 무료 클라우드 백업으로 기기 변경 시에도 현장 기록장과 2점 보정값을 안전하게 보관하세요. 핵심 도구는 항상 오프라인으로 작동합니다.</string>
+    <string name="settings_btn_sign_in_create">로그인 / 계정 만들기</string>
+    <string name="settings_syncing">동기화 중…</string>
+    <string name="settings_btn_sync_now">지금 동기화</string>
+    <string name="settings_btn_log_out">로그아웃</string>
+    <string name="settings_sync_ready">클라우드 동기화: 준비됨</string>
+    <string name="settings_sync_in_progress">클라우드 동기화: 진행 중…</string>
+    <string name="settings_synced_at_format">%1$s에 동기화됨 · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc 무료</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">FREE</string>
+    <string name="settings_sub_pro_desc">모든 목공, 계단/ADA 규정, AI 및 사양서 내보내기 도구가 잠금 해제되었습니다.</string>
+    <string name="settings_sub_free_desc">복합 마이터, 계단 설계 및 PDF 내보내기를 위해 Free와 Pro를 비교하세요.</string>
+    <string name="settings_btn_sub_details">구독 및 요금제 상세</string>
+    <string name="settings_defaults_title">계측기 기본값 및 센서</string>
+    <string name="settings_cal_offset_format">보정 오프셋 — 롤: %1$.2f° · 피치: %2$.2f°</string>
+    <string name="settings_btn_reset_cal">공장 0.0°로 보정 초기화</string>
+    <string name="settings_default_unit_label">기본 경사 단위</string>
+    <string name="settings_haptics_title">0°/45°/90° 햅틱 디텐트</string>
+    <string name="settings_haptics_subtitle">주요 기준 각도에 도달하면 부드럽게 진동</string>
+    <string name="settings_audio_title">각도 잠금 알림음</string>
+    <string name="settings_audio_subtitle">기준 각도 고정 시 핸즈프리 비프음 확인</string>
+    <string name="settings_sim_title">가상 기울기 벤치</string>
+    <string name="settings_sim_subtitle">작업장 미리보기 및 테스트용 수동 슬라이더</string>
+    <string name="settings_appearance_title">화면 테마</string>
+    <string name="settings_dynamic_color_title">Material You 동적 색상</string>
+    <string name="settings_dynamic_color_subtitle">시스템 배경화면 색상으로 팔레트 대체</string>
+    <string name="settings_data_privacy_title">데이터 및 개인정보</string>
+    <string name="settings_btn_backup_json">JSON 백업</string>
+    <string name="settings_btn_clear_cache">캐시 비우기</string>
+    <string name="settings_about_title">정보 및 피드백</string>
+    <string name="settings_btn_rate">평가하기</string>
+    <string name="settings_share_app_text">PlumbArc를 사용해 보세요 — 정밀 수평계, 지붕 경사 및 마이터 톱 계산기: https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">PlumbArc 공유</string>
+    <string name="settings_btn_feedback">피드백 보내기</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">라이선스</string>
+    <string name="settings_dev_title">개발자 및 미리보기</string>
+    <string name="settings_dev_preview_pro">Pro 등급 미리보기</string>
+    <string name="settings_dev_active_tier_format">활성 등급: %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">클라우드 동기화에서 로그아웃할까요?</string>
+    <string name="dialog_logout_body">저장된 표면 기록, 보정 오프셋 및 환경설정은 이 기기에 안전하게 유지됩니다. 다시 로그인할 때까지 클라우드 동기화가 일시 중지됩니다.</string>
+    <string name="dialog_delete_step1_title">클라우드 계정을 삭제할까요?</string>
+    <string name="dialog_delete_step1_body">PlumbArc 클라우드 계정과 동기화된 모든 클라우드 백업이 영구 삭제됩니다. 기기의 오프라인 기록은 삭제되지 않습니다.</string>
+    <string name="dialog_delete_step1_body_email">PlumbArc 클라우드 계정(%1$s)과 동기화된 모든 클라우드 백업이 영구 삭제됩니다. 기기의 오프라인 기록은 삭제되지 않습니다.</string>
+    <string name="dialog_delete_step2_title">영구 삭제 확인</string>
+    <string name="dialog_delete_step2_body">이 작업은 되돌릴 수 없습니다. 클라우드 백업과 인증 프로필이 PlumbArc 서버에서 영구적으로 제거됩니다.</string>
+    <string name="dialog_delete_step2_confirm">영구 삭제</string>
+    <string name="dialog_delete_step2_keep">계정 유지</string>
+    <string name="dialog_reauth_title">로그인 인증</string>
+    <string name="dialog_reauth_body">보안을 위해 클라우드 백업 및 계정을 삭제하기 전에 최근 로그인을 확인해 주세요.</string>
+    <string name="dialog_reauth_password_label">현재 비밀번호</string>
+    <string name="dialog_reauth_google_confirm">Google로 인증 후 삭제</string>
+    <string name="dialog_reauth_password_confirm">인증 후 삭제</string>
+    <string name="dialog_clear_cache_title">내보내기 캐시를 비울까요?</string>
+    <string name="dialog_clear_cache_body">앱 캐시에서 임시 PDF, PNG 및 JSON 백업 파일을 제거합니다. Room 표면 기록장은 영향을 받지 않습니다.</string>
+    <string name="password_hide_cd">비밀번호 숨기기</string>
+    <string name="password_show_cd">비밀번호 표시</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">개인정보 처리방침</string>
+    <string name="legal_terms_title">이용약관</string>
+    <string name="legal_licenses_title">오픈소스 및 글꼴 라이선스</string>
+    <string name="legal_privacy_h1">오프라인 우선 계측기</string>
+    <string name="legal_privacy_b1">PlumbArc는 모든 가속도계 기울기 측정값, 2점 보정, 마이터/계단 계산 및 기록장 데이터를 기기 내에서 로컬로 처리합니다.</string>
+    <string name="legal_privacy_h2">광고 및 추적기 제로</string>
+    <string name="legal_privacy_b2">PlumbArc에는 타사 광고 SDK, 분석 추적기 또는 행동 프로파일링이 포함되어 있지 않습니다.</string>
+    <string name="legal_privacy_h3_format">배포 채널 (%1$s)</string>
+    <string name="legal_privacy_b3_foss">FOSS 빌드는 인터넷 권한을 전혀 요청하지 않으며 기기 외부로 데이터를 전송하지 않습니다.</string>
+    <string name="legal_privacy_b3_play" formatted="false">Google Play 빌드에서 로그인과 클라우드 백업은 100% 선택 사항입니다. Google 또는 이메일로 로그인하면 백업은 사용자 ID 아래 격리된 PlumbArc Firebase 환경에만 저장됩니다.</string>
+    <string name="legal_privacy_h4">계정 삭제</string>
+    <string name="legal_privacy_b4">언제든지 설정 -&gt; 계정 및 클라우드 동기화 -&gt; 계정 삭제에서 로컬 JSON 백업을 내보내거나 클라우드 계정 및 백업을 영구 삭제할 수 있습니다.</string>
+    <string name="legal_terms_h1">작업장 참고 도구</string>
+    <string name="legal_terms_b1">PlumbArc는 작업장 및 현장 레이아웃 참고용으로 디지털 수평, 경사, 마이터, 계단 옆판 및 ADA 경사로 계산 도구를 제공합니다.</string>
+    <string name="legal_terms_h2">시공 및 규정 확인</string>
+    <string name="legal_terms_b2">구조재 절단이나 영구 시공 전에 항상 물리적 기준 수평계로 센서 보정을 확인하고 현지 IRC/ADA 건축 규정을 준수하세요.</string>
+    <string name="legal_terms_h3">구독 및 로컬 미리보기</string>
+    <string name="legal_terms_b3">기본 수평계, 단위, 2점 보정 및 영점은 무료로 유지됩니다. Pro 도구는 Google Play 결제 또는 Pro 미리보기를 통해 이용할 수 있습니다.</string>
+    <string name="legal_licenses_h1">PlumbArc 소스 라이선스</string>
+    <string name="legal_licenses_b1">Apache License 2.0 기반 오픈소스입니다. 저장소: github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">내장 글꼴 (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">Chakra Petch, JetBrains Mono 및 IBM Plex Sans가 원격 글꼴 호출 없이 로컬에 내장되어 있습니다.</string>
+    <string name="legal_licenses_h3">Android 및 Jetpack 라이브러리</string>
+    <string name="legal_licenses_b3">Apache 2.0 라이선스 하의 Jetpack Compose, Material 3, Room, DataStore, Glance 및 Navigation으로 구축되었습니다.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">오프라인 개인정보</string>
+    <string name="auth_title_play">클라우드 백업 계정</string>
+    <string name="auth_foss_card_title" formatted="false">100% 오프라인 FOSS 에디션</string>
+    <string name="auth_foss_card_body">이 F-Droid / GitHub 빌드는 인터넷 권한을 요청하지 않으며 계정이 필요하지 않습니다. 설정의 로컬 JSON 백업으로 기록장을 내보내세요.</string>
+    <string name="auth_btn_continue_offline">오프라인으로 계속</string>
+    <string name="auth_play_hero_title">선택적 클라우드 백업</string>
+    <string name="auth_play_hero_subtitle" formatted="false">여러 기기 간에 현장 기록장과 2점 보정을 백업하세요. 모든 수평계 및 톱질 도구는 100% 오프라인으로 작동합니다.</string>
+    <string name="auth_btn_continue_offline_later">오프라인으로 계속 (나중에)</string>
+    <string name="auth_btn_google">Google로 계속하기</string>
+    <string name="auth_or_email">또는 이메일로</string>
+    <string name="auth_field_name">이름 (선택)</string>
+    <string name="auth_field_email">이메일 주소</string>
+    <string name="auth_btn_forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="auth_btn_create_account">계정 만들기</string>
+    <string name="auth_btn_sign_in_email">이메일로 로그인</string>
+    <string name="auth_mode_sign_in">로그인</string>
+    <string name="auth_field_password">비밀번호</string>
+    <string name="auth_password_min_length">최소 6자 이상</string>
+    <string name="auth_reset_title">비밀번호 재설정</string>
+    <string name="auth_reset_body">계정 이메일을 입력하시면 비밀번호 재설정 링크를 보내드립니다.</string>
+    <string name="auth_reset_btn_send">재설정 링크 보내기</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">PlumbArc 요금제</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO 활성</string>
+    <string name="sub_badge_free">PLUMBARC 무료</string>
+    <string name="sub_hero_pro_title">전체 작업장 도구 잠금 해제됨</string>
+    <string name="sub_hero_free_title">PlumbArc Pro로 업그레이드</string>
+    <string name="sub_hero_pro_desc">마이터·크라운 계산, IRC/ADA 계단·경사로 설계, AI 해결사 및 PDF/PNG 사양서 출력.</string>
+    <string name="sub_hero_free_desc">복합 마이터 및 크라운 공식, 계단/ADA 설계 및 사양서 내보내기를 잠금 해제하세요.</string>
+    <string name="sub_comparison_title">무료 vs Pro 기능 비교</string>
+    <string name="sub_comparison_columns">FREE · PRO</string>
+    <string name="sub_cd_included_free">무료 포함</string>
+    <string name="sub_cd_pro_only">Pro 전용</string>
+    <string name="sub_cd_included_pro">Pro 포함</string>
+    <string name="sub_choose_plan">요금제 선택</string>
+    <string name="sub_btn_switch_free">무료 요금제로 전환</string>
+    <string name="sub_btn_unlock_plan_format">Pro 잠금 해제 (%1$s)</string>
+    <string name="sub_btn_restore">복원</string>
+    <string name="sub_btn_manage_play">Play에서 관리</string>
+    <string name="sub_dialog_preview_title">PlumbArc Pro 무료 체험</string>
+    <string name="sub_dialog_preview_foss">지금 Pro 미리보기를 활성화하여 모든 마이터, 계단, 오프라인 조언 및 사양서 내보내기 기능을 무료로 테스트하세요.</string>
+    <string name="sub_dialog_preview_play">%1$s 요금제의 Play 스토어 결제는 출시 시 연결됩니다. 지금 무료로 Pro 미리보기를 활성화해 모든 기능을 시험해 볼 수 있습니다.</string>
+    <string name="sub_dialog_preview_confirm">Pro 미리보기 활성화</string>
+    <string name="sub_dialog_preview_dismiss">나중에</string>
+
+    <string name="plan_monthly_title">월간</string>
+    <string name="plan_monthly_price">$2.99 / 월</string>
+    <string name="plan_monthly_subtitle">유연한 월 단위 이용</string>
+    <string name="plan_yearly_title">연간</string>
+    <string name="plan_yearly_price">$14.99 / 년</string>
+    <string name="plan_yearly_badge" formatted="false">58% 할인</string>
+    <string name="plan_yearly_subtitle">현장 전문가를 위한 최고 가치</string>
+    <string name="plan_lifetime_title">평생</string>
+    <string name="plan_lifetime_price">$29.99 일시불</string>
+    <string name="plan_lifetime_badge">일회성 결제</string>
+    <string name="plan_lifetime_subtitle">한 번 결제로 Pro 영구 소장</string>
+
+    <string name="plan_feat_levels">360° 원형, 수평 및 수직 수평계</string>
+    <string name="plan_feat_units" formatted="false">도, % 경사, 지붕 경사 (X:12) 및 mm/m</string>
+    <string name="plan_feat_calibration">2점 보정, 상대 영점 및 디텐트</string>
+    <string name="plan_feat_miter">복합 마이터 및 크라운 몰딩 톱 계산기</string>
+    <string name="plan_feat_stair_ramp">IRC 계단 옆판 &amp; ADA 경사로 플래너</string>
+    <string name="plan_feat_ai">AI 목공 문제 해결사</string>
+    <string name="plan_feat_logbook">현장 각도 기록장 + PDF / PNG 사양서</string>
+</resources>

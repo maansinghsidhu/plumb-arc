@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">بلامب آرك</string>
+    <string name="tile_instant_level">ميزان فقاعات</string>
+    <string name="widget_description">مرجع سريع لزوايا الأسطح المحفوظة وميل السقف</string>
+    <string name="shortcut_level_short">ميزان</string>
+    <string name="shortcut_level_long">فتح ميزان الفقاعات المعاير</string>
+    <string name="shortcut_pitch_short">ميل السقف</string>
+    <string name="shortcut_pitch_long">قياس ميل السقف (X:12)</string>
+    <string name="shortcut_miter_short">حاسبة الزاوية</string>
+    <string name="shortcut_miter_long">فتح حاسبة منشار القطع المائل والكرانيش</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">الميزان</string>
+    <string name="nav_carpentry">النجارة</string>
+    <string name="nav_logbook">السجل</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_hide">إخفاء</string>
+    <string name="action_show">إظهار</string>
+    <string name="action_share">مشاركة</string>
+    <string name="export_share_chooser_title">مشاركة %1$s</string>
+    <string name="brand_emblem_cd">شعار ميزان الدقة PlumbArc</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">افتراضي النظام</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">دائري 360°</string>
+    <string name="level_mode_bullseye_short">دائري</string>
+    <string name="level_mode_horizontal_label">أنبوب أفقي</string>
+    <string name="level_mode_horizontal_short">أفقي</string>
+    <string name="level_mode_vertical_label">شاقول عمودي</string>
+    <string name="level_mode_vertical_short">عمودي</string>
+
+    <string name="slope_unit_degrees_label">درجات</string>
+    <string name="slope_unit_degrees_short">درجة</string>
+    <string name="slope_unit_percent_label">نسبة الميل</string>
+    <string name="slope_unit_percent_short" formatted="false">% ميل</string>
+    <string name="slope_unit_pitch_label">ميل السقف</string>
+    <string name="slope_unit_pitch_short">الميل</string>
+    <string name="slope_unit_mm_label">مم / متر</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">قطع مائل بسيط</string>
+    <string name="miter_mode_compound">كرنيش مركب</string>
+    <string name="planner_mode_stair">عوارض الدرج</string>
+    <string name="planner_mode_ramp">منحدر ADA</string>
+    <string name="advisor_query_crown">إعداد الكرنيش والقطع المائل</string>
+    <string name="advisor_query_stair">فحص كود الدرج IRC</string>
+    <string name="advisor_query_ramp">فحص منحدر ADA</string>
+    <string name="advisor_query_custom">سؤال مخصص</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · مرجع الميل</string>
+    <string name="widget_no_logs">لا توجد أسطح مسجلة بعد</string>
+    <string name="widget_btn_open_level">فتح الميزان</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">معاير بنقطتين · أداة دون اتصال</string>
+    <string name="level_status_factory_zero">صفر المصنع · انقر معايرة للمعايرة بنقطتين</string>
+    <string name="level_sim_chip">محاكاة</string>
+    <string name="level_tip_title">نصيحة الدقة المرجعية</string>
+    <string name="level_tip_body">استخدم المعايرة بنقطتين (تدوير 180°) على أي سطح مستوٍ، واستخدم التصفير النسبي لمقارنة الميول.</string>
+    <string name="level_tip_dismiss_cd">إخفاء النصيحة</string>
+    <string name="level_x_roll_format">دوران X: %1$.1f°</string>
+    <string name="level_y_pitch_format">ميل Y: %1$.1f°</string>
+    <string name="level_badge_hold">تثبيت</string>
+    <string name="level_badge_lock_format">قفل %1$d°</string>
+    <string name="level_tare_active">التصفير النسبي نشط</string>
+    <string name="level_btn_held">مثبّت</string>
+    <string name="level_btn_hold">تثبيت</string>
+    <string name="level_btn_clear_tare">إلغاء التصفير</string>
+    <string name="level_btn_tare_zero">تصفير نسبي</string>
+    <string name="level_btn_flip_180">اقلب 180° (2/2)</string>
+    <string name="level_btn_calibrate">معايرة</string>
+    <string name="level_btn_log_angle">تسجيل الزاوية</string>
+    <string name="level_btn_log_pro">تسجيل (Pro)</string>
+    <string name="level_quick_log_title_format">سطح %1$s</string>
+    <string name="level_quick_log_notes">تم الالتقاط من ميزان الفقاعات المباشر</string>
+    <string name="level_sim_bench_title">منصة الميل المحاكاة (حتمية)</string>
+    <string name="level_sim_preset_0">0° أفقي</string>
+    <string name="level_sim_preset_roof">سقف 4:12 (18.4°)</string>
+    <string name="level_sim_preset_45">زاوية 45°</string>
+    <string name="level_sim_preset_90">شاقول 90°</string>
+    <string name="level_sim_roll_format">الدوران: %1$.1f°</string>
+    <string name="level_sim_pitch_format">الميل: %1$.1f°</string>
+    <string name="level_vial_cd_format">مقياس ميزان الفقاعات في وضع %1$s</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">مختبر النجارة والمنشار</string>
+    <string name="carpentry_pro_gate_title">افتح القطع المائل والدرج ومساعد الذكاء الاصطناعي</string>
+    <string name="carpentry_pro_gate_desc">جرّب معاينة PlumbArc Pro لحساب قصات الكرانيش المركبة، وعوارض الدرج IRC، ومنحدرات ADA، وتشغيل مستشار النجارة الذكي.</string>
+    <string name="pro_gate_preview_btn">معاينة ميزات Pro</string>
+    <string name="pro_gate_compare_btn">مقارنة الخطط</string>
+    <string name="carpentry_miter_title">منشار القطع المائل والكرانيش</string>
+    <string name="carpentry_wall_corner_format">زاوية ركن الجدار: %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">زاوية ميل الكرنيش: %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">ميل %1$d°</string>
+    <string name="carpentry_stair_ramp_title">مخطط درج IRC ومنحدر ADA</string>
+    <string name="carpentry_stair_summary_format">%1$d قائمة @ %2$.2f\" · %3$d نائمة @ %4$.1f\" · عارضة %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">الميل %1$.1f° · الشاقول %2$.1f° · القاعدة %3$.1f°</string>
+    <string name="carpentry_total_rise_format">الارتفاع الكلي: %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">عمق الدرجة: %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · الطول %4$.1f\" · الاستراحات: %5$d</string>
+    <string name="carpentry_ramp_ratio_format">النسبة المستهدفة (1:X): 1:%1$.1f</string>
+    <string name="carpentry_ai_title">مستشار النجارة الذكي</string>
+    <string name="carpentry_ai_chip_crown">شرح قص الكرنيش</string>
+    <string name="carpentry_ai_chip_stair">تدقيق كود الدرج</string>
+    <string name="carpentry_ai_chip_ramp">تدقيق منحدر ADA</string>
+    <string name="carpentry_ai_input_label">اسأل عن القطع المائل أو الكرنيش أو الدرج أو ميل السقف</string>
+    <string name="carpentry_ai_run_btn">تشغيل المستشار</string>
+    <string name="carpentry_ai_warning_format">تحذير: %1$s</string>
+    <string name="carpentry_ai_engine_format">المحرك: %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">مخطط قص المنشار المائل: %1$s</string>
+    <string name="carpentry_stair_diagram_cd">مخطط عارضة الدرج</string>
+    <string name="carpentry_ramp_diagram_cd">مخطط ميل منحدر ADA</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">سجل زوايا الموقع</string>
+    <string name="logbook_pro_gate_title">افتح سجل الغرف وتصدير أوراق المواصفات</string>
+    <string name="logbook_pro_gate_desc">جرّب معاينة PlumbArc Pro لحفظ قياسات الأسطح المعايرة حسب وسم المشروع، ومقارنة فروق الزوايا، وتصدير أوراق مواصفات PDF/PNG جاهزة للطباعة.</string>
+    <string name="logbook_empty_title">لا توجد زوايا أسطح مسجلة بعد</string>
+    <string name="logbook_empty_body">التقط أول قراءة سطح أعلاه لتتبع ميول الأسقف والسلالم والفروق.</string>
+    <string name="logbook_btn_export_pdf">تصدير PDF</string>
+    <string name="logbook_btn_export_png">تصدير PNG</string>
+    <string name="logbook_save_live_format">حفظ القراءة الحية (%1$s)</string>
+    <string name="logbook_label_input">اسم السطح (مثلاً: عارضة الشمال)</string>
+    <string name="logbook_note_input">ملاحظة موقع اختيارية</string>
+    <string name="logbook_btn_save">حفظ زاوية السطح</string>
+    <string name="logbook_entry_metrics_format">%1$s (دوران %2$.1f° · ميل %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">حذف القياس</string>
+    <string name="logbook_tag_all">الكل</string>
+    <string name="logbook_tag_roof">السقف</string>
+    <string name="logbook_tag_stairs">الدرج</string>
+    <string name="logbook_tag_trim">الزخارف</string>
+    <string name="logbook_tag_deck">الشرفة</string>
+    <string name="logbook_tag_general">عام</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">إعدادات الأداة</string>
+    <string name="settings_foss_title">تخزين FOSS دون اتصال</string>
+    <string name="settings_foss_subtitle">بلا أذونات إنترنت · تبقى جميع السجلات والمعايرة على الجهاز.</string>
+    <string name="settings_foss_btn">ضمان الخصوصية دون اتصال</string>
+    <string name="settings_account_title">الحساب والمزامنة السحابية</string>
+    <string name="settings_account_desc">يحافظ النسخ الاحتياطي السحابي المجاني الاختياري على سجل موقع العمل ومعايرة النقطتين عند تبديل الهاتف. تعمل الأدوات الأساسية دائمًا دون اتصال.</string>
+    <string name="settings_btn_sign_in_create">تسجيل الدخول / إنشاء حساب</string>
+    <string name="settings_syncing">جارٍ المزامنة…</string>
+    <string name="settings_btn_sync_now">مزامنة الآن</string>
+    <string name="settings_btn_log_out">تسجيل الخروج</string>
+    <string name="settings_sync_ready">المزامنة السحابية: جاهزة</string>
+    <string name="settings_sync_in_progress">المزامنة السحابية: قيد التنفيذ…</string>
+    <string name="settings_synced_at_format">تمت المزامنة في %1$s · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc مجاني</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">مجاني</string>
+    <string name="settings_sub_pro_desc">تم فتح جميع أدوات النجارة وأكواد الدرج/ADA والذكاء الاصطناعي وتصدير المواصفات.</string>
+    <string name="settings_sub_free_desc">قارن بين الخطة المجانية وPro لحسابات القطع المركب وتصميم الدرج وتصدير PDF.</string>
+    <string name="settings_btn_sub_details">الاشتراك وتفاصيل الخطة</string>
+    <string name="settings_defaults_title">افتراضيات الأداة والمستشعر</string>
+    <string name="settings_cal_offset_format">إزاحة المعايرة — الدوران: %1$.2f° · الميل: %2$.2f°</string>
+    <string name="settings_btn_reset_cal">إعادة تعيين المعايرة إلى صفر المصنع 0.0°</string>
+    <string name="settings_default_unit_label">وحدة الميل الافتراضية</string>
+    <string name="settings_haptics_title">نبضات لمسية 0°/45°/90°</string>
+    <string name="settings_haptics_subtitle">اهتزاز لطيف عند الوصول للزوايا الرئيسية</string>
+    <string name="settings_audio_title">نغمة قفل الزاوية</string>
+    <string name="settings_audio_subtitle">تأكيد صوتي دون استخدام اليدين عند تثبيت الزاوية</string>
+    <string name="settings_sim_title">منصة الميل المحاكاة</string>
+    <string name="settings_sim_subtitle">أشرطة تمرير يدوية للمعاينة والاختبار</string>
+    <string name="settings_appearance_title">المظهر</string>
+    <string name="settings_dynamic_color_title">ألوان Material You الديناميكية</string>
+    <string name="settings_dynamic_color_subtitle">استبدال لوحة الألوان بألوان خلفية النظام</string>
+    <string name="settings_data_privacy_title">البيانات والخصوصية</string>
+    <string name="settings_btn_backup_json">نسخ احتياطي JSON</string>
+    <string name="settings_btn_clear_cache">مسح التخزين المؤقت</string>
+    <string name="settings_about_title">حول التطبيق والملاحظات</string>
+    <string name="settings_btn_rate">تقييم</string>
+    <string name="settings_share_app_text">تعرّف على PlumbArc — ميزان فقاعات دقيق وحاسبة ميل السقف ومنشار القطع المائل: https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">مشاركة PlumbArc</string>
+    <string name="settings_btn_feedback">إرسال ملاحظات</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">التراخيص</string>
+    <string name="settings_dev_title">المطور والمعاينة</string>
+    <string name="settings_dev_preview_pro">معاينة باقة Pro</string>
+    <string name="settings_dev_active_tier_format">الباقة النشطة: %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">تسجيل الخروج من المزامنة السحابية؟</string>
+    <string name="dialog_logout_body">ستظل سجلات الأسطح المحفوظة وإزاحة المعايرة والتفضيلات آمنة على هذا الجهاز. ستتوقف المزامنة السحابية حتى تعيد تسجيل الدخول.</string>
+    <string name="dialog_delete_step1_title">حذف الحساب السحابي؟</string>
+    <string name="dialog_delete_step1_body">سيؤدي هذا إلى حذف حسابك السحابي في PlumbArc وجميع النسخ الاحتياطية المتزامنة نهائيًا. لن تُحذف سجلاتك المحلية على الجهاز.</string>
+    <string name="dialog_delete_step1_body_email">سيؤدي هذا إلى حذف حسابك السحابي في PlumbArc (%1$s) وجميع النسخ الاحتياطية المتزامنة نهائيًا. لن تُحذف سجلاتك المحلية على الجهاز.</string>
+    <string name="dialog_delete_step2_title">تأكيد الحذف النهائي</string>
+    <string name="dialog_delete_step2_body">لا يمكن التراجع عن هذا الإجراء. ستُزال نسخك الاحتياطية السحابية وملف المصادقة نهائيًا من خوادم PlumbArc.</string>
+    <string name="dialog_delete_step2_confirm">حذف نهائي</string>
+    <string name="dialog_delete_step2_keep">الاحتفاظ بالحساب</string>
+    <string name="dialog_reauth_title">تحقق من تسجيل الدخول</string>
+    <string name="dialog_reauth_body">لأمانك، يرجى التحقق من تسجيل الدخول الأخير قبل حذف النسخ الاحتياطية السحابية وحسابك.</string>
+    <string name="dialog_reauth_password_label">كلمة المرور الحالية</string>
+    <string name="dialog_reauth_google_confirm">التحقق عبر Google والحذف</string>
+    <string name="dialog_reauth_password_confirm">التحقق والحذف</string>
+    <string name="dialog_clear_cache_title">مسح ذاكرة التصدير المؤقتة؟</string>
+    <string name="dialog_clear_cache_body">يزيل ملفات PDF وPNG وJSON المؤقتة المصدرة من ذاكرة التطبيق المؤقتة. لن يتأثر سجل الأسطح في Room.</string>
+    <string name="password_hide_cd">إخفاء كلمة المرور</string>
+    <string name="password_show_cd">إظهار كلمة المرور</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">سياسة الخصوصية</string>
+    <string name="legal_terms_title">شروط الخدمة</string>
+    <string name="legal_licenses_title">تراخيص المصدر المفتوح والخطوط</string>
+    <string name="legal_privacy_h1">أداة تعمل دون اتصال أولًا</string>
+    <string name="legal_privacy_b1">يعالج PlumbArc جميع قراءات مقياس التسارع ومعايرة النقطتين وحسابات القطع المائل والدرج وسجلات الأسطح محليًا على جهازك.</string>
+    <string name="legal_privacy_h2">بلا إعلانات وبلا متتبعات</string>
+    <string name="legal_privacy_b2">لا يحتوي PlumbArc على أي حزم إعلانية من أطراف ثالثة أو أدوات تتبع تحليلية أو تنميط سلوكي.</string>
+    <string name="legal_privacy_h3_format">قناة التوزيع (%1$s)</string>
+    <string name="legal_privacy_b3_foss">لا يطلب إصدار FOSS أي أذونات إنترنت ولا يرسل البيانات أبدًا خارج جهازك.</string>
+    <string name="legal_privacy_b3_play" formatted="false">في إصدار Google Play، تسجيل الدخول والنسخ الاحتياطي السحابي اختياريان بنسبة 100%. عند تسجيل الدخول عبر Google أو البريد، يُحفظ نسخك الاحتياطي حصريًا في مساحة Firebase المعزولة لـ PlumbArc تحت معرّفك.</string>
+    <string name="legal_privacy_h4">حذف الحساب</string>
+    <string name="legal_privacy_b4">يمكنك تصدير نسخة احتياطية محلية بصيغة JSON أو حذف حسابك السحابي ونسخك نهائيًا في أي وقت من الإعدادات -&gt; الحساب والمزامنة السحابية -&gt; حذف الحساب.</string>
+    <string name="legal_terms_h1">أداة مرجعية للورشة</string>
+    <string name="legal_terms_b1">يوفر PlumbArc أدوات رقمية لحساب الاستواء والميل والقطع المائل وعوارض الدرج ومنحدرات ADA كمرجع في الورشة والموقع.</string>
+    <string name="legal_terms_h2">التحقق الهندسي والالتزام بالكود</string>
+    <string name="legal_terms_b2">تحقق دائمًا من معايرة المستشعر باستخدام ميزان مرجعي فعلي وتأكد من متطلبات كود البناء المحلي (IRC/ADA) قبل قص الهياكل الإنشائية أو التركيبات الدائمة.</string>
+    <string name="legal_terms_h3">الاشتراكات والمعاينة المحلية</string>
+    <string name="legal_terms_b3">يبقى الميزان الأساسي والوحدات ومعايرة النقطتين والتصفير مجانية. يمكن فتح أدوات Pro عبر Google Play عند تفعيل الفوترة أو تجربتها عبر معاينة Pro.</string>
+    <string name="legal_licenses_h1">ترخيص مصدر PlumbArc</string>
+    <string name="legal_licenses_b1">مفتوح المصدر بموجب رخصة Apache 2.0. المستودع: github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">الخطوط المضمنة (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">تم تضمين خطوط Chakra Petch وJetBrains Mono وIBM Plex Sans محليًا دون أي اتصالات خارجية.</string>
+    <string name="legal_licenses_h3">مكتبات Android وJetpack</string>
+    <string name="legal_licenses_b3">مبني باستخدام Jetpack Compose وMaterial 3 وRoom وDataStore وGlance وNavigation بموجب رخصة Apache 2.0.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">الخصوصية دون اتصال</string>
+    <string name="auth_title_play">حساب النسخ السحابي</string>
+    <string name="auth_foss_card_title" formatted="false">إصدار FOSS دون اتصال 100%</string>
+    <string name="auth_foss_card_body">لا يطلب إصدار F-Droid / GitHub أي أذونات إنترنت ولا يتطلب حسابًا. استخدم النسخ الاحتياطي المحلي JSON في الإعدادات لتصدير سجلك.</string>
+    <string name="auth_btn_continue_offline">المتابعة دون اتصال</string>
+    <string name="auth_play_hero_title">نسخ احتياطي سحابي اختياري</string>
+    <string name="auth_play_hero_subtitle" formatted="false">انسخ سجل موقع العمل ومعايرة النقطتين احتياطيًا بين الأجهزة. تبقى جميع أدوات الميزان والمنشار دون اتصال 100%.</string>
+    <string name="auth_btn_continue_offline_later">المتابعة دون اتصال (ليس الآن)</string>
+    <string name="auth_btn_google">المتابعة باستخدام Google</string>
+    <string name="auth_or_email">أو بالبريد الإلكتروني</string>
+    <string name="auth_field_name">الاسم الكامل (اختياري)</string>
+    <string name="auth_field_email">عنوان البريد الإلكتروني</string>
+    <string name="auth_btn_forgot_password">نسيت كلمة المرور؟</string>
+    <string name="auth_btn_create_account">إنشاء حساب</string>
+    <string name="auth_btn_sign_in_email">تسجيل الدخول بالبريد</string>
+    <string name="auth_mode_sign_in">تسجيل الدخول</string>
+    <string name="auth_field_password">كلمة المرور</string>
+    <string name="auth_password_min_length">6 أحرف على الأقل</string>
+    <string name="auth_reset_title">إعادة تعيين كلمة المرور</string>
+    <string name="auth_reset_body">أدخل بريد حسابك الإلكتروني وسنرسل رابط إعادة تعيين كلمة المرور.</string>
+    <string name="auth_reset_btn_send">إرسال رابط التعيين</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">خطط PlumbArc</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO نشط</string>
+    <string name="sub_badge_free">PLUMBARC مجاني</string>
+    <string name="sub_hero_pro_title">تم فتح مجموعة الورشة الكاملة</string>
+    <string name="sub_hero_free_title">الترقية إلى PlumbArc Pro</string>
+    <string name="sub_hero_pro_desc">حسابات القطع المائل والكرانيش، مخططات الدرج والمنحدرات IRC/ADA، المستشار الذكي وأوراق مواصفات PDF/PNG.</string>
+    <string name="sub_hero_free_desc">افتح معادلات القطع المائل والكرانيش المركبة، وتخطيط الدرج/ADA، وتصدير أوراق المواصفات.</string>
+    <string name="sub_comparison_title">مقارنة المجاني وPro</string>
+    <string name="sub_comparison_columns">مجاني · PRO</string>
+    <string name="sub_cd_included_free">مشمول في المجاني</string>
+    <string name="sub_cd_pro_only">لـ Pro فقط</string>
+    <string name="sub_cd_included_pro">مشمول في Pro</string>
+    <string name="sub_choose_plan">اختر خطة</string>
+    <string name="sub_btn_switch_free">العودة إلى الخطة المجانية</string>
+    <string name="sub_btn_unlock_plan_format">فتح Pro (%1$s)</string>
+    <string name="sub_btn_restore">استعادة</string>
+    <string name="sub_btn_manage_play">الإدارة في Play</string>
+    <string name="sub_dialog_preview_title">جرّب PlumbArc Pro مجانًا</string>
+    <string name="sub_dialog_preview_foss">فعّل معاينة Pro الآن لاختبار كل ميزات القطع المائل والدرج والمستشار دون اتصال وتصدير المواصفات مجانًا.</string>
+    <string name="sub_dialog_preview_play">سيتم ربط الدفع عبر متجر Play لخطة %1$s عند الإطلاق. يمكنك تفعيل معاينة Pro الآن لتجربة كل الميزات مجانًا.</string>
+    <string name="sub_dialog_preview_confirm">تفعيل معاينة Pro</string>
+    <string name="sub_dialog_preview_dismiss">ليس الآن</string>
+
+    <string name="plan_monthly_title">شهري</string>
+    <string name="plan_monthly_price">$2.99 / شهر</string>
+    <string name="plan_monthly_subtitle">وصول شهري مرن</string>
+    <string name="plan_yearly_title">سنوي</string>
+    <string name="plan_yearly_price">$14.99 / سنة</string>
+    <string name="plan_yearly_badge" formatted="false">وفر 58%</string>
+    <string name="plan_yearly_subtitle">أفضل قيمة للمقاولين النشطين</string>
+    <string name="plan_lifetime_title">مدى الحياة</string>
+    <string name="plan_lifetime_price">$29.99 مرة واحدة</string>
+    <string name="plan_lifetime_badge">دفعة واحدة</string>
+    <string name="plan_lifetime_subtitle">ادفع مرة واحتفظ بـ Pro للأبد</string>
+
+    <string name="plan_feat_levels">ميزان دائري 360° وأفقي وعمودي</string>
+    <string name="plan_feat_units" formatted="false">الدرجات، % الميل، ميل السقف (X:12) وmm/m</string>
+    <string name="plan_feat_calibration">معايرة بنقطتين، تصفير نسبي ونقاط توقف</string>
+    <string name="plan_feat_miter">حاسبة القطع المائل المركب والكرانيش</string>
+    <string name="plan_feat_stair_ramp">مخطط عوارض الدرج IRC ومنحدرات ADA</string>
+    <string name="plan_feat_ai">مستشار النجارة بالذكاء الاصطناعي</string>
+    <string name="plan_feat_logbook">سجل زوايا الموقع + أوراق مواصفات PDF / PNG</string>
+</resources>

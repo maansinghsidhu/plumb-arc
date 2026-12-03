@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PlumbArc</string>
+    <string name="tile_instant_level">Su Terazisi</string>
+    <string name="widget_description">Kayıtlı yüzey açıları ve çatı eğimi hızlı başvurusu</string>
+    <string name="shortcut_level_short">Su Terazisi</string>
+    <string name="shortcut_level_long">Kalibreli su terazisini aç</string>
+    <string name="shortcut_pitch_short">Çatı Eğimi</string>
+    <string name="shortcut_pitch_long">Çatı eğimini ölç (X:12)</string>
+    <string name="shortcut_miter_short">Gönye Hesap</string>
+    <string name="shortcut_miter_long">Gönye ve kartonpiyer testere hesaplayıcıyı aç</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">Terazi</string>
+    <string name="nav_carpentry">Marangoz</string>
+    <string name="nav_logbook">Kayıtlar</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Geri</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_continue">Devam et</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_hide">Gizle</string>
+    <string name="action_show">Göster</string>
+    <string name="action_share">Paylaş</string>
+    <string name="export_share_chooser_title">%1$s paylaş</string>
+    <string name="brand_emblem_cd">PlumbArc hassas su terazisi amblemi</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Dil Seçin</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">360° Dairesel</string>
+    <string name="level_mode_bullseye_short">Dairesel</string>
+    <string name="level_mode_horizontal_label">Yatay Tüp</string>
+    <string name="level_mode_horizontal_short">Yatay</string>
+    <string name="level_mode_vertical_label">Dikey Şakül</string>
+    <string name="level_mode_vertical_short">Dikey</string>
+
+    <string name="slope_unit_degrees_label">Derece</string>
+    <string name="slope_unit_degrees_short">Der</string>
+    <string name="slope_unit_percent_label">Yüzde Eğim</string>
+    <string name="slope_unit_percent_short" formatted="false">% Eğim</string>
+    <string name="slope_unit_pitch_label">Çatı Eğimi</string>
+    <string name="slope_unit_pitch_short">Eğim</string>
+    <string name="slope_unit_mm_label">mm / Metre</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">Basit Gönye</string>
+    <string name="miter_mode_compound">Bileşik Kartonpiyer</string>
+    <string name="planner_mode_stair">Merdiven Kirişi</string>
+    <string name="planner_mode_ramp">ADA Rampası</string>
+    <string name="advisor_query_crown">Kartonpiyer &amp; Gönye Ayarı</string>
+    <string name="advisor_query_stair">IRC Merdiven Denetimi</string>
+    <string name="advisor_query_ramp">ADA Rampa Denetimi</string>
+    <string name="advisor_query_custom">Özel Soru</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · EĞİM REF</string>
+    <string name="widget_no_logs">Henüz kayıtlı yüzey yok</string>
+    <string name="widget_btn_open_level">Teraziyi Aç</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">2 Nokta Kalibreli · Çevrimdışı Alet</string>
+    <string name="level_status_factory_zero">Fabrika Sıfırı · 2 Nokta için Kalibre Et\'e dokun</string>
+    <string name="level_sim_chip">Sim</string>
+    <string name="level_tip_title">Hassas Tezgah İpucu</string>
+    <string name="level_tip_body">Düz bir yüzeyde 2 Nokta Kalibrasyon (180° çevir) ve göreli eğimleri karşılaştırmak için Dara kullanın.</string>
+    <string name="level_tip_dismiss_cd">İpucunu kapat</string>
+    <string name="level_x_roll_format">X Yatış: %1$.1f°</string>
+    <string name="level_y_pitch_format">Y Eğim: %1$.1f°</string>
+    <string name="level_badge_hold">TUT</string>
+    <string name="level_badge_lock_format">KİLİT %1$d°</string>
+    <string name="level_tare_active">DARA AKTİF</string>
+    <string name="level_btn_held">Tutuldu</string>
+    <string name="level_btn_hold">Tut</string>
+    <string name="level_btn_clear_tare">Darayı Sil</string>
+    <string name="level_btn_tare_zero">Dara Sıfır</string>
+    <string name="level_btn_flip_180">180° Çevir (2/2)</string>
+    <string name="level_btn_calibrate">Kalibre Et</string>
+    <string name="level_btn_log_angle">Açıyı Kaydet</string>
+    <string name="level_btn_log_pro">Kaydet (Pro)</string>
+    <string name="level_quick_log_title_format">%1$s Yüzey</string>
+    <string name="level_quick_log_notes">Canlı su terazisinden kaydedildi</string>
+    <string name="level_sim_bench_title">Simüle Eğim Tezgahı (Belirlenimci)</string>
+    <string name="level_sim_preset_0">0° Düz</string>
+    <string name="level_sim_preset_roof">4:12 Çatı (18.4°)</string>
+    <string name="level_sim_preset_45">45° Gönye</string>
+    <string name="level_sim_preset_90">90° Şakül</string>
+    <string name="level_sim_roll_format">Yatış: %1$.1f°</string>
+    <string name="level_sim_pitch_format">Eğim: %1$.1f°</string>
+    <string name="level_vial_cd_format">%1$s modunda su terazisi göstergesi</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">Marangozluk ve Testere</string>
+    <string name="carpentry_pro_gate_title">Gönye, Merdiven ve YZ Danışmanını Aç</string>
+    <string name="carpentry_pro_gate_desc">Bileşik kartonpiyer kesimleri, IRC merdiven kirişleri, ADA rampaları hesaplamak ve YZ Marangozluk Danışmanını kullanmak için PlumbArc Pro\'yu deneyin.</string>
+    <string name="pro_gate_preview_btn">Pro Özellikleri Önizle</string>
+    <string name="pro_gate_compare_btn">Planları Karşılaştır</string>
+    <string name="carpentry_miter_title">Gönye ve Kartonpiyer Testeresi</string>
+    <string name="carpentry_wall_corner_format">Duvar Köşe Açısı: %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">Kartonpiyer Yay Açısı: %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">%1$d° Yay</string>
+    <string name="carpentry_stair_ramp_title">IRC Merdiven ve ADA Rampa Planlayıcı</string>
+    <string name="carpentry_stair_summary_format">%1$d Rıht @ %2$.2f\" · %3$d Basamak @ %4$.1f\" · Kiriş %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">Eğim %1$.1f° · Şakül %2$.1f° · Topuk %3$.1f°</string>
+    <string name="carpentry_total_rise_format">Toplam Yükseklik: %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">Basamak Derinliği: %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · Uzunluk %4$.1f\" · Sahanlık: %5$d</string>
+    <string name="carpentry_ramp_ratio_format">Hedef Oran (1:X): 1:%1$.1f</string>
+    <string name="carpentry_ai_title">YZ Marangozluk Danışmanı</string>
+    <string name="carpentry_ai_chip_crown">Kartonpiyer Kesimi Açıkla</string>
+    <string name="carpentry_ai_chip_stair">Merdiven Kodunu Denetle</string>
+    <string name="carpentry_ai_chip_ramp">ADA Rampasını Denetle</string>
+    <string name="carpentry_ai_input_label">Gönye, kartonpiyer, merdiven veya çatı eğimi sorun</string>
+    <string name="carpentry_ai_run_btn">Danışmanı Çalıştır</string>
+    <string name="carpentry_ai_warning_format">Uyarı: %1$s</string>
+    <string name="carpentry_ai_engine_format">Motor: %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">Gönye testere kesim diyagramı: %1$s</string>
+    <string name="carpentry_stair_diagram_cd">Merdiven kirişi diyagramı</string>
+    <string name="carpentry_ramp_diagram_cd">ADA rampa eğim diyagramı</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">Şantiye Açı Kayıt Defteri</string>
+    <string name="logbook_pro_gate_title">Oda Kayıt Defteri ve Teknik Sayfa Dışa Aktarımını Aç</string>
+    <string name="logbook_pro_gate_desc">Proje etiketine göre kalibreli ölçümler kaydetmek, açı farklarını karşılaştırmak ve yazdırılabilir PDF/PNG teknik sayfalar oluşturmak için PlumbArc Pro\'yu deneyin.</string>
+    <string name="logbook_empty_title">Henüz kayıtlı yüzey açısı yok</string>
+    <string name="logbook_empty_body">Çatı eğimlerini, merdivenleri ve açı farklarını izlemek için yukarıdan ilk ölçümünüzü kaydedin.</string>
+    <string name="logbook_btn_export_pdf">PDF Dışa Aktar</string>
+    <string name="logbook_btn_export_png">PNG Dışa Aktar</string>
+    <string name="logbook_save_live_format">Canlı Ölçümü Kaydet (%1$s)</string>
+    <string name="logbook_label_input">Yüzey etiketi (ör. Kuzey Mertek)</string>
+    <string name="logbook_note_input">İsteğe bağlı şantiye notu</string>
+    <string name="logbook_btn_save">Yüzey Açısını Kaydet</string>
+    <string name="logbook_entry_metrics_format">%1$s (Yatış %2$.1f° · Eğim %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">Ölçümü sil</string>
+    <string name="logbook_tag_all">Tümü</string>
+    <string name="logbook_tag_roof">Çatı</string>
+    <string name="logbook_tag_stairs">Merdiven</string>
+    <string name="logbook_tag_trim">Pervaz</string>
+    <string name="logbook_tag_deck">Teras</string>
+    <string name="logbook_tag_general">Genel</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Alet Ayarları</string>
+    <string name="settings_foss_title">Çevrimdışı FOSS Depolama</string>
+    <string name="settings_foss_subtitle">İnternet izni yok · Tüm kayıtlar ve kalibrasyon cihazda kalır.</string>
+    <string name="settings_foss_btn">Çevrimdışı Gizlilik Garantisi</string>
+    <string name="settings_account_title">Hesap ve Bulut Senkronizasyonu</string>
+    <string name="settings_account_desc">İsteğe bağlı ücretsiz bulut yedekleme, telefon değiştirdiğinizde şantiye kayıtlarınızı ve 2 nokta kalibrasyonunuzu korur. Temel araçlar her zaman çevrimdışı çalışır.</string>
+    <string name="settings_btn_sign_in_create">Giriş Yap / Hesap Oluştur</string>
+    <string name="settings_syncing">Senkronize ediliyor…</string>
+    <string name="settings_btn_sync_now">Şimdi Senkronize Et</string>
+    <string name="settings_btn_log_out">Çıkış Yap</string>
+    <string name="settings_sync_ready">Bulut Senk: Hazır</string>
+    <string name="settings_sync_in_progress">Bulut Senk: Sürüyor…</string>
+    <string name="settings_synced_at_format">%1$s saatinde senkronize edildi · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc Ücretsiz</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">ÜCRETSİZ</string>
+    <string name="settings_sub_pro_desc">Tüm marangozluk, merdiven/ADA kodu, YZ ve teknik sayfa dışa aktarım araçları açık.</string>
+    <string name="settings_sub_free_desc">Bileşik gönye hesapları, merdiven planları ve PDF dışa aktarım için Ücretsiz vs Pro\'yu karşılaştırın.</string>
+    <string name="settings_btn_sub_details">Abonelik ve Plan Detayları</string>
+    <string name="settings_defaults_title">Alet Varsayılanları ve Sensör</string>
+    <string name="settings_cal_offset_format">Kalibrasyon Sapması — Yatış: %1$.2f° · Eğim: %2$.2f°</string>
+    <string name="settings_btn_reset_cal">Kalibrasyonu Fabrika 0.0°\'a Sıfırla</string>
+    <string name="settings_default_unit_label">Varsayılan Eğim Birimi</string>
+    <string name="settings_haptics_title">Dokunsal 0°/45°/90° Durakları</string>
+    <string name="settings_haptics_subtitle">Ana terazi açılarına ulaşıldığında hafifçe titreş</string>
+    <string name="settings_audio_title">Sesli Kilit Uyarısı</string>
+    <string name="settings_audio_subtitle">Ana açılar kilitlendiğinde eller serbest ses onayı</string>
+    <string name="settings_sim_title">Simüle Eğim Tezgahı</string>
+    <string name="settings_sim_subtitle">Atölye önizlemesi ve test için manuel kaydırıcılar</string>
+    <string name="settings_appearance_title">Görünüm</string>
+    <string name="settings_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_subtitle">Sistem duvar kağıdı renkleriyle paleti güncelle</string>
+    <string name="settings_data_privacy_title">Veri ve Gizlilik</string>
+    <string name="settings_btn_backup_json">JSON Yedeği</string>
+    <string name="settings_btn_clear_cache">Önbelleği Temizle</string>
+    <string name="settings_about_title">Hakkında ve Geri Bildirim</string>
+    <string name="settings_btn_rate">Puan Ver</string>
+    <string name="settings_share_app_text">PlumbArc\'a göz atın — hassas su terazisi, çatı eğimi ve gönye testere hesaplayıcı: https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">PlumbArc\'ı Paylaş</string>
+    <string name="settings_btn_feedback">Geri Bildirim Gönder</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">Lisanslar</string>
+    <string name="settings_dev_title">Geliştirici ve Önizleme</string>
+    <string name="settings_dev_preview_pro">Pro Katmanı Önizle</string>
+    <string name="settings_dev_active_tier_format">Etkin katman: %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">Bulut Senkronizasyondan Çıkılsın mı?</string>
+    <string name="dialog_logout_body">Kayıtlı yüzey ölçümleriniz, kalibrasyon sapmanız ve tercihleriniz bu cihazda güvende kalır. Tekrar giriş yapana kadar bulut senkronizasyonu duraklatılır.</string>
+    <string name="dialog_delete_step1_title">Bulut Hesabı Silinsin mi?</string>
+    <string name="dialog_delete_step1_body">Bu işlem PlumbArc bulut hesabınızı ve tüm senkronize bulut yedeklerinizi kalıcı olarak siler. Cihazdaki çevrimdışı kayıtlarınız silinmez.</string>
+    <string name="dialog_delete_step1_body_email">Bu işlem PlumbArc bulut hesabınızı (%1$s) ve tüm senkronize bulut yedeklerinizi kalıcı olarak siler. Cihazdaki çevrimdışı kayıtlarınız silinmez.</string>
+    <string name="dialog_delete_step2_title">Kalıcı Silmeyi Onayla</string>
+    <string name="dialog_delete_step2_body">Bu işlem geri alınamaz. Bulut yedekleriniz ve kimlik doğrulama profiliniz PlumbArc sunucularından kalıcı olarak kaldırılacaktır.</string>
+    <string name="dialog_delete_step2_confirm">Kalıcı Olarak Sil</string>
+    <string name="dialog_delete_step2_keep">Hesabı Koru</string>
+    <string name="dialog_reauth_title">Girişinizi Doğrulayın</string>
+    <string name="dialog_reauth_body">Güvenliğiniz için, bulut yedeklerinizi ve hesabınızı silmeden önce lütfen son girişinizi doğrulayın.</string>
+    <string name="dialog_reauth_password_label">Mevcut Şifre</string>
+    <string name="dialog_reauth_google_confirm">Google ile Doğrula ve Sil</string>
+    <string name="dialog_reauth_password_confirm">Doğrula ve Sil</string>
+    <string name="dialog_clear_cache_title">Dışa Aktarım Önbelleği Temizlensin mi?</string>
+    <string name="dialog_clear_cache_body">Uygulama önbelleğinden geçici PDF, PNG ve JSON yedek dosyalarını kaldırır. Room yüzey kayıt defteriniz etkilenmez.</string>
+    <string name="password_hide_cd">Şifreyi gizle</string>
+    <string name="password_show_cd">Şifreyi göster</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">Gizlilik Politikası</string>
+    <string name="legal_terms_title">Kullanım Koşulları</string>
+    <string name="legal_licenses_title">Açık Kaynak ve Yazı Tipi Lisansları</string>
+    <string name="legal_privacy_h1">Önce Çevrimdışı Alet</string>
+    <string name="legal_privacy_b1">PlumbArc tüm ivmeölçer eğim okumalarını, 2 nokta kalibrasyonlarını, gönye/merdiven hesaplarını ve kayıt defteri verilerini cihazınızda yerel olarak işler.</string>
+    <string name="legal_privacy_h2">Sıfır Reklam ve Sıfır İzleyici</string>
+    <string name="legal_privacy_b2">PlumbArc üçüncü taraf reklam SDK\'ları, analiz izleyicileri veya davranışsal profilleme içermez.</string>
+    <string name="legal_privacy_h3_format">Dağıtım Kanalı (%1$s)</string>
+    <string name="legal_privacy_b3_foss">FOSS sürümü hiç internet izni istemez ve cihazınızdan dışarı asla veri göndermez.</string>
+    <string name="legal_privacy_b3_play" formatted="false">Google Play sürümünde Giriş ve Bulut Yedekleme %100 isteğe bağlıdır. Google veya E-posta ile giriş yaparsanız yedeğiniz yalnızca kullanıcı kimliğiniz altında PlumbArc\'ın izole Firebase alanında saklanır.</string>
+    <string name="legal_privacy_h4">Hesap Silme</string>
+    <string name="legal_privacy_b4">Ayarlar -&gt; Hesap ve Bulut Senkronizasyonu -&gt; Hesabı Sil bölümünden dilediğiniz zaman yerel JSON yedeği alabilir veya bulut hesabınızı kalıcı olarak silebilirsiniz.</string>
+    <string name="legal_terms_h1">Atölye Başvuru Aracı</string>
+    <string name="legal_terms_b1">PlumbArc atölye ve saha yerleşim referansı için dijital terazi, eğim, gönye, merdiven kirişi ve ADA rampa hesap yardımcıları sunar.</string>
+    <string name="legal_terms_h2">Usta ve Yönetmelik Doğrulaması</string>
+    <string name="legal_terms_b2">Taşıyıcı kesimler veya kalıcı montajlardan önce sensör kalibrasyonunu her zaman fiziksel bir su terazisiyle doğrulayın ve yerel IRC/ADA yapı yönetmeliklerini kontrol edin.</string>
+    <string name="legal_terms_h3">Abonelikler ve Yerel Önizleme</string>
+    <string name="legal_terms_b3">Temel Su Terazisi, birimler, 2 nokta kalibrasyon ve dara ücretsiz kalır. Pro araçlar faturalandırma açıkken Google Play ile veya Pro Önizleme ile kullanılabilir.</string>
+    <string name="legal_licenses_h1">PlumbArc Kaynak Lisansı</string>
+    <string name="legal_licenses_b1">Apache License 2.0 altında açık kaynaklıdır. Depo: github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">Gömülü Yazı Tipleri (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">Chakra Petch, JetBrains Mono ve IBM Plex Sans uzak çağrı olmadan yerel olarak paketlenmiştir.</string>
+    <string name="legal_licenses_h3">Android ve Jetpack Kütüphaneleri</string>
+    <string name="legal_licenses_b3">Apache 2.0 altında Jetpack Compose, Material 3, Room, DataStore, Glance ve Navigation ile geliştirilmiştir.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">Çevrimdışı Gizlilik</string>
+    <string name="auth_title_play">Bulut Yedekleme Hesabı</string>
+    <string name="auth_foss_card_title" formatted="false">%100 Çevrimdışı FOSS Sürümü</string>
+    <string name="auth_foss_card_body">Bu F-Droid / GitHub derlemesi internet izni istemez ve hesap gerektirmez. Kayıt defterinizi dışa aktarmak için Ayarlar\'daki Yerel JSON Yedeğini kullanın.</string>
+    <string name="auth_btn_continue_offline">Çevrimdışı Devam Et</string>
+    <string name="auth_play_hero_title">İsteğe Bağlı Bulut Yedekleme</string>
+    <string name="auth_play_hero_subtitle" formatted="false">Şantiye kayıt defterinizi ve 2 nokta kalibrasyonunuzu cihazlar arasında yedekleyin. Tüm terazi ve testere araçları %100 çevrimdışı kalır.</string>
+    <string name="auth_btn_continue_offline_later">Çevrimdışı Devam Et (Şimdi Değil)</string>
+    <string name="auth_btn_google">Google ile Devam Et</string>
+    <string name="auth_or_email">VEYA E-POSTA İLE</string>
+    <string name="auth_field_name">Ad Soyad (isteğe bağlı)</string>
+    <string name="auth_field_email">E-posta Adresi</string>
+    <string name="auth_btn_forgot_password">Şifremi Unuttum?</string>
+    <string name="auth_btn_create_account">Hesap Oluştur</string>
+    <string name="auth_btn_sign_in_email">E-posta ile Giriş Yap</string>
+    <string name="auth_mode_sign_in">Giriş Yap</string>
+    <string name="auth_field_password">Şifre</string>
+    <string name="auth_password_min_length">En az 6 karakter</string>
+    <string name="auth_reset_title">Şifreyi Sıfırla</string>
+    <string name="auth_reset_body">Hesap e-postanızı girin; size şifre sıfırlama bağlantısı gönderelim.</string>
+    <string name="auth_reset_btn_send">Sıfırlama Bağlantısı Gönder</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">PlumbArc Planları</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO AKTİF</string>
+    <string name="sub_badge_free">PLUMBARC ÜCRETSİZ</string>
+    <string name="sub_hero_pro_title">Tüm Atölye Paketi Açık</string>
+    <string name="sub_hero_free_title">PlumbArc Pro\'ya Yükseltin</string>
+    <string name="sub_hero_pro_desc">Gönye ve kartonpiyer hesapları, IRC/ADA merdiven-rampa planları, YZ danışmanı ve PDF/PNG teknik sayfalar.</string>
+    <string name="sub_hero_free_desc">Bileşik gönye ve kartonpiyer formüllerini, merdiven/ADA planlayıcıyı ve teknik sayfa dışa aktarımını açın.</string>
+    <string name="sub_comparison_title">Ücretsiz vs Pro Özellikleri</string>
+    <string name="sub_comparison_columns">ÜCRETSİZ · PRO</string>
+    <string name="sub_cd_included_free">Ücretsiz\'de dahil</string>
+    <string name="sub_cd_pro_only">Sadece Pro</string>
+    <string name="sub_cd_included_pro">Pro\'da dahil</string>
+    <string name="sub_choose_plan">Bir Plan Seçin</string>
+    <string name="sub_btn_switch_free">Ücretsiz Plana Dön</string>
+    <string name="sub_btn_unlock_plan_format">Pro\'yu Aç (%1$s)</string>
+    <string name="sub_btn_restore">Geri Yükle</string>
+    <string name="sub_btn_manage_play">Play\'de Yönet</string>
+    <string name="sub_dialog_preview_title">PlumbArc Pro\'yu Ücretsiz Deneyin</string>
+    <string name="sub_dialog_preview_foss">Tüm gönye, merdiven, çevrimdışı danışman ve teknik sayfa dışa aktarım özelliklerini ücretsiz test etmek için şimdi Pro Önizlemeyi etkinleştirin.</string>
+    <string name="sub_dialog_preview_play">%1$s planı için Play Store ödemesi lansmanda bağlanacaktır. Tüm özellikleri ücretsiz denemek için şimdi Pro Önizlemeyi etkinleştirebilirsiniz.</string>
+    <string name="sub_dialog_preview_confirm">Pro Önizlemeyi Etkinleştir</string>
+    <string name="sub_dialog_preview_dismiss">Şimdi Değil</string>
+
+    <string name="plan_monthly_title">Aylık</string>
+    <string name="plan_monthly_price">$2.99 / ay</string>
+    <string name="plan_monthly_subtitle">Esnek aylık erişim</string>
+    <string name="plan_yearly_title">Yıllık</string>
+    <string name="plan_yearly_price">$14.99 / yıl</string>
+    <string name="plan_yearly_badge" formatted="false">%58 TASARRUF</string>
+    <string name="plan_yearly_subtitle">Aktif ustalar için en iyi değer</string>
+    <string name="plan_lifetime_title">Ömür Boyu</string>
+    <string name="plan_lifetime_price">$29.99 tek sefer</string>
+    <string name="plan_lifetime_badge">TEK SEFERLİK</string>
+    <string name="plan_lifetime_subtitle">Bir kez ödeyin, Pro sonsuza dek sizin olsun</string>
+
+    <string name="plan_feat_levels">360° Dairesel, Yatay ve Dikey Su Terazisi</string>
+    <string name="plan_feat_units" formatted="false">Derece, % Eğim, Çatı Eğimi (X:12) ve mm/m</string>
+    <string name="plan_feat_calibration">2 Nokta Kalibrasyon, Göreli Dara ve Duraklar</string>
+    <string name="plan_feat_miter">Bileşik Gönye ve Kartonpiyer Hesaplayıcı</string>
+    <string name="plan_feat_stair_ramp">IRC Merdiven Kirişi ve ADA Rampa Planlayıcı</string>
+    <string name="plan_feat_ai">YZ Marangozluk Danışmanı</string>
+    <string name="plan_feat_logbook">Şantiye Açı Kayıt Defteri + PDF / PNG Sayfaları</string>
+</resources>

@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">プラムアーク</string>
+    <string name="tile_instant_level">水準器</string>
+    <string name="widget_description">保存した角度と屋根勾配のクイック参照</string>
+    <string name="shortcut_level_short">水準器</string>
+    <string name="shortcut_level_long">校正済み水準器を開く</string>
+    <string name="shortcut_pitch_short">屋根勾配</string>
+    <string name="shortcut_pitch_long">屋根勾配を測定 (X:12)</string>
+    <string name="shortcut_miter_short">留め切り</string>
+    <string name="shortcut_miter_long">留め切り・回り縁計算機を開く</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_level">水準器</string>
+    <string name="nav_carpentry">木工計算</string>
+    <string name="nav_logbook">記録帳</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">戻る</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_continue">続行</string>
+    <string name="action_delete">削除</string>
+    <string name="action_hide">非表示</string>
+    <string name="action_show">表示</string>
+    <string name="action_share">共有</string>
+    <string name="export_share_chooser_title">%1$s を共有</string>
+    <string name="brand_emblem_cd">PlumbArc 精密水準器エンブレム</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">システム既定</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Domain: Level Modes & Slope Units -->
+    <string name="level_mode_bullseye_label">360° 丸型気泡管</string>
+    <string name="level_mode_bullseye_short">丸型</string>
+    <string name="level_mode_horizontal_label">水平気泡管</string>
+    <string name="level_mode_horizontal_short">水平</string>
+    <string name="level_mode_vertical_label">垂直下げ振り</string>
+    <string name="level_mode_vertical_short">垂直</string>
+
+    <string name="slope_unit_degrees_label">度 (°)</string>
+    <string name="slope_unit_degrees_short">度</string>
+    <string name="slope_unit_percent_label">パーセント勾配</string>
+    <string name="slope_unit_percent_short" formatted="false">% 勾配</string>
+    <string name="slope_unit_pitch_label">屋根勾配</string>
+    <string name="slope_unit_pitch_short">勾配</string>
+    <string name="slope_unit_mm_label">mm / メートル</string>
+    <string name="slope_unit_mm_short">mm/m</string>
+
+    <!-- Domain: Carpentry & Theme Modes -->
+    <string name="miter_mode_simple">単純留め切り</string>
+    <string name="miter_mode_compound">複合回り縁</string>
+    <string name="planner_mode_stair">階段ささら桁</string>
+    <string name="planner_mode_ramp">ADA スロープ</string>
+    <string name="advisor_query_crown">回り縁・留め切り設定</string>
+    <string name="advisor_query_stair">IRC 階段基準チェック</string>
+    <string name="advisor_query_ramp">ADA スロープ基準チェック</string>
+    <string name="advisor_query_custom">カスタム質問</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+
+    <!-- Glance Widget -->
+    <string name="widget_header">PLUMBARC · 勾配リファレンス</string>
+    <string name="widget_no_logs">記録された測定面はありません</string>
+    <string name="widget_btn_open_level">水準器を開く</string>
+
+    <!-- Level Screen -->
+    <string name="level_status_calibrated">2点校正済み · オフライン計測器</string>
+    <string name="level_status_factory_zero">工場出荷ゼロ · 校正をタップして2点校正</string>
+    <string name="level_sim_chip">シミュ</string>
+    <string name="level_tip_title">精密計測のヒント</string>
+    <string name="level_tip_body">平らな面で2点校正（180°反転）を行い、風袋（ゼロ点）を使って相対勾配を比較できます。</string>
+    <string name="level_tip_dismiss_cd">ヒントを閉じる</string>
+    <string name="level_x_roll_format">X ロール: %1$.1f°</string>
+    <string name="level_y_pitch_format">Y ピッチ: %1$.1f°</string>
+    <string name="level_badge_hold">固定</string>
+    <string name="level_badge_lock_format">ロック %1$d°</string>
+    <string name="level_tare_active">ゼロ基準有効</string>
+    <string name="level_btn_held">固定中</string>
+    <string name="level_btn_hold">数値固定</string>
+    <string name="level_btn_clear_tare">基準解除</string>
+    <string name="level_btn_tare_zero">相対ゼロ</string>
+    <string name="level_btn_flip_180">180°反転 (2/2)</string>
+    <string name="level_btn_calibrate">2点校正</string>
+    <string name="level_btn_log_angle">角度を記録</string>
+    <string name="level_btn_log_pro">記録 (Pro)</string>
+    <string name="level_quick_log_title_format">%1$s 測定面</string>
+    <string name="level_quick_log_notes">ライブ水準器から記録</string>
+    <string name="level_sim_bench_title">疑似傾斜ベンチ（決定論的）</string>
+    <string name="level_sim_preset_0">0° 水平</string>
+    <string name="level_sim_preset_roof">4:12 屋根 (18.4°)</string>
+    <string name="level_sim_preset_45">45° 留め</string>
+    <string name="level_sim_preset_90">90° 垂直</string>
+    <string name="level_sim_roll_format">ロール: %1$.1f°</string>
+    <string name="level_sim_pitch_format">ピッチ: %1$.1f°</string>
+    <string name="level_vial_cd_format">%1$s モードの水準器ゲージ</string>
+
+    <!-- Carpentry Screen -->
+    <string name="carpentry_title">木工・鋸ラボ</string>
+    <string name="carpentry_pro_gate_title">留め切り・階段・AI相談を解除</string>
+    <string name="carpentry_pro_gate_desc">PlumbArc Pro のプレビューを有効にすると、複合回り縁の角度計算、IRC 階段ささら桁、ADA スロープ、AI トラブルシューターを利用できます。</string>
+    <string name="pro_gate_preview_btn">Pro機能を試す</string>
+    <string name="pro_gate_compare_btn">プランを比較</string>
+    <string name="carpentry_miter_title">留め切り・回り縁計算機</string>
+    <string name="carpentry_wall_corner_format">壁の入隅・出隅角度: %1$.1f°</string>
+    <string name="carpentry_spring_angle_format">回り縁スプリング角: %1$.0f°</string>
+    <string name="carpentry_spring_preset_format">%1$d° 角度</string>
+    <string name="carpentry_stair_ramp_title">階段ささら桁 &amp; ADA スロープ設計</string>
+    <string name="carpentry_stair_summary_format">蹴上げ %1$d段 @ %2$.2f\" · 踏面 %3$d段 @ %4$.1f\" · 桁長 %5$.1f\"</string>
+    <string name="carpentry_stair_angles_format">勾配 %1$.1f° · 垂直カット %2$.1f° · 水平カット %3$.1f°</string>
+    <string name="carpentry_total_rise_format">全昇降高: %1$.0f\"</string>
+    <string name="carpentry_tread_run_format">踏面奥行: %1$.1f\"</string>
+    <string name="carpentry_ramp_summary_format">1:%1$.1f (%2$.2f%% / %3$.1f°) · 水平長 %4$.1f\" · 踊り場: %5$d</string>
+    <string name="carpentry_ramp_ratio_format">目標勾配比 (1:X): 1:%1$.1f</string>
+    <string name="carpentry_ai_title">AI 木工トラブルシューター</string>
+    <string name="carpentry_ai_chip_crown">回り縁カット解説</string>
+    <string name="carpentry_ai_chip_stair">IRC 階段監査</string>
+    <string name="carpentry_ai_chip_ramp">ADA スロープ監査</string>
+    <string name="carpentry_ai_input_label">留め切り、回り縁、階段、屋根勾配について質問</string>
+    <string name="carpentry_ai_run_btn">アドバイザーを実行</string>
+    <string name="carpentry_ai_warning_format">警告: %1$s</string>
+    <string name="carpentry_ai_engine_format">エンジン: %1$s</string>
+    <string name="carpentry_miter_diagram_cd_format">留め切り丸鋸カット図: %1$s</string>
+    <string name="carpentry_stair_diagram_cd">階段ささら桁図</string>
+    <string name="carpentry_ramp_diagram_cd">ADA スロープ勾配図</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_title">現場角度ログブック</string>
+    <string name="logbook_pro_gate_title">ログブックと仕様書出力を解除</string>
+    <string name="logbook_pro_gate_desc">PlumbArc Pro のプレビューで、タグ別の校正済み角度記録、角度差分の比較、PDF/PNG 仕様書出力が利用できます。</string>
+    <string name="logbook_empty_title">まだ角度の記録がありません</string>
+    <string name="logbook_empty_body">上のフォームから最初の測定面を記録し、屋根勾配や階段の差分を管理しましょう。</string>
+    <string name="logbook_btn_export_pdf">PDF 出力</string>
+    <string name="logbook_btn_export_png">PNG 出力</string>
+    <string name="logbook_save_live_format">現在値を記録 (%1$s)</string>
+    <string name="logbook_label_input">面ラベル（例: 北側垂木）</string>
+    <string name="logbook_note_input">現場メモ（任意）</string>
+    <string name="logbook_btn_save">測定角度を保存</string>
+    <string name="logbook_entry_metrics_format">%1$s (ロール %2$.1f° · ピッチ %3$.1f° · Δ %4$.1f°)</string>
+    <string name="logbook_delete_cd">測定記録を削除</string>
+    <string name="logbook_tag_all">すべて</string>
+    <string name="logbook_tag_roof">屋根</string>
+    <string name="logbook_tag_stairs">階段</string>
+    <string name="logbook_tag_trim">造作</string>
+    <string name="logbook_tag_deck">デッキ</string>
+    <string name="logbook_tag_general">一般</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">計測器設定</string>
+    <string name="settings_foss_title">オフライン FOSS ストレージ</string>
+    <string name="settings_foss_subtitle">インターネット権限なし · 記録と校正値は端末内に保存。</string>
+    <string name="settings_foss_btn">オフラインプライバシー保証</string>
+    <string name="settings_account_title">アカウント &amp; クラウド同期</string>
+    <string name="settings_account_desc">無料のクラウドバックアップを有効にすると、機種変更時も現場ログと2点校正を引き継げます。基本機能は常にオフラインで動作します。</string>
+    <string name="settings_btn_sign_in_create">ログイン / アカウント作成</string>
+    <string name="settings_syncing">同期中…</string>
+    <string name="settings_btn_sync_now">今すぐ同期</string>
+    <string name="settings_btn_log_out">ログアウト</string>
+    <string name="settings_sync_ready">クラウド同期: 準備完了</string>
+    <string name="settings_sync_in_progress">クラウド同期: 同期中…</string>
+    <string name="settings_synced_at_format">%1$s に同期済み · %2$s</string>
+    <string name="settings_sub_pro_title">PlumbArc Pro</string>
+    <string name="settings_sub_free_title">PlumbArc 無料版</string>
+    <string name="settings_tier_badge_pro">PRO</string>
+    <string name="settings_tier_badge_free">FREE</string>
+    <string name="settings_sub_pro_desc">木工計算、階段/ADA 基準、AI、仕様書出力がすべて利用可能です。</string>
+    <string name="settings_sub_free_desc">複合留め切り、階段設計、PDF 出力を含む Free と Pro を比較できます。</string>
+    <string name="settings_btn_sub_details">サブスクリプションとプラン詳細</string>
+    <string name="settings_defaults_title">既定値とセンサー</string>
+    <string name="settings_cal_offset_format">校正オフセット — ロール: %1$.2f° · ピッチ: %2$.2f°</string>
+    <string name="settings_btn_reset_cal">校正を工場出荷値 0.0° に戻す</string>
+    <string name="settings_default_unit_label">既定の勾配単位</string>
+    <string name="settings_haptics_title">0°/45°/90° 触覚ディテント</string>
+    <string name="settings_haptics_subtitle">基準角度に一致したときに軽く振動</string>
+    <string name="settings_audio_title">角度ロック通知音</string>
+    <string name="settings_audio_subtitle">基準角ロック時にビープ音でお知らせ</string>
+    <string name="settings_sim_title">疑似傾斜ベンチ</string>
+    <string name="settings_sim_subtitle">プレビューとテスト用の手動角度スライダー</string>
+    <string name="settings_appearance_title">外観</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">システムの壁紙カラーをUI配色に反映</string>
+    <string name="settings_data_privacy_title">データとプライバシー</string>
+    <string name="settings_btn_backup_json">JSON バックアップ</string>
+    <string name="settings_btn_clear_cache">キャッシュ削除</string>
+    <string name="settings_about_title">アプリ情報とフィードバック</string>
+    <string name="settings_btn_rate">評価する</string>
+    <string name="settings_share_app_text">PlumbArc をチェック — 高精度水準器・屋根勾配・留め切り計算アプリ: https://github.com/maansinghsidhu/plumb-arc</string>
+    <string name="settings_share_app_chooser">PlumbArc を共有</string>
+    <string name="settings_btn_feedback">フィードバックを送る</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">ライセンス</string>
+    <string name="settings_dev_title">開発者 &amp; プレビュー</string>
+    <string name="settings_dev_preview_pro">Pro プランをプレビュー</string>
+    <string name="settings_dev_active_tier_format">現在のプラン: %1$s</string>
+
+    <!-- Settings Dialogs -->
+    <string name="dialog_logout_title">クラウド同期からログアウトしますか？</string>
+    <string name="dialog_logout_body">保存済みの角度ログ、校正値、設定はこの端末に安全に保持されます。再ログインするまでクラウド同期は一時停止します。</string>
+    <string name="dialog_delete_step1_title">クラウドアカウントを削除しますか？</string>
+    <string name="dialog_delete_step1_body">PlumbArc クラウドアカウントと同期済みクラウドバックアップが完全に削除されます。端末内のオフライン記録は消去されません。</string>
+    <string name="dialog_delete_step1_body_email">PlumbArc クラウドアカウント（%1$s）と同期済みクラウドバックアップが完全に削除されます。端末内のオフライン記録は消去されません。</string>
+    <string name="dialog_delete_step2_title">完全削除の確認</string>
+    <string name="dialog_delete_step2_body">この操作は取り消せません。クラウドバックアップと認証プロフィールは PlumbArc サーバーから完全に削除されます。</string>
+    <string name="dialog_delete_step2_confirm">完全に削除</string>
+    <string name="dialog_delete_step2_keep">アカウントを残す</string>
+    <string name="dialog_reauth_title">ログインの確認</string>
+    <string name="dialog_reauth_body">安全のため、クラウドバックアップとアカウントを削除する前に最近のログインを確認してください。</string>
+    <string name="dialog_reauth_password_label">現在のパスワード</string>
+    <string name="dialog_reauth_google_confirm">Google で確認して削除</string>
+    <string name="dialog_reauth_password_confirm">確認して削除</string>
+    <string name="dialog_clear_cache_title">エクスポートキャッシュを削除しますか？</string>
+    <string name="dialog_clear_cache_body">アプリキャッシュ内の一時的な PDF、PNG、JSON バックアップファイルを削除します。Room の角度ログブックには影響しません。</string>
+    <string name="password_hide_cd">パスワードを隠す</string>
+    <string name="password_show_cd">パスワードを表示</string>
+
+    <!-- Legal Documents -->
+    <string name="legal_privacy_title">プライバシーポリシー</string>
+    <string name="legal_terms_title">利用規約</string>
+    <string name="legal_licenses_title">オープンソース・フォントライセンス</string>
+    <string name="legal_privacy_h1">オフライン優先の計測器</string>
+    <string name="legal_privacy_b1">PlumbArc はすべての加速度センサー値、2点校正、留め切り/階段計算、および記録帳データを端末内でローカル処理します。</string>
+    <string name="legal_privacy_h2">広告ゼロ・トラッカーゼロ</string>
+    <string name="legal_privacy_b2">PlumbArc にはサードパーティの広告 SDK、分析トラッカー、行動プロファイリングが一切含まれていません。</string>
+    <string name="legal_privacy_h3_format">配信チャネル (%1$s)</string>
+    <string name="legal_privacy_b3_foss">FOSS 版はインターネット権限を一切要求せず、端末外へデータを送信しません。</string>
+    <string name="legal_privacy_b3_play" formatted="false">Google Play 版では、ログインとクラウドバックアップは100%任意です。Google またはメールでログインした場合、バックアップはユーザーID配下の隔離された PlumbArc Firebase 環境にのみ保存されます。</string>
+    <string name="legal_privacy_h4">アカウント削除</string>
+    <string name="legal_privacy_b4">いつでも「設定 -&gt; アカウントとクラウド同期 -&gt; アカウント削除」からローカル JSON の書き出しやクラウドデータの完全削除を行えます。</string>
+    <string name="legal_terms_h1">現場・工房向け参考ツール</string>
+    <string name="legal_terms_b1">PlumbArc は工房および現場での墨出し参考用に、デジタル水平・勾配・留め切り・階段・ADA スロープ計算を提供します。</string>
+    <string name="legal_terms_h2">実測と建築基準の確認</string>
+    <string name="legal_terms_b2">構造材の切断や本施工の前には、必ず物理的な基準水準器でセンサー校正を確認し、地域の建築基準（IRC/ADA等）を順守してください。</string>
+    <string name="legal_terms_h3">サブスクリプションとローカルプレビュー</string>
+    <string name="legal_terms_b3">基本の水準器、単位切替、2点校正、相対ゼロは無料です。Pro 機能は Google Play 課金または Pro プレビューで確認できます。</string>
+    <string name="legal_licenses_h1">PlumbArc ソースライセンス</string>
+    <string name="legal_licenses_b1">Apache License 2.0 に基づくオープンソースです。リポジトリ: github.com/maansinghsidhu/plumb-arc</string>
+    <string name="legal_licenses_h2">同梱フォント (SIL Open Font License 1.1)</string>
+    <string name="legal_licenses_b2">Chakra Petch、JetBrains Mono、IBM Plex Sans はローカルに同梱され、外部フォント通信を行いません。</string>
+    <string name="legal_licenses_h3">Android および Jetpack ライブラリ</string>
+    <string name="legal_licenses_b3">Apache 2.0 ライセンスの Jetpack Compose、Material 3、Room、DataStore、Glance、Navigation で構築されています。</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_foss">オフラインプライバシー</string>
+    <string name="auth_title_play">クラウドバックアップアカウント</string>
+    <string name="auth_foss_card_title" formatted="false">100% オフライン FOSS 版</string>
+    <string name="auth_foss_card_body">この F-Droid / GitHub ビルドはインターネット権限を要求せず、アカウントも不要です。設定のローカル JSON バックアップで記録を書き出せます。</string>
+    <string name="auth_btn_continue_offline">オフラインで続行</string>
+    <string name="auth_play_hero_title">任意のクラウドバックアップ</string>
+    <string name="auth_play_hero_subtitle" formatted="false">現場の角度ログと2点校正を端末間でバックアップできます。すべての水準器・鋸計算ツールは100%オフラインで動作します。</string>
+    <string name="auth_btn_continue_offline_later">オフラインで続行（今はしない）</string>
+    <string name="auth_btn_google">Google で続行</string>
+    <string name="auth_or_email">またはメールで</string>
+    <string name="auth_field_name">氏名（任意）</string>
+    <string name="auth_field_email">メールアドレス</string>
+    <string name="auth_btn_forgot_password">パスワードをお忘れですか？</string>
+    <string name="auth_btn_create_account">アカウント作成</string>
+    <string name="auth_btn_sign_in_email">メールでログイン</string>
+    <string name="auth_mode_sign_in">ログイン</string>
+    <string name="auth_field_password">パスワード</string>
+    <string name="auth_password_min_length">6文字以上</string>
+    <string name="auth_reset_title">パスワードの再設定</string>
+    <string name="auth_reset_body">アカウントのメールアドレスを入力すると、再設定用リンクを送信します。</string>
+    <string name="auth_reset_btn_send">再設定リンクを送信</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">PlumbArc プラン</string>
+    <string name="sub_badge_pro_active">PLUMBARC PRO 有効</string>
+    <string name="sub_badge_free">PLUMBARC 無料</string>
+    <string name="sub_hero_pro_title">全工房ツール解放済み</string>
+    <string name="sub_hero_free_title">PlumbArc Pro にアップグレード</string>
+    <string name="sub_hero_pro_desc">留め切り・回り縁計算、IRC/ADA 設計、AI トラブルシューター、PDF/PNG 仕様書出力。</string>
+    <string name="sub_hero_free_desc">複合留め切り計算、階段・ADA スロープ設計、仕様書出力を解除します。</string>
+    <string name="sub_comparison_title">Free と Pro の機能比較</string>
+    <string name="sub_comparison_columns">FREE · PRO</string>
+    <string name="sub_cd_included_free">無料版に含む</string>
+    <string name="sub_cd_pro_only">Pro 限定</string>
+    <string name="sub_cd_included_pro">Pro に含む</string>
+    <string name="sub_choose_plan">プランを選択</string>
+    <string name="sub_btn_switch_free">無料プランに戻す</string>
+    <string name="sub_btn_unlock_plan_format">Pro を解除 (%1$s)</string>
+    <string name="sub_btn_restore">購入を復元</string>
+    <string name="sub_btn_manage_play">Play で管理</string>
+    <string name="sub_dialog_preview_title">PlumbArc Pro を無料で試す</string>
+    <string name="sub_dialog_preview_foss">今すぐ Pro プレビューを有効にして、留め切り・階段・オフライン相談・仕様書出力をすべて無料でテストできます。</string>
+    <string name="sub_dialog_preview_play">%1$s プランの Play ストア決済は公開時に接続されます。今すぐ無料で Pro プレビューをお試しいただけます。</string>
+    <string name="sub_dialog_preview_confirm">Pro プレビューを有効化</string>
+    <string name="sub_dialog_preview_dismiss">今はしない</string>
+
+    <string name="plan_monthly_title">月額</string>
+    <string name="plan_monthly_price">$2.99 / 月</string>
+    <string name="plan_monthly_subtitle">柔軟な月単位アクセス</string>
+    <string name="plan_yearly_title">年額</string>
+    <string name="plan_yearly_price">$14.99 / 年</string>
+    <string name="plan_yearly_badge" formatted="false">58% お得</string>
+    <string name="plan_yearly_subtitle">現場のプロに最適</string>
+    <string name="plan_lifetime_title">買い切り</string>
+    <string name="plan_lifetime_price">$29.99 一回払い</string>
+    <string name="plan_lifetime_badge">一回払い</string>
+    <string name="plan_lifetime_subtitle">一度の支払いでずっと Pro</string>
+
+    <string name="plan_feat_levels">360° 丸型・水平・垂直水準器</string>
+    <string name="plan_feat_units" formatted="false">度、% 勾配、屋根勾配 (X:12)、mm/m</string>
+    <string name="plan_feat_calibration">2点校正、相対ゼロ、ディテント</string>
+    <string name="plan_feat_miter">複合留め切り・回り縁計算機</string>
+    <string name="plan_feat_stair_ramp">IRC 階段ささら桁 &amp; ADA スロープ設計</string>
+    <string name="plan_feat_ai">AI 木工トラブルシューター</string>
+    <string name="plan_feat_logbook">角度ログブック + PDF / PNG 仕様書出力</string>
+</resources>

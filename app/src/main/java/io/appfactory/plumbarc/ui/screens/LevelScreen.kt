@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -46,10 +47,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.domain.model.LevelMode
 import io.appfactory.plumbarc.domain.model.SlopeUnit
 import io.appfactory.plumbarc.ui.PlumbArcAction
@@ -65,6 +69,7 @@ fun LevelScreen(
     onNavigateToLogbook: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     var wasDetentLocked by rememberSaveable { mutableStateOf(false) }
     val toneGenerator = remember { runCatching { ToneGenerator(AudioManager.STREAM_NOTIFICATION, 60) }.getOrNull() }
@@ -117,11 +122,12 @@ fun LevelScreen(
             onAction = onAction,
             onQuickLog = {
                 if (uiState.isPro) {
+                    val modeLabel = context.getString(uiState.preferences.levelMode.shortLabelRes)
                     onAction(
                         PlumbArcAction.SaveCurrentReading(
-                            title = "${uiState.preferences.levelMode.shortLabel} Surface",
+                            title = context.getString(R.string.level_quick_log_title_format, modeLabel),
                             projectTag = "General",
-                            notes = "Captured from live spirit level",
+                            notes = context.getString(R.string.level_quick_log_notes),
                         ),
                     )
                 } else {
@@ -147,18 +153,20 @@ private fun LevelHeaderRow(uiState: PlumbArcUiState, onAction: (PlumbArcAction) 
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "PlumbArc",
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text =
-                if (uiState.preferences.calibration.isTwoPointCalibrated) {
-                    "2-Point Calibrated · Offline Instrument"
-                } else {
-                    "Factory Zero · Tap Calibrate for 2-Point"
-                },
+                stringResource(
+                    if (uiState.preferences.calibration.isTwoPointCalibrated) {
+                        R.string.level_status_calibrated
+                    } else {
+                        R.string.level_status_factory_zero
+                    },
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -168,7 +176,7 @@ private fun LevelHeaderRow(uiState: PlumbArcUiState, onAction: (PlumbArcAction) 
         FilterChip(
             selected = uiState.preferences.simulationModeEnabled,
             onClick = { onAction(PlumbArcAction.SetSimulationMode(!uiState.preferences.simulationModeEnabled)) },
-            label = { Text("Sim", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            label = { Text(stringResource(R.string.level_sim_chip), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             modifier = Modifier.testTag("btn_toggle_sim"),
         )
     }
@@ -186,15 +194,14 @@ private fun OnboardingQuickTipCard(onDismiss: () -> Unit) {
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Precision Bench Tip",
+                    text = stringResource(R.string.level_tip_title),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text =
-                    "Use 2-Point Calibrate (flip 180°) on any flat surface, and Tare to compare relative slopes.",
+                    text = stringResource(R.string.level_tip_body),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     maxLines = 3,
@@ -207,7 +214,7 @@ private fun OnboardingQuickTipCard(onDismiss: () -> Unit) {
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Dismiss tip",
+                    contentDescription = stringResource(R.string.level_tip_dismiss_cd),
                     tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
             }
@@ -233,7 +240,7 @@ private fun ModeSelectorRow(selectedMode: LevelMode, onSelect: (LevelMode) -> Un
             FilterChip(
                 selected = selectedMode == mode,
                 onClick = { onSelect(mode) },
-                label = { Text(mode.shortLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(mode.shortLabelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag(tag),
             )
         }
@@ -299,13 +306,13 @@ private fun ReadoutAndVialCard(uiState: PlumbArcUiState) {
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = String.format(Locale.US, "X Roll: %.1f°", reading.effectiveRollDeg),
+                    text = stringResource(R.string.level_x_roll_format, reading.effectiveRollDeg),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                 )
                 Text(
-                    text = String.format(Locale.US, "Y Pitch: %.1f°", reading.effectivePitchDeg),
+                    text = stringResource(R.string.level_y_pitch_format, reading.effectivePitchDeg),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -321,9 +328,10 @@ private fun DetentStatusColumn(uiState: PlumbArcUiState) {
     Column(horizontalAlignment = Alignment.End) {
         val badgeText =
             when {
-                reading.isHeld -> "HOLD"
-                reading.detent.isLocked -> "LOCK ${reading.detent.detentAngleDeg ?: 0}°"
-                else -> reading.unit.shortLabel.uppercase(Locale.US)
+                reading.isHeld -> stringResource(R.string.level_badge_hold)
+                reading.detent.isLocked ->
+                    stringResource(R.string.level_badge_lock_format, reading.detent.detentAngleDeg ?: 0)
+                else -> stringResource(reading.unit.shortLabelRes).uppercase(Locale.getDefault())
             }
         Surface(
             color =
@@ -350,7 +358,7 @@ private fun DetentStatusColumn(uiState: PlumbArcUiState) {
         }
         if (reading.isTareActive) {
             Text(
-                text = "TARE ACTIVE",
+                text = stringResource(R.string.level_tare_active),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
@@ -379,7 +387,7 @@ private fun UnitSwitcherRow(selectedUnit: SlopeUnit, onSelect: (SlopeUnit) -> Un
             FilterChip(
                 selected = selectedUnit == unit,
                 onClick = { onSelect(unit) },
-                label = { Text(unit.shortLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(unit.shortLabelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag(tag),
             )
         }
@@ -393,62 +401,113 @@ private fun InstrumentControlsRow(
     onQuickLog: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        HoldAndTareRow(
+            isHeld = uiState.reading.isHeld,
+            isTareActive = uiState.reading.isTareActive,
+            onToggleHold = { onAction(PlumbArcAction.ToggleHold) },
+            onToggleTare = { onAction(PlumbArcAction.ToggleTare) },
+        )
+        CalibrateAndLogRow(
+            calibrationStepPending = uiState.calibrationStepPending,
+            isPro = uiState.isPro,
+            onCalibrate = { onAction(PlumbArcAction.CaptureTwoPointCalibration) },
+            onQuickLog = onQuickLog,
+        )
+    }
+}
+
+@Composable
+private fun HoldAndTareRow(
+    isHeld: Boolean,
+    isTareActive: Boolean,
+    onToggleHold: () -> Unit,
+    onToggleTare: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilledTonalButton(
+            onClick = onToggleHold,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_hold"),
         ) {
-            FilledTonalButton(
-                onClick = { onAction(PlumbArcAction.ToggleHold) },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_hold"),
-            ) {
-                Icon(
-                    imageVector = if (uiState.reading.isHeld) Icons.Default.Lock else Icons.Default.LockOpen,
-                    contentDescription = null,
-                )
-                Text(
-                    text = if (uiState.reading.isHeld) " Held" else " Hold",
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            FilledTonalButton(
-                onClick = { onAction(PlumbArcAction.ToggleTare) },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_tare"),
-            ) {
-                Icon(imageVector = Icons.Default.ExposureZero, contentDescription = null)
-                Text(
-                    text = if (uiState.reading.isTareActive) " Clear Tare" else " Tare Zero",
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            Icon(
+                imageVector = if (isHeld) Icons.Default.Lock else Icons.Default.LockOpen,
+                contentDescription = null,
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = stringResource(if (isHeld) R.string.level_btn_held else R.string.level_btn_hold),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        FilledTonalButton(
+            onClick = onToggleTare,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_tare"),
         ) {
-            Button(
-                onClick = { onAction(PlumbArcAction.CaptureTwoPointCalibration) },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_calibrate"),
-            ) {
-                Icon(imageVector = Icons.Default.Tune, contentDescription = null)
-                Text(
-                    text = if (uiState.calibrationStepPending) " Flip 180° (2/2)" else " Calibrate",
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            OutlinedButton(
-                onClick = onQuickLog,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_quick_log"),
-            ) {
-                Icon(imageVector = Icons.Default.BookmarkAdd, contentDescription = null)
-                Text(
-                    text = if (uiState.isPro) " Log Angle" else " Log (Pro)",
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            Icon(imageVector = Icons.Default.ExposureZero, contentDescription = null)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text =
+                stringResource(
+                    if (isTareActive) {
+                        R.string.level_btn_clear_tare
+                    } else {
+                        R.string.level_btn_tare_zero
+                    },
+                ),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun CalibrateAndLogRow(
+    calibrationStepPending: Boolean,
+    isPro: Boolean,
+    onCalibrate: () -> Unit,
+    onQuickLog: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onCalibrate,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_calibrate"),
+        ) {
+            Icon(imageVector = Icons.Default.Tune, contentDescription = null)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text =
+                stringResource(
+                    if (calibrationStepPending) {
+                        R.string.level_btn_flip_180
+                    } else {
+                        R.string.level_btn_calibrate
+                    },
+                ),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedButton(
+            onClick = onQuickLog,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_quick_log"),
+        ) {
+            Icon(imageVector = Icons.Default.BookmarkAdd, contentDescription = null)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text =
+                stringResource(
+                    if (isPro) R.string.level_btn_log_angle else R.string.level_btn_log_pro,
+                ),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -467,7 +526,7 @@ private fun SimulationBenchCard(uiState: PlumbArcUiState, onAction: (PlumbArcAct
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "Simulated Tilt Bench (Deterministic)",
+                text = stringResource(R.string.level_sim_bench_title),
                 style = MaterialTheme.typography.titleSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -478,27 +537,27 @@ private fun SimulationBenchCard(uiState: PlumbArcUiState, onAction: (PlumbArcAct
             ) {
                 AssistChip(
                     onClick = { onAction(PlumbArcAction.SetSimulatedAngles(0.0, 0.0)) },
-                    label = { Text("0° Level") },
+                    label = { Text(stringResource(R.string.level_sim_preset_0)) },
                     modifier = Modifier.testTag("sim_preset_0"),
                 )
                 AssistChip(
                     onClick = { onAction(PlumbArcAction.SetSimulatedAngles(18.4, 0.0)) },
-                    label = { Text("4:12 Roof (18.4°)") },
+                    label = { Text(stringResource(R.string.level_sim_preset_roof)) },
                     modifier = Modifier.testTag("sim_preset_roof"),
                 )
                 AssistChip(
                     onClick = { onAction(PlumbArcAction.SetSimulatedAngles(45.0, 0.0)) },
-                    label = { Text("45° Miter") },
+                    label = { Text(stringResource(R.string.level_sim_preset_45)) },
                     modifier = Modifier.testTag("sim_preset_45"),
                 )
                 AssistChip(
                     onClick = { onAction(PlumbArcAction.SetSimulatedAngles(0.0, 90.0)) },
-                    label = { Text("90° Plumb") },
+                    label = { Text(stringResource(R.string.level_sim_preset_90)) },
                     modifier = Modifier.testTag("sim_preset_90"),
                 )
             }
             Text(
-                text = String.format(Locale.US, "Roll: %.1f°", roll),
+                text = stringResource(R.string.level_sim_roll_format, roll),
                 style = MaterialTheme.typography.labelMedium,
             )
             Slider(
@@ -508,7 +567,7 @@ private fun SimulationBenchCard(uiState: PlumbArcUiState, onAction: (PlumbArcAct
                 modifier = Modifier.testTag("sim_roll_slider"),
             )
             Text(
-                text = String.format(Locale.US, "Pitch: %.1f°", pitch),
+                text = stringResource(R.string.level_sim_pitch_format, pitch),
                 style = MaterialTheme.typography.labelMedium,
             )
             Slider(

@@ -3,8 +3,15 @@ package io.appfactory.plumbarc.ui.screens
 import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -15,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -22,17 +30,72 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.R
+import io.appfactory.plumbarc.platform.AppLocaleManager
 import io.appfactory.plumbarc.platform.AuthProviderType
 import io.appfactory.plumbarc.platform.DeleteAccountResult
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -40,22 +103,20 @@ fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit)
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Log Out of Cloud Sync?") },
+        title = { Text(stringResource(R.string.dialog_logout_title)) },
         text = {
             Text(
-                text =
-                "Your saved surface logs, calibration offset, and preferences remain safe on this device. " +
-                    "Cloud sync will pause until you sign back in.",
+                text = stringResource(R.string.dialog_logout_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
         confirmButton = {
             Button(onClick = onConfirmLogout, modifier = Modifier.testTag("btn_confirm_logout")) {
-                Text("Log Out")
+                Text(stringResource(R.string.settings_btn_log_out))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -66,13 +127,15 @@ fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onContinueT
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Delete Cloud Account?") },
+        title = { Text(stringResource(R.string.dialog_delete_step1_title)) },
         text = {
             Text(
                 text =
-                "This permanently deletes your PlumbArc cloud account" +
-                    (if (email.isNotBlank()) " ($email)" else "") +
-                    " and all synced cloud backups. Your offline on-device surface logs are not erased.",
+                if (email.isNotBlank()) {
+                    stringResource(R.string.dialog_delete_step1_body_email, email)
+                } else {
+                    stringResource(R.string.dialog_delete_step1_body)
+                },
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -82,11 +145,11 @@ fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onContinueT
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 modifier = Modifier.testTag("btn_delete_step_one_continue"),
             ) {
-                Text("Continue", color = MaterialTheme.colorScheme.onError)
+                Text(stringResource(R.string.action_continue), color = MaterialTheme.colorScheme.onError)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -97,12 +160,10 @@ fun DeleteAccountFinalConfirmDialog(isLoading: Boolean, onDismiss: () -> Unit, o
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Confirm Permanent Deletion") },
+        title = { Text(stringResource(R.string.dialog_delete_step2_title)) },
         text = {
             Text(
-                text =
-                "This action cannot be undone. Your cloud backups and authentication profile will be " +
-                    "permanently removed from PlumbArc servers.",
+                text = stringResource(R.string.dialog_delete_step2_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -113,11 +174,13 @@ fun DeleteAccountFinalConfirmDialog(isLoading: Boolean, onDismiss: () -> Unit, o
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 modifier = Modifier.testTag("btn_confirm_delete_account"),
             ) {
-                Text("Permanently Delete", color = MaterialTheme.colorScheme.onError)
+                Text(stringResource(R.string.dialog_delete_step2_confirm), color = MaterialTheme.colorScheme.onError)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !isLoading) { Text("Keep Account") }
+            TextButton(onClick = onDismiss, enabled = !isLoading) {
+                Text(stringResource(R.string.dialog_delete_step2_keep))
+            }
         },
     )
 }
@@ -140,20 +203,18 @@ fun DeleteAccountReauthDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Verify Your Sign-In") },
+        title = { Text(stringResource(R.string.dialog_reauth_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text =
-                    "For your security, please verify your recent sign-in before deleting your cloud " +
-                        "backups and account.",
+                    text = stringResource(R.string.dialog_reauth_body),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 if (!isGoogle) {
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Current Password") },
+                        label = { Text(stringResource(R.string.dialog_reauth_password_label)) },
                         singleLine = true,
                         visualTransformation =
                         if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
@@ -163,7 +224,10 @@ fun DeleteAccountReauthDialog(
                                 Icon(
                                     imageVector =
                                     if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                    contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                                    contentDescription =
+                                    stringResource(
+                                        if (passwordVisible) R.string.password_hide_cd else R.string.password_show_cd,
+                                    ),
                                 )
                             }
                         },
@@ -189,13 +253,22 @@ fun DeleteAccountReauthDialog(
                 modifier = Modifier.testTag("btn_reauth_confirm_delete"),
             ) {
                 Text(
-                    text = if (isGoogle) "Verify with Google & Delete" else "Verify & Delete",
+                    text =
+                    stringResource(
+                        if (isGoogle) {
+                            R.string.dialog_reauth_google_confirm
+                        } else {
+                            R.string.dialog_reauth_password_confirm
+                        },
+                    ),
                     color = MaterialTheme.colorScheme.onError,
                 )
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !isLoading) { Text("Cancel") }
+            TextButton(onClick = onDismiss, enabled = !isLoading) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }
@@ -206,21 +279,20 @@ fun ClearCacheConfirmDialog(onDismiss: () -> Unit, onConfirmClear: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Clear Export Cache?") },
+        title = { Text(stringResource(R.string.dialog_clear_cache_title)) },
         text = {
             Text(
-                text = "Removes temporary exported PDF, PNG, and JSON backup files from app cache. " +
-                    "Your Room surface logbook is not affected.",
+                text = stringResource(R.string.dialog_clear_cache_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
         confirmButton = {
             TextButton(onClick = onConfirmClear, modifier = Modifier.testTag("btn_confirm_clear_cache")) {
-                Text("Clear Cache")
+                Text(stringResource(R.string.settings_btn_clear_cache))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }

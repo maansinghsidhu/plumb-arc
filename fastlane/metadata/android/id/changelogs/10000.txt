@@ -1,0 +1,1 @@
+Rilis awal v1.0.0 PlumbArc. Dilengkapi waterpas terkalibrasi, inklinometer, kalkulator kemiringan atap, sudut gergaji miter, buku catatan permukaan, serta desain Material 3 bebas iklan dengan jaminan privasi FOSS.
