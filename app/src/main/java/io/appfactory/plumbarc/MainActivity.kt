@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.appfactory.plumbarc.domain.model.SlopeUnit
@@ -18,10 +19,14 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val EXTRA_ROUTE = "io.appfactory.plumbarc.EXTRA_ROUTE"
         const val EXTRA_UNIT = "io.appfactory.plumbarc.EXTRA_UNIT"
+        private const val KEY_LAUNCH_ROUTE = "state_launch_route"
+        private const val KEY_LAUNCH_UNIT = "state_launch_unit"
+        private const val KEY_NAV_EVENT_TOKEN = "state_nav_event_token"
     }
 
     private var launchRoute by mutableStateOf(PlumbArcDestination.LEVEL.route)
     private var launchUnit by mutableStateOf<SlopeUnit?>(null)
+    private var navEventToken by mutableLongStateOf(0L)
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
@@ -32,13 +37,28 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         if (savedInstanceState == null) {
             parseIntent(intent)
+        } else {
+            launchRoute = savedInstanceState.getString(KEY_LAUNCH_ROUTE) ?: PlumbArcDestination.LEVEL.route
+            launchUnit =
+                savedInstanceState.getString(KEY_LAUNCH_UNIT)?.let { unitName ->
+                    runCatching { SlopeUnit.valueOf(unitName) }.getOrNull()
+                }
+            navEventToken = savedInstanceState.getLong(KEY_NAV_EVENT_TOKEN, 0L)
         }
         setContent {
             AppRoot(
                 initialRoute = launchRoute,
                 initialUnit = launchUnit,
+                navEventToken = navEventToken,
             )
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_LAUNCH_ROUTE, launchRoute)
+        outState.putString(KEY_LAUNCH_UNIT, launchUnit?.name)
+        outState.putLong(KEY_NAV_EVENT_TOKEN, navEventToken)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -68,5 +88,6 @@ class MainActivity : ComponentActivity() {
                 "degrees" -> SlopeUnit.DEGREES
                 else -> null
             }
+        navEventToken += 1L
     }
 }

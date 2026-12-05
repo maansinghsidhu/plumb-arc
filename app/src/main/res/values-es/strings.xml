@@ -197,6 +197,10 @@
     <string name="settings_dev_title">Desarrollador y vista previa</string>
     <string name="settings_dev_preview_pro">Vista previa del nivel Pro</string>
     <string name="settings_dev_active_tier_format">Plan activo: %1$s</string>
+    <string name="settings_btn_privacy_web">Política de privacidad web</string>
+    <string name="settings_btn_delete_account_web">Guía web de eliminación de cuenta</string>
+    <string name="error_no_browser">No hay ningún navegador disponible para abrir este enlace.</string>
+    <string name="error_open_link_failed">No se puede abrir el enlace web en este momento.</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">¿Cerrar sesión en la nube?</string>

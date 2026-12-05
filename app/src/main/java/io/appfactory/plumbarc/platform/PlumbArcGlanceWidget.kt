@@ -15,6 +15,7 @@ import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
@@ -104,7 +105,7 @@ private fun GlanceWidgetBody(
         GlanceModifier
             .fillMaxSize()
             .background(Color(0xFF101316))
-            .padding(14.dp),
+            .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -116,7 +117,7 @@ private fun GlanceWidgetBody(
                 fontWeight = FontWeight.Bold,
             ),
         )
-        Spacer(modifier = GlanceModifier.height(4.dp))
+        Spacer(modifier = GlanceModifier.height(2.dp))
         Text(
             text = "$angleText  ($pitchRef)",
             style =
@@ -130,37 +131,50 @@ private fun GlanceWidgetBody(
             text = labelText,
             style = TextStyle(color = ColorProvider(Color(0xFFA6B3C0)), fontSize = 12.sp),
         )
-        Spacer(modifier = GlanceModifier.height(10.dp))
-        Row(modifier = GlanceModifier.fillMaxWidth()) {
-            Text(
-                text = openLevelText,
-                style =
-                TextStyle(
-                    color = ColorProvider(Color(0xFF132200)),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
+        Spacer(modifier = GlanceModifier.height(6.dp))
+        Row(
+            modifier = GlanceModifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
                 modifier =
                 GlanceModifier
+                    .height(48.dp)
                     .background(Color(0xFF84CC16))
-                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .padding(horizontal = 14.dp)
                     .clickable(actionStartActivity(levelIntent)),
-            )
+            ) {
+                Text(
+                    text = openLevelText,
+                    style =
+                    TextStyle(
+                        color = ColorProvider(Color(0xFF132200)),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
+                )
+            }
             Spacer(modifier = GlanceModifier.width(8.dp))
-            Text(
-                text = miterCalcText,
-                style =
-                TextStyle(
-                    color = ColorProvider(Color(0xFFA5F3FC)),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
+            Box(
+                contentAlignment = Alignment.Center,
                 modifier =
                 GlanceModifier
+                    .height(48.dp)
                     .background(Color(0xFF063B47))
-                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .padding(horizontal = 14.dp)
                     .clickable(actionStartActivity(miterIntent)),
-            )
+            ) {
+                Text(
+                    text = miterCalcText,
+                    style =
+                    TextStyle(
+                        color = ColorProvider(Color(0xFFA5F3FC)),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
+                )
+            }
         }
     }
 }

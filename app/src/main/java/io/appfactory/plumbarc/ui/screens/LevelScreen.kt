@@ -3,6 +3,7 @@ package io.appfactory.plumbarc.ui.screens
 import android.media.AudioManager
 import android.media.ToneGenerator
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -48,11 +49,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.domain.model.LevelMode
 import io.appfactory.plumbarc.domain.model.SlopeUnit
@@ -247,6 +250,7 @@ private fun ModeSelectorRow(selectedMode: LevelMode, onSelect: (LevelMode) -> Un
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReadoutAndVialCard(uiState: PlumbArcUiState) {
     val reading = uiState.reading
@@ -259,36 +263,13 @@ private fun ReadoutAndVialCard(uiState: PlumbArcUiState) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = reading.formattedPrimary,
-                    style = NumericReadoutStyle,
-                    color =
-                    if (reading.detent.isLocked) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier =
-                    Modifier
-                        .weight(1f)
-                        .padding(end = 8.dp)
-                        .testTag("primary_angle_readout"),
-                )
-                DetentStatusColumn(uiState = uiState)
-            }
+            PrimaryReadoutHeader(uiState = uiState)
 
             Text(
                 text = reading.secondarySummary,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth().testTag("secondary_slope_summary"),
             )
@@ -301,21 +282,24 @@ private fun ReadoutAndVialCard(uiState: PlumbArcUiState) {
                 isHeld = reading.isHeld,
             )
 
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
                     text = stringResource(R.string.level_x_roll_format, reading.effectiveRollDeg),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
+                    modifier = Modifier.padding(end = 8.dp).testTag("level_x_roll_text"),
                 )
                 Text(
                     text = stringResource(R.string.level_y_pitch_format, reading.effectivePitchDeg),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
+                    modifier = Modifier.testTag("level_y_pitch_text"),
                 )
             }
         }
@@ -323,9 +307,71 @@ private fun ReadoutAndVialCard(uiState: PlumbArcUiState) {
 }
 
 @Composable
-private fun DetentStatusColumn(uiState: PlumbArcUiState) {
+private fun PrimaryReadoutHeader(uiState: PlumbArcUiState) {
     val reading = uiState.reading
-    Column(horizontalAlignment = Alignment.End) {
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val availableWidthDp = maxWidth.value
+        val compactBadgeInline = fontScale < 1.35f && availableWidthDp >= 220f
+        val readoutAreaDp = if (compactBadgeInline) (availableWidthDp - 124f).coerceAtLeast(120f) else availableWidthDp
+        val charCount = reading.formattedPrimary.length.coerceAtLeast(4)
+        val maxVisualDp = readoutAreaDp / (charCount * 0.64f)
+        val targetVisualDp = (42f * fontScale).coerceAtMost(maxVisualDp)
+        val responsiveFontSize = (targetVisualDp / fontScale).coerceIn(18f, 42f).sp
+        val readoutStyle =
+            NumericReadoutStyle.copy(
+                fontSize = responsiveFontSize,
+                lineHeight = (responsiveFontSize.value * 1.1f).sp,
+            )
+        val readoutColor =
+            if (reading.detent.isLocked) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            }
+
+        if (compactBadgeInline) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = reading.formattedPrimary,
+                    style = readoutStyle,
+                    color = readoutColor,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp).testTag("primary_angle_readout"),
+                )
+                DetentStatusColumn(uiState = uiState)
+            }
+        } else {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                DetentStatusColumn(
+                    uiState = uiState,
+                    modifier = Modifier.align(Alignment.End),
+                )
+                Text(
+                    text = reading.formattedPrimary,
+                    style = readoutStyle,
+                    color = readoutColor,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.fillMaxWidth().testTag("primary_angle_readout"),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DetentStatusColumn(uiState: PlumbArcUiState, modifier: Modifier = Modifier) {
+    val reading = uiState.reading
+    Column(modifier = modifier, horizontalAlignment = Alignment.End) {
         val badgeText =
             when {
                 reading.isHeld -> stringResource(R.string.level_badge_hold)

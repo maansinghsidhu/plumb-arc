@@ -197,6 +197,10 @@
     <string name="settings_dev_title">Desenvolvedor e prévia</string>
     <string name="settings_dev_preview_pro">Prévia do plano Pro</string>
     <string name="settings_dev_active_tier_format">Plano ativo: %1$s</string>
+    <string name="settings_btn_privacy_web">Política de Privacidade Online</string>
+    <string name="settings_btn_delete_account_web">Guia online de exclusão de conta</string>
+    <string name="error_no_browser">Nenhum navegador disponível para abrir este link.</string>
+    <string name="error_open_link_failed">Não foi possível abrir o link da web agora.</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">Sair da sincronização na nuvem?</string>

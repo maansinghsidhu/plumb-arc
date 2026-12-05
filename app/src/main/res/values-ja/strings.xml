@@ -197,6 +197,10 @@
     <string name="settings_dev_title">開発者 &amp; プレビュー</string>
     <string name="settings_dev_preview_pro">Pro プランをプレビュー</string>
     <string name="settings_dev_active_tier_format">現在のプラン: %1$s</string>
+    <string name="settings_btn_privacy_web">Web プライバシーポリシー</string>
+    <string name="settings_btn_delete_account_web">Web アカウント削除ガイド</string>
+    <string name="error_no_browser">このリンクを開くブラウザアプリがありません。</string>
+    <string name="error_open_link_failed">現在 Web リンクを開けません。</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">クラウド同期からログアウトしますか？</string>

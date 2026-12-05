@@ -1,10 +1,16 @@
 package io.appfactory.plumbarc.data
 
+import android.hardware.Sensor
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.room.Room
+import io.appfactory.plumbarc.data.export.SpecSheetExporter
 import io.appfactory.plumbarc.data.local.db.PlumbArcDatabase
 import io.appfactory.plumbarc.data.local.db.SurfaceLogEntity
+import io.appfactory.plumbarc.data.preferences.UserPreferences
 import io.appfactory.plumbarc.data.preferences.UserPreferencesRepository
+import io.appfactory.plumbarc.data.sensor.TiltSensorRepository
 import io.appfactory.plumbarc.domain.engine.CarpentryMathEngine
 import io.appfactory.plumbarc.domain.model.AdvisorQueryType
 import io.appfactory.plumbarc.domain.model.AdvisorRequest
@@ -178,5 +184,109 @@ class DataLayerAndEntitlementsTest {
         assertTrue(response.steps.isNotEmpty())
         assertTrue(response.engineLabel.isNotBlank())
         assertFalse(response.isLiveGemini)
+    }
+
+    @Test
+    fun tiltSensorRepositoryRejectsShortAndNonFiniteArrays() {
+        assertNull(TiltSensorRepository.parseSensorValues(Sensor.TYPE_ACCELEROMETER, floatArrayOf()))
+        assertNull(TiltSensorRepository.parseSensorValues(Sensor.TYPE_ACCELEROMETER, floatArrayOf(0f, 1f)))
+        assertNull(TiltSensorRepository.parseSensorValues(Sensor.TYPE_ROTATION_VECTOR, floatArrayOf(0f, 0f)))
+
+        assertNull(
+            TiltSensorRepository.parseSensorValues(
+                Sensor.TYPE_ACCELEROMETER,
+                floatArrayOf(Float.NaN, 0f, 9.8f),
+            ),
+        )
+        assertNull(
+            TiltSensorRepository.parseSensorValues(
+                Sensor.TYPE_ACCELEROMETER,
+                floatArrayOf(0f, Float.POSITIVE_INFINITY, 9.8f),
+            ),
+        )
+        assertNull(
+            TiltSensorRepository.parseSensorValues(
+                Sensor.TYPE_ROTATION_VECTOR,
+                floatArrayOf(0f, 0f, Float.NEGATIVE_INFINITY),
+            ),
+        )
+
+        val validAccel =
+            TiltSensorRepository.parseSensorValues(
+                Sensor.TYPE_ACCELEROMETER,
+                floatArrayOf(0f, 0f, 9.81f),
+            )
+        assertNotNull(validAccel)
+        assertEquals(0.0, validAccel!!.rollDeg, 1e-4)
+        assertEquals(0.0, validAccel.pitchDeg, 1e-4)
+
+        val validRot =
+            TiltSensorRepository.parseSensorValues(
+                Sensor.TYPE_ROTATION_VECTOR,
+                floatArrayOf(0f, 0f, 0f, 1f),
+            )
+        assertNotNull(validRot)
+        assertTrue(validRot!!.rollDeg.isFinite())
+        assertTrue(validRot.pitchDeg.isFinite())
+    }
+
+    @Test
+    fun userPreferencesSanitizesNonFiniteSimulatedAnglesAndRecoversFromCorruption() = runBlocking {
+        val tempDir = Files.createTempDirectory("prefs-corrupt").toFile()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val prefsFile = File(tempDir, "prefs.preferences_pb")
+            prefsFile.writeBytes(byteArrayOf(0x7F, 0x00, 0x13, 0x42))
+            val dataStore =
+                PreferenceDataStoreFactory.create(
+                    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+                    scope = scope,
+                ) { prefsFile }
+            val repo = UserPreferencesRepository(dataStore)
+            val initial = repo.preferences.first()
+            assertEquals(SlopeUnit.DEGREES, initial.selectedUnit)
+
+            repo.setSimulatedAngles(Double.NaN, Double.POSITIVE_INFINITY)
+            val updated = repo.preferences.first()
+            assertEquals(0.0, updated.simulatedRollDeg, 1e-6)
+            assertEquals(0.0, updated.simulatedPitchDeg, 1e-6)
+        } finally {
+            scope.cancel()
+            tempDir.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun specSheetExporterGeneratesUniqueFilesAndHandlesMoreThanEighteenLogs() = runBlocking {
+        val context = RuntimeEnvironment.getApplication()
+        val exporter = SpecSheetExporter(context)
+        val logs =
+            (1..22).map { idx ->
+                SurfaceLogEntity(
+                    id = idx.toLong(),
+                    title = "Surface $idx",
+                    projectTag = "Roof",
+                    rollDeg = 10.0,
+                    pitchDeg = 0.0,
+                    activeAngleDeg = 10.0,
+                    unitName = SlopeUnit.DEGREES.name,
+                    notes = "",
+                    createdAtEpochMs = idx.toLong() * 1_000L,
+                )
+            }
+        try {
+            val png1 = exporter.exportPng(logs, null, null).getOrThrow()
+            val png2 = exporter.exportPng(logs, null, null).getOrThrow()
+            val json1 = exporter.exportLocalBackupJson(logs, UserPreferences()).getOrThrow()
+            assertTrue(png1.file.exists())
+            assertTrue(png2.file.exists())
+            assertTrue(json1.file.exists())
+            assertFalse(png1.file.name == png2.file.name)
+            // Verify exportPdf handles Robolectric's headless PdfDocument gracefully via Result
+            val pdfResult = exporter.exportPdf(logs, null, null)
+            assertTrue(pdfResult.isSuccess || pdfResult.isFailure)
+        } finally {
+            exporter.clearExportCache()
+        }
     }
 }

@@ -1,8 +1,11 @@
 package io.appfactory.plumbarc.ui
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.plumbarc.AppContainer
 import io.appfactory.plumbarc.data.export.SpecSheetExporter
 import io.appfactory.plumbarc.data.local.db.SurfaceLogDao
@@ -16,7 +19,12 @@ import io.appfactory.plumbarc.domain.model.AdvisorQueryType
 import io.appfactory.plumbarc.domain.model.AdvisorRequest
 import io.appfactory.plumbarc.domain.model.CalibrationOffset
 import io.appfactory.plumbarc.domain.model.LevelReading
+import io.appfactory.plumbarc.domain.model.MiterInput
+import io.appfactory.plumbarc.domain.model.MiterMode
+import io.appfactory.plumbarc.domain.model.RampInput
 import io.appfactory.plumbarc.domain.model.RelativeTare
+import io.appfactory.plumbarc.domain.model.StairInput
+import io.appfactory.plumbarc.domain.model.StairRampMode
 import io.appfactory.plumbarc.domain.model.TiltSample
 import io.appfactory.plumbarc.domain.model.TiltSource
 import io.appfactory.plumbarc.platform.AccountAuthRepository
@@ -28,13 +36,21 @@ import io.appfactory.plumbarc.platform.CloudSyncState
 import io.appfactory.plumbarc.platform.DistributionInfo
 import io.appfactory.plumbarc.platform.EntitlementRepository
 import io.appfactory.plumbarc.platform.EntitlementSource
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 data class PlumbArcDependencies(
     val preferencesRepository: UserPreferencesRepository,
@@ -49,7 +65,10 @@ data class PlumbArcDependencies(
 
 private enum class ExportKind { PDF, PNG, JSON_BACKUP }
 
-class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
+class PlumbArcViewModel(
+    private val deps: PlumbArcDependencies,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : ViewModel() {
     private val preferencesRepository = deps.preferencesRepository
     private val entitlementRepository = deps.entitlementRepository
     private val accountAuthRepository = deps.accountAuthRepository
@@ -61,7 +80,8 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
 
     private val localState =
         MutableStateFlow(
-            PlumbArcUiState(
+            restoreInitialUiState(
+                savedStateHandle = savedStateHandle,
                 hasHardwareSensor = tiltSensorRepository.hasHardwareSensor,
                 isBillingLive = entitlementRepository.isBillingLive,
                 supportsCloudAccount = accountAuthRepository.supportsCloudAccount,
@@ -69,9 +89,25 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
             ),
         )
     private val latestSample = MutableStateFlow(TiltSample())
-    private val tareState = MutableStateFlow(RelativeTare())
-    private val heldReading = MutableStateFlow<LevelReading?>(null)
+    private val tareState = MutableStateFlow(restoreTareState(savedStateHandle))
+    private val heldReading = MutableStateFlow(restoreHeldReading(savedStateHandle))
     private var calibrationStepASample: TiltSample? = null
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val hardwareSampleFlow: Flow<TiltSample> =
+        combine(
+            preferencesRepository.preferences.map { it.simulationModeEnabled }.distinctUntilChanged(),
+            heldReading.map { it != null }.distinctUntilChanged(),
+        ) { simEnabled, isHeld ->
+            simEnabled || isHeld
+        }.distinctUntilChanged()
+            .flatMapLatest { paused ->
+                if (paused) {
+                    flowOf(latestSample.value)
+                } else {
+                    tiltSensorRepository.observeHardwareTilt()
+                }
+            }
 
     private val accountDelegate =
         PlumbArcAccountDelegate(
@@ -86,7 +122,7 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
     val uiState: StateFlow<PlumbArcUiState> =
         combine(
             preferencesRepository.preferences,
-            tiltSensorRepository.observeHardwareTilt(),
+            hardwareSampleFlow,
             entitlementRepository.tier,
             entitlementRepository.source,
             accountAuthRepository.accountState,
@@ -147,11 +183,16 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue =
-            PlumbArcUiState(
-                hasHardwareSensor = tiltSensorRepository.hasHardwareSensor,
-                isBillingLive = entitlementRepository.isBillingLive,
-                supportsCloudAccount = accountAuthRepository.supportsCloudAccount,
-                isFirebaseConfigured = accountAuthRepository.isFirebaseConfigured,
+            localState.value.copy(
+                reading =
+                heldReading.value?.copy(isHeld = true, isTareActive = tareState.value.isActive)
+                    ?: SlopeMathEngine.buildReading(
+                        sample = latestSample.value,
+                        mode = localState.value.preferences.levelMode,
+                        unit = localState.value.preferences.selectedUnit,
+                        calibration = localState.value.preferences.calibration,
+                        tare = tareState.value,
+                    ),
             ),
         )
 
@@ -196,6 +237,7 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
             is PlumbArcAction.SetDynamicColor,
             is PlumbArcAction.SetPreviewTier,
             PlumbArcAction.RefreshEntitlements,
+            is PlumbArcAction.ShowStatusMessage,
             PlumbArcAction.ClearStatusMessage,
             -> handleSettingsAction(action)
 
@@ -220,10 +262,18 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
             is PlumbArcAction.SelectMode -> viewModelScope.launch { preferencesRepository.setLevelMode(action.mode) }
             is PlumbArcAction.SelectUnit -> {
                 heldReading.value = null
+                persistHeldReading(savedStateHandle, null)
                 viewModelScope.launch { preferencesRepository.setSelectedUnit(action.unit) }
             }
             PlumbArcAction.ToggleHold -> {
-                heldReading.value = if (heldReading.value == null) uiState.value.reading.copy(isHeld = true) else null
+                val nextHeld =
+                    if (heldReading.value == null) {
+                        uiState.value.reading.copy(isHeld = true, isTareActive = tareState.value.isActive)
+                    } else {
+                        null
+                    }
+                heldReading.value = nextHeld
+                persistHeldReading(savedStateHandle, nextHeld)
             }
             PlumbArcAction.ToggleTare -> toggleTare()
             PlumbArcAction.CaptureTwoPointCalibration -> handleTwoPointCalibration()
@@ -245,16 +295,20 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
     private fun toggleTare() {
         val current = tareState.value
         if (current.isActive) {
-            tareState.value = RelativeTare(isActive = false)
+            val cleared = RelativeTare(isActive = false)
+            tareState.value = cleared
+            persistTareState(savedStateHandle, cleared)
             postStatus("Relative zero cleared.")
         } else {
             val reading = uiState.value.reading
-            tareState.value =
+            val locked =
                 RelativeTare(
                     rollZeroDeg = reading.calibratedRollDeg,
                     pitchZeroDeg = reading.calibratedPitchDeg,
                     isActive = true,
                 )
+            tareState.value = locked
+            persistTareState(savedStateHandle, locked)
             postStatus("Relative zero (Tare) locked at ${reading.formattedPrimary}.")
         }
     }
@@ -277,42 +331,59 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
 
     private fun handleCarpentryAction(action: PlumbArcAction) {
         when (action) {
-            is PlumbArcAction.SetMiterMode ->
+            is PlumbArcAction.SetMiterMode -> {
+                savedStateHandle[KEY_MITER_MODE] = action.mode.name
                 localState.update {
                     val updated = it.miterInput.copy(mode = action.mode)
                     it.copy(miterInput = updated, miterResult = CarpentryMathEngine.calculateMiter(updated))
                 }
-            is PlumbArcAction.UpdateWallCorner ->
+            }
+            is PlumbArcAction.UpdateWallCorner -> {
+                savedStateHandle[KEY_MITER_CORNER] = action.deg
                 localState.update {
                     val updated = it.miterInput.copy(wallCornerDeg = action.deg)
                     it.copy(miterInput = updated, miterResult = CarpentryMathEngine.calculateMiter(updated))
                 }
-            is PlumbArcAction.UpdateSpringAngle ->
+            }
+            is PlumbArcAction.UpdateSpringAngle -> {
+                savedStateHandle[KEY_MITER_SPRING] = action.deg
                 localState.update {
                     val updated = it.miterInput.copy(springAngleDeg = action.deg)
                     it.copy(miterInput = updated, miterResult = CarpentryMathEngine.calculateMiter(updated))
                 }
-            is PlumbArcAction.SetStairRampMode -> localState.update { it.copy(stairRampMode = action.mode) }
-            is PlumbArcAction.UpdateStairRise ->
+            }
+            is PlumbArcAction.SetStairRampMode -> {
+                savedStateHandle[KEY_STAIR_RAMP_MODE] = action.mode.name
+                localState.update { it.copy(stairRampMode = action.mode) }
+            }
+            is PlumbArcAction.UpdateStairRise -> {
+                savedStateHandle[KEY_STAIR_RISE] = action.inches
                 localState.update {
                     val updated = it.stairInput.copy(totalRiseIn = action.inches)
                     it.copy(stairInput = updated, stairResult = CarpentryMathEngine.calculateStairStringer(updated))
                 }
-            is PlumbArcAction.UpdateStairTread ->
+            }
+            is PlumbArcAction.UpdateStairTread -> {
+                savedStateHandle[KEY_STAIR_TREAD] = action.inches
                 localState.update {
                     val updated = it.stairInput.copy(desiredTreadRunIn = action.inches)
                     it.copy(stairInput = updated, stairResult = CarpentryMathEngine.calculateStairStringer(updated))
                 }
-            is PlumbArcAction.UpdateRampRise ->
+            }
+            is PlumbArcAction.UpdateRampRise -> {
+                savedStateHandle[KEY_RAMP_RISE] = action.inches
                 localState.update {
                     val updated = it.rampInput.copy(totalRiseIn = action.inches)
                     it.copy(rampInput = updated, rampResult = CarpentryMathEngine.calculateAdaRamp(updated))
                 }
-            is PlumbArcAction.UpdateRampRatio ->
+            }
+            is PlumbArcAction.UpdateRampRatio -> {
+                savedStateHandle[KEY_RAMP_RATIO] = action.ratio
                 localState.update {
                     val updated = it.rampInput.copy(targetRatioRunPerRise = action.ratio)
                     it.copy(rampInput = updated, rampResult = CarpentryMathEngine.calculateAdaRamp(updated))
                 }
+            }
             is PlumbArcAction.UpdateAdvisorQuestion -> localState.update { it.copy(advisorQuestion = action.text) }
             is PlumbArcAction.RunAiAdvisor -> runAdvisor(action.queryType)
             else -> Unit
@@ -365,7 +436,10 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
                     postStatus("Measurement removed.")
                 }
             }
-            is PlumbArcAction.SelectLogTag -> localState.update { it.copy(selectedLogTag = action.tag) }
+            is PlumbArcAction.SelectLogTag -> {
+                savedStateHandle[KEY_SELECTED_LOG_TAG] = action.tag
+                localState.update { it.copy(selectedLogTag = action.tag) }
+            }
             PlumbArcAction.ExportPdf -> runExport(ExportKind.PDF)
             PlumbArcAction.ExportPng -> runExport(ExportKind.PNG)
             PlumbArcAction.ExportLocalBackup -> runExport(ExportKind.JSON_BACKUP)
@@ -428,6 +502,7 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
                         },
                     )
                 }
+            is PlumbArcAction.ShowStatusMessage -> postStatus(action.message)
             PlumbArcAction.ClearStatusMessage -> localState.update { it.copy(statusMessage = null) }
             else -> Unit
         }
@@ -438,20 +513,118 @@ class PlumbArcViewModel(private val deps: PlumbArcDependencies) : ViewModel() {
     }
 
     companion object {
+        internal const val KEY_TARE_ROLL = "tare_roll_zero"
+        internal const val KEY_TARE_PITCH = "tare_pitch_zero"
+        internal const val KEY_TARE_ACTIVE = "tare_is_active"
+        internal const val KEY_HELD_READING = "held_reading_json"
+        internal const val KEY_MITER_CORNER = "miter_wall_corner"
+        internal const val KEY_MITER_SPRING = "miter_spring_angle"
+        internal const val KEY_MITER_MODE = "miter_mode"
+        internal const val KEY_STAIR_RAMP_MODE = "stair_ramp_mode"
+        internal const val KEY_STAIR_RISE = "stair_total_rise"
+        internal const val KEY_STAIR_TREAD = "stair_tread_run"
+        internal const val KEY_STAIR_MAX_RISER = "stair_max_riser"
+        internal const val KEY_RAMP_RISE = "ramp_total_rise"
+        internal const val KEY_RAMP_RATIO = "ramp_ratio"
+        internal const val KEY_SELECTED_LOG_TAG = "selected_log_tag"
+
         fun factory(container: AppContainer): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            private fun createDependencies() = PlumbArcDependencies(
+                preferencesRepository = container.preferencesRepository,
+                entitlementRepository = container.entitlementRepository,
+                accountAuthRepository = container.accountAuthRepository,
+                cloudSyncRepository = container.cloudSyncRepository,
+                aiAdvisorRepository = container.aiAdvisorRepository,
+                surfaceLogDao = container.surfaceLogDao,
+                tiltSensorRepository = container.tiltSensorRepository,
+                specSheetExporter = container.specSheetExporter,
+            )
+
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = PlumbArcViewModel(
-                PlumbArcDependencies(
-                    preferencesRepository = container.preferencesRepository,
-                    entitlementRepository = container.entitlementRepository,
-                    accountAuthRepository = container.accountAuthRepository,
-                    cloudSyncRepository = container.cloudSyncRepository,
-                    aiAdvisorRepository = container.aiAdvisorRepository,
-                    surfaceLogDao = container.surfaceLogDao,
-                    tiltSensorRepository = container.tiltSensorRepository,
-                    specSheetExporter = container.specSheetExporter,
-                ),
+                deps = createDependencies(),
+                savedStateHandle = SavedStateHandle(),
+            ) as T
+
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T = PlumbArcViewModel(
+                deps = createDependencies(),
+                savedStateHandle = extras.createSavedStateHandle(),
             ) as T
         }
     }
+}
+
+private fun restoreInitialUiState(
+    savedStateHandle: SavedStateHandle,
+    hasHardwareSensor: Boolean,
+    isBillingLive: Boolean,
+    supportsCloudAccount: Boolean,
+    isFirebaseConfigured: Boolean,
+): PlumbArcUiState {
+    val miterInput =
+        MiterInput(
+            wallCornerDeg = savedStateHandle[PlumbArcViewModel.KEY_MITER_CORNER] ?: 90.0,
+            springAngleDeg = savedStateHandle[PlumbArcViewModel.KEY_MITER_SPRING] ?: 38.0,
+            mode =
+            runCatching {
+                MiterMode.valueOf(
+                    savedStateHandle[PlumbArcViewModel.KEY_MITER_MODE] ?: MiterMode.COMPOUND_CROWN.name,
+                )
+            }.getOrDefault(MiterMode.COMPOUND_CROWN),
+        )
+    val stairRampMode =
+        runCatching {
+            StairRampMode.valueOf(
+                savedStateHandle[PlumbArcViewModel.KEY_STAIR_RAMP_MODE] ?: StairRampMode.STAIR_STRINGER.name,
+            )
+        }.getOrDefault(StairRampMode.STAIR_STRINGER)
+    val stairInput =
+        StairInput(
+            totalRiseIn = savedStateHandle[PlumbArcViewModel.KEY_STAIR_RISE] ?: 108.0,
+            desiredTreadRunIn = savedStateHandle[PlumbArcViewModel.KEY_STAIR_TREAD] ?: 10.5,
+            maxRiserIn = savedStateHandle[PlumbArcViewModel.KEY_STAIR_MAX_RISER] ?: 7.75,
+        )
+    val rampInput =
+        RampInput(
+            totalRiseIn = savedStateHandle[PlumbArcViewModel.KEY_RAMP_RISE] ?: 24.0,
+            targetRatioRunPerRise = savedStateHandle[PlumbArcViewModel.KEY_RAMP_RATIO] ?: 12.0,
+        )
+    val selectedTag = savedStateHandle[PlumbArcViewModel.KEY_SELECTED_LOG_TAG] ?: "All"
+
+    return PlumbArcUiState(
+        hasHardwareSensor = hasHardwareSensor,
+        isBillingLive = isBillingLive,
+        supportsCloudAccount = supportsCloudAccount,
+        isFirebaseConfigured = isFirebaseConfigured,
+        miterInput = miterInput,
+        miterResult = CarpentryMathEngine.calculateMiter(miterInput),
+        stairRampMode = stairRampMode,
+        stairInput = stairInput,
+        stairResult = CarpentryMathEngine.calculateStairStringer(stairInput),
+        rampInput = rampInput,
+        rampResult = CarpentryMathEngine.calculateAdaRamp(rampInput),
+        selectedLogTag = selectedTag,
+    )
+}
+
+private fun restoreTareState(savedStateHandle: SavedStateHandle): RelativeTare = RelativeTare(
+    rollZeroDeg = savedStateHandle[PlumbArcViewModel.KEY_TARE_ROLL] ?: 0.0,
+    pitchZeroDeg = savedStateHandle[PlumbArcViewModel.KEY_TARE_PITCH] ?: 0.0,
+    isActive = savedStateHandle[PlumbArcViewModel.KEY_TARE_ACTIVE] ?: false,
+)
+
+private fun restoreHeldReading(savedStateHandle: SavedStateHandle): LevelReading? {
+    val raw = savedStateHandle.get<String>(PlumbArcViewModel.KEY_HELD_READING)
+    return raw?.let { encoded -> runCatching { Json.decodeFromString<LevelReading>(encoded) }.getOrNull() }
+}
+
+private fun persistTareState(savedStateHandle: SavedStateHandle, tare: RelativeTare) {
+    savedStateHandle[PlumbArcViewModel.KEY_TARE_ROLL] = tare.rollZeroDeg
+    savedStateHandle[PlumbArcViewModel.KEY_TARE_PITCH] = tare.pitchZeroDeg
+    savedStateHandle[PlumbArcViewModel.KEY_TARE_ACTIVE] = tare.isActive
+}
+
+private fun persistHeldReading(savedStateHandle: SavedStateHandle, reading: LevelReading?) {
+    savedStateHandle[PlumbArcViewModel.KEY_HELD_READING] = reading?.let { Json.encodeToString(it) }
 }

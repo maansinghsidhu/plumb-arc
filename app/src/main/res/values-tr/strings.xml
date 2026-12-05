@@ -197,6 +197,10 @@
     <string name="settings_dev_title">Geliştirici ve Önizleme</string>
     <string name="settings_dev_preview_pro">Pro Katmanı Önizle</string>
     <string name="settings_dev_active_tier_format">Etkin katman: %1$s</string>
+    <string name="settings_btn_privacy_web">Çevrimiçi Gizlilik Politikası</string>
+    <string name="settings_btn_delete_account_web">Web Hesap Silme Rehberi</string>
+    <string name="error_no_browser">Bu bağlantıyı açabilecek bir tarayıcı uygulaması bulunamadı.</string>
+    <string name="error_open_link_failed">Web bağlantısı şu anda açılamıyor.</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">Bulut Senkronizasyondan Çıkılsın mı?</string>

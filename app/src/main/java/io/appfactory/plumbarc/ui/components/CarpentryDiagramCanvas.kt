@@ -21,7 +21,6 @@ import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.domain.model.MiterResult
 import io.appfactory.plumbarc.domain.model.RampResult
 import io.appfactory.plumbarc.domain.model.StairResult
-import io.appfactory.plumbarc.ui.theme.LocalPlumbArcColors
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -31,10 +30,14 @@ import kotlin.math.sin
  */
 @Composable
 fun MiterCutDiagramCanvas(result: MiterResult, modifier: Modifier = Modifier) {
-    val extras = LocalPlumbArcColors.current
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+    val tertiaryColor = MaterialTheme.colorScheme.tertiary
     val surface = MaterialTheme.colorScheme.surfaceVariant
     val onSurface = MaterialTheme.colorScheme.onSurfaceVariant
 
+    val safeMiterDeg = if (result.miterAngleDeg.isFinite()) result.miterAngleDeg.coerceIn(0.0, 75.0) else 0.0
+    val safeBevelDeg = if (result.bevelAngleDeg.isFinite()) result.bevelAngleDeg.coerceIn(0.0, 60.0) else 0.0
     val diagramDescription = stringResource(R.string.carpentry_miter_diagram_cd_format, result.sawTableSettingLabel)
 
     Canvas(
@@ -62,7 +65,7 @@ fun MiterCutDiagramCanvas(result: MiterResult, modifier: Modifier = Modifier) {
 
         // Protractor semicircle
         drawArc(
-            color = extras.etchedBrass.copy(alpha = 0.65f),
+            color = tertiaryColor,
             startAngle = 180f,
             sweepAngle = 180f,
             useCenter = false,
@@ -73,7 +76,7 @@ fun MiterCutDiagramCanvas(result: MiterResult, modifier: Modifier = Modifier) {
 
         // 0° perpendicular reference dashed line
         drawLine(
-            color = onSurface.copy(alpha = 0.45f),
+            color = onSurface.copy(alpha = 0.72f),
             start = Offset(cx, fenceY),
             end = Offset(cx, fenceY - radius * 1.05f),
             strokeWidth = 2f,
@@ -81,14 +84,14 @@ fun MiterCutDiagramCanvas(result: MiterResult, modifier: Modifier = Modifier) {
         )
 
         // Miter blade kerf line
-        val miterRad = (90.0 - result.miterAngleDeg) * PI / 180.0
+        val miterRad = (90.0 - safeMiterDeg) * PI / 180.0
         val bladeEnd =
             Offset(
                 cx + (cos(miterRad) * radius * 1.08f).toFloat(),
                 fenceY - (sin(miterRad) * radius * 1.08f).toFloat(),
             )
         drawLine(
-            color = extras.detentGlow,
+            color = primaryColor,
             start = Offset(cx, fenceY),
             end = bladeEnd,
             strokeWidth = 6f,
@@ -96,22 +99,22 @@ fun MiterCutDiagramCanvas(result: MiterResult, modifier: Modifier = Modifier) {
 
         // Miter sweep arc
         drawArc(
-            color = extras.detentGlow.copy(alpha = 0.35f),
+            color = primaryColor.copy(alpha = 0.25f),
             startAngle = -90f,
-            sweepAngle = result.miterAngleDeg.toFloat(),
+            sweepAngle = safeMiterDeg.toFloat(),
             useCenter = true,
             topLeft = Offset(cx - radius * 0.55f, fenceY - radius * 0.55f),
             size = Size(radius * 1.1f, radius * 1.1f),
         )
 
         // Bevel indicator bar on left side if compound crown
-        if (result.bevelAngleDeg > 0.1) {
+        if (safeBevelDeg > 0.1) {
             val bx = size.width * 0.16f
             val by = fenceY
             val bevelLen = radius * 0.72f
-            val bevelRad = (90.0 - result.bevelAngleDeg) * PI / 180.0
+            val bevelRad = (90.0 - safeBevelDeg) * PI / 180.0
             drawLine(
-                color = extras.plumbLaser,
+                color = secondaryColor,
                 start = Offset(bx, by),
                 end = Offset(bx + (cos(bevelRad) * bevelLen).toFloat(), by - (sin(bevelRad) * bevelLen).toFloat()),
                 strokeWidth = 5f,
@@ -125,7 +128,9 @@ fun MiterCutDiagramCanvas(result: MiterResult, modifier: Modifier = Modifier) {
  */
 @Composable
 fun StairRampDiagramCanvas(stairResult: StairResult?, rampResult: RampResult?, modifier: Modifier = Modifier) {
-    val extras = LocalPlumbArcColors.current
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+    val tertiaryColor = MaterialTheme.colorScheme.tertiary
     val surface = MaterialTheme.colorScheme.surfaceVariant
     val errorColor = MaterialTheme.colorScheme.error
     val onSurface = MaterialTheme.colorScheme.onSurfaceVariant
@@ -159,7 +164,7 @@ fun StairRampDiagramCanvas(stairResult: StairResult?, rampResult: RampResult?, m
             val stepsToDraw = stairResult.riserCount.coerceIn(2, 10)
             val stepW = (right - left) / stepsToDraw
             val stepH = (bottom - top) / stepsToDraw
-            val accent: Color = if (stairResult.isIrcCompliant) extras.detentGlow else errorColor
+            val accent: Color = if (stairResult.isIrcCompliant) primaryColor else errorColor
             val path =
                 Path().apply {
                     moveTo(left, bottom)
@@ -173,15 +178,16 @@ fun StairRampDiagramCanvas(stairResult: StairResult?, rampResult: RampResult?, m
             drawPath(path = path, color = accent, style = Stroke(width = 5f))
             // Stringer hypotenuse throat line
             drawLine(
-                color = extras.plumbLaser,
+                color = secondaryColor,
                 start = Offset(left + stepW * 0.45f, bottom),
                 end = Offset(right, top + stepH * 0.45f),
                 strokeWidth = 3f,
                 pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f)),
             )
         } else if (rampResult != null) {
-            val accent: Color = if (rampResult.isAdaCompliant) extras.detentGlow else errorColor
-            val riseFraction = (rampResult.slopePercent / 14.0).toFloat().coerceIn(0.18f, 0.92f)
+            val accent: Color = if (rampResult.isAdaCompliant) primaryColor else errorColor
+            val safeSlope = if (rampResult.slopePercent.isFinite()) rampResult.slopePercent else 0.0
+            val riseFraction = (safeSlope / 14.0).toFloat().coerceIn(0.18f, 0.92f)
             val rampTopY = bottom - (bottom - top) * riseFraction
             val rampPath =
                 Path().apply {
@@ -193,7 +199,7 @@ fun StairRampDiagramCanvas(stairResult: StairResult?, rampResult: RampResult?, m
             drawPath(path = rampPath, color = accent.copy(alpha = 0.22f))
             drawLine(color = accent, start = Offset(left, bottom), end = Offset(right, rampTopY), strokeWidth = 6f)
             drawLine(
-                color = extras.etchedBrass,
+                color = tertiaryColor,
                 start = Offset(right, rampTopY),
                 end = Offset(right, bottom),
                 strokeWidth = 3f,

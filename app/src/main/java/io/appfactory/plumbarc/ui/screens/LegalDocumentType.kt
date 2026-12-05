@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -12,8 +13,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.platform.DistributionInfo
@@ -34,11 +40,14 @@ enum class LegalDocumentType(val title: String) {
             }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun LegalDocumentDialog(type: LegalDocumentType, onDismiss: () -> Unit) {
+fun LegalDocumentDialog(type: LegalDocumentType, onDismiss: () -> Unit, onShowStatus: (String) -> Unit = {}) {
+    val context = LocalContext.current
     val paragraphs = legalParagraphs(type)
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(text = stringResource(type.titleRes), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
@@ -56,9 +65,22 @@ fun LegalDocumentDialog(type: LegalDocumentType, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.action_close))
             }
+        },
+        dismissButton =
+        if (type == LegalDocumentType.PRIVACY_POLICY) {
+            {
+                TextButton(
+                    onClick = { openExternalUrl(context, STUDIO_HUB_PRIVACY_URL, onShowStatus) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_dialog_privacy_web"),
+                ) {
+                    Text(stringResource(R.string.settings_btn_privacy_web))
+                }
+            }
+        } else {
+            null
         },
     )
 }

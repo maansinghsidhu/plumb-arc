@@ -197,6 +197,10 @@
     <string name="settings_dev_title">Developer &amp; Preview</string>
     <string name="settings_dev_preview_pro">Preview Pro Tier</string>
     <string name="settings_dev_active_tier_format">Active tier: %1$s</string>
+    <string name="settings_btn_privacy_web">Studio Hub Privacy Policy</string>
+    <string name="settings_btn_delete_account_web">Web Account Deletion Guide</string>
+    <string name="error_no_browser">No browser app available to open this link.</string>
+    <string name="error_open_link_failed">Unable to open web link right now.</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">Log Out of Cloud Sync?</string>

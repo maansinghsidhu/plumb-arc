@@ -28,9 +28,11 @@ object CarpentryMathEngine {
     private const val ADA_MAX_RUN_RISE_IN = 30.0
     private const val ADA_HANDRAIL_RISE_IN = 6.0
 
+    private fun Double.finiteOr(fallback: Double): Double = if (isFinite()) this else fallback
+
     fun calculateMiter(input: MiterInput): MiterResult {
-        val corner = input.wallCornerDeg.coerceIn(20.0, 178.0)
-        val spring = input.springAngleDeg.coerceIn(15.0, 65.0)
+        val corner = input.wallCornerDeg.finiteOr(90.0).coerceIn(20.0, 178.0)
+        val spring = input.springAngleDeg.finiteOr(38.0).coerceIn(15.0, 65.0)
         val halfCornerRad = (corner / 2.0) * PI / 180.0
         val springRad = spring * PI / 180.0
 
@@ -40,7 +42,7 @@ object CarpentryMathEngine {
         val summary: String
 
         if (input.mode == MiterMode.SIMPLE_MITER) {
-            miterDeg = (90.0 - corner / 2.0).coerceIn(0.0, 75.0)
+            miterDeg = (90.0 - corner / 2.0).finiteOr(45.0).coerceIn(0.0, 75.0)
             bevelDeg = 0.0
             tableLabel = String.format(Locale.US, "Saw Miter %.1f° · Bevel 0.0°", miterDeg)
             summary =
@@ -53,10 +55,10 @@ object CarpentryMathEngine {
                 )
         } else {
             val miterRad = atan(sin(springRad) / tan(halfCornerRad))
-            val bevelArg = (cos(springRad) * cos(halfCornerRad)).coerceIn(-1.0, 1.0)
+            val bevelArg = (cos(springRad) * cos(halfCornerRad)).finiteOr(0.0).coerceIn(-1.0, 1.0)
             val bevelRad = asin(bevelArg)
-            miterDeg = (miterRad * 180.0 / PI).coerceIn(0.0, 75.0)
-            bevelDeg = (bevelRad * 180.0 / PI).coerceIn(0.0, 60.0)
+            miterDeg = (miterRad * 180.0 / PI).finiteOr(0.0).coerceIn(0.0, 75.0)
+            bevelDeg = (bevelRad * 180.0 / PI).finiteOr(0.0).coerceIn(0.0, 60.0)
             tableLabel = String.format(Locale.US, "Flat Cut: Miter %.1f° · Bevel %.1f°", miterDeg, bevelDeg)
             summary =
                 String.format(
@@ -75,16 +77,16 @@ object CarpentryMathEngine {
             mode = input.mode,
             miterAngleDeg = miterDeg,
             bevelAngleDeg = bevelDeg,
-            complementAngleDeg = (90.0 - miterDeg).coerceIn(0.0, 90.0),
+            complementAngleDeg = (90.0 - miterDeg).finiteOr(45.0).coerceIn(0.0, 90.0),
             sawTableSettingLabel = tableLabel,
             summary = summary,
         )
     }
 
     fun calculateStairStringer(input: StairInput): StairResult {
-        val totalRise = input.totalRiseIn.coerceIn(12.0, 360.0)
-        val maxRiser = input.maxRiserIn.coerceIn(5.0, 9.0)
-        val treadRun = input.desiredTreadRunIn.coerceIn(7.0, 18.0)
+        val totalRise = input.totalRiseIn.finiteOr(108.0).coerceIn(12.0, 360.0)
+        val maxRiser = input.maxRiserIn.finiteOr(7.75).coerceIn(5.0, 9.0)
+        val treadRun = input.desiredTreadRunIn.finiteOr(10.5).coerceIn(7.0, 18.0)
 
         val riserCount = max(2, ceil(totalRise / maxRiser).toInt())
         val actualRiser = totalRise / riserCount
@@ -140,8 +142,8 @@ object CarpentryMathEngine {
     }
 
     fun calculateAdaRamp(input: RampInput): RampResult {
-        val rise = input.totalRiseIn.coerceIn(1.0, 240.0)
-        val ratio = input.targetRatioRunPerRise.coerceIn(4.0, 24.0)
+        val rise = input.totalRiseIn.finiteOr(24.0).coerceIn(1.0, 240.0)
+        val ratio = input.targetRatioRunPerRise.finiteOr(12.0).coerceIn(4.0, 24.0)
         val totalRun = rise * ratio
         val rampLength = hypot(rise, totalRun)
         val slopePercent = (100.0 / ratio)

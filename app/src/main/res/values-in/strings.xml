@@ -197,6 +197,10 @@
     <string name="settings_dev_title">Pengembang &amp; Pratinjau</string>
     <string name="settings_dev_preview_pro">Pratinjau Tingkat Pro</string>
     <string name="settings_dev_active_tier_format">Tingkat aktif: %1$s</string>
+    <string name="settings_btn_privacy_web">Kebijakan Privasi Web</string>
+    <string name="settings_btn_delete_account_web">Panduan Penghapusan Akun Web</string>
+    <string name="error_no_browser">Tidak ada aplikasi browser untuk membuka tautan ini.</string>
+    <string name="error_open_link_failed">Tidak dapat membuka tautan web saat ini.</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">Keluar dari Sinkronisasi Cloud?</string>

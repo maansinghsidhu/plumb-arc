@@ -197,6 +197,10 @@
     <string name="settings_dev_title">开发者与预览</string>
     <string name="settings_dev_preview_pro">预览 Pro 方案</string>
     <string name="settings_dev_active_tier_format">当前方案: %1$s</string>
+    <string name="settings_btn_privacy_web">在线隐私政策</string>
+    <string name="settings_btn_delete_account_web">网页账号删除指南</string>
+    <string name="error_no_browser">没有可用于打开此链接的浏览器应用。</string>
+    <string name="error_open_link_failed">暂时无法打开网页链接。</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">退出云端同步？</string>

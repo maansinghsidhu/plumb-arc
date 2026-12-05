@@ -161,5 +161,7 @@ sealed interface PlumbArcAction {
 
     data object DismissDeleteAccountReauth : PlumbArcAction
 
+    data class ShowStatusMessage(val message: String) : PlumbArcAction
+
     data object ClearStatusMessage : PlumbArcAction
 }

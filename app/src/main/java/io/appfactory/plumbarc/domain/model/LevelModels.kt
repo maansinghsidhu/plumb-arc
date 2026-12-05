@@ -2,6 +2,7 @@ package io.appfactory.plumbarc.domain.model
 
 import androidx.annotation.StringRes
 import io.appfactory.plumbarc.R
+import kotlinx.serialization.Serializable
 
 enum class LevelMode(val label: String, val shortLabel: String) {
     BULLSEYE("360° Bullseye", "Bullseye"),
@@ -75,12 +76,14 @@ data class CalibrationOffset(
 
 data class RelativeTare(val rollZeroDeg: Double = 0.0, val pitchZeroDeg: Double = 0.0, val isActive: Boolean = false)
 
+@Serializable
 data class DetentState(
     val isLocked: Boolean = false,
     val detentAngleDeg: Int? = null,
     val deltaFromDetentDeg: Double = 0.0,
 )
 
+@Serializable
 data class LevelReading(
     val rawRollDeg: Double = 0.0,
     val rawPitchDeg: Double = 0.0,

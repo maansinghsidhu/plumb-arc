@@ -23,6 +23,8 @@ import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
+import java.util.UUID
+import java.util.concurrent.atomic.AtomicLong
 
 data class SpecSheetExportResult(val file: File, val mimeType: String, val summary: String)
 
@@ -41,6 +43,19 @@ private data class LocalBackupEnvelope(
  * built-in PdfDocument and Bitmap Canvas — zero external dependencies, 100% offline.
  */
 class SpecSheetExporter(private val context: Context) {
+    private val exportCounter = AtomicLong(0L)
+
+    companion object {
+        private const val MAX_DISPLAYED_LOGS = 18
+    }
+
+    private fun uniqueExportFile(exportDir: File, prefix: String, extension: String): File {
+        val stamp = System.currentTimeMillis()
+        val seq = exportCounter.incrementAndGet()
+        val suffix = UUID.randomUUID().toString().take(8)
+        return File(exportDir, "$prefix-$stamp-$seq-$suffix.$extension")
+    }
+
     suspend fun exportPdf(
         logs: List<SurfaceLogEntity>,
         miter: MiterResult?,
@@ -48,14 +63,17 @@ class SpecSheetExporter(private val context: Context) {
     ): Result<SpecSheetExportResult> = withContext(Dispatchers.IO) {
         runCatching {
             val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
-            val outFile = File(exportDir, "plumbarc-spec-sheet-${System.currentTimeMillis()}.pdf")
+            val outFile = uniqueExportFile(exportDir, "plumbarc-spec-sheet", "pdf")
             val document = PdfDocument()
-            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-            val page = document.startPage(pageInfo)
-            drawSpecSheet(page.canvas, 595f, logs, miter, stair)
-            document.finishPage(page)
-            FileOutputStream(outFile).use { document.writeTo(it) }
-            document.close()
+            try {
+                val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+                val page = document.startPage(pageInfo)
+                drawSpecSheet(page.canvas, 595f, logs, miter, stair)
+                document.finishPage(page)
+                FileOutputStream(outFile).use { document.writeTo(it) }
+            } finally {
+                runCatching { document.close() }
+            }
             SpecSheetExportResult(
                 file = outFile,
                 mimeType = "application/pdf",
@@ -71,15 +89,20 @@ class SpecSheetExporter(private val context: Context) {
     ): Result<SpecSheetExportResult> = withContext(Dispatchers.IO) {
         runCatching {
             val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
-            val outFile = File(exportDir, "plumbarc-spec-sheet-${System.currentTimeMillis()}.png")
+            val outFile = uniqueExportFile(exportDir, "plumbarc-spec-sheet", "png")
             val bitmap = Bitmap.createBitmap(1080, 1520, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(bitmap)
-            canvas.scale(1080f / 595f, 1520f / 842f)
-            drawSpecSheet(canvas, 595f, logs, miter, stair)
-            FileOutputStream(outFile).use { stream ->
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+            try {
+                val canvas = Canvas(bitmap)
+                canvas.scale(1080f / 595f, 1520f / 842f)
+                drawSpecSheet(canvas, 595f, logs, miter, stair)
+                FileOutputStream(outFile).use { stream ->
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                }
+            } finally {
+                if (!bitmap.isRecycled) {
+                    bitmap.recycle()
+                }
             }
-            bitmap.recycle()
             SpecSheetExportResult(
                 file = outFile,
                 mimeType = "image/png",
@@ -94,7 +117,7 @@ class SpecSheetExporter(private val context: Context) {
     ): Result<SpecSheetExportResult> = withContext(Dispatchers.IO) {
         runCatching {
             val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
-            val outFile = File(exportDir, "plumbarc-backup-${System.currentTimeMillis()}.json")
+            val outFile = uniqueExportFile(exportDir, "plumbarc-backup", "json")
             val json = Json { prettyPrint = true }
             val envelope =
                 LocalBackupEnvelope(
@@ -257,7 +280,7 @@ class SpecSheetExporter(private val context: Context) {
         if (logs.isEmpty()) {
             canvas.drawText("No surface angles logged yet.", 28f, y, bodyPaint)
         } else {
-            logs.take(18).forEach { item ->
+            logs.take(MAX_DISPLAYED_LOGS).forEach { item ->
                 val unit = runCatching { SlopeUnit.valueOf(item.unitName) }.getOrDefault(SlopeUnit.DEGREES)
                 val formatted = SlopeMathEngine.formatReading(item.activeAngleDeg, unit)
                 val line = "[${item.projectTag}] ${item.title} — $formatted (Roll ${
@@ -265,6 +288,15 @@ class SpecSheetExporter(private val context: Context) {
                 }, Pitch ${String.format(Locale.US, "%.1f°", item.pitchDeg)})"
                 canvas.drawText(line.take(78), 28f, y, bodyPaint)
                 y += 18f
+            }
+            if (logs.size > MAX_DISPLAYED_LOGS) {
+                val omitted = logs.size - MAX_DISPLAYED_LOGS
+                canvas.drawText(
+                    "... and $omitted more logged surface(s). Export JSON backup for full logbook.",
+                    28f,
+                    y + 4f,
+                    bodyPaint,
+                )
             }
         }
     }

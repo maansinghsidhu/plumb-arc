@@ -197,6 +197,10 @@
     <string name="settings_dev_title">المطور والمعاينة</string>
     <string name="settings_dev_preview_pro">معاينة باقة Pro</string>
     <string name="settings_dev_active_tier_format">الباقة النشطة: %1$s</string>
+    <string name="settings_btn_privacy_web">سياسة الخصوصية على الويب</string>
+    <string name="settings_btn_delete_account_web">دليل حذف الحساب على الويب</string>
+    <string name="error_no_browser">لا يوجد تطبيق متصفح متاح لفتح هذا الرابط.</string>
+    <string name="error_open_link_failed">تعذر فتح رابط الويب حاليًا.</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">تسجيل الخروج من المزامنة السحابية؟</string>

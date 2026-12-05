@@ -197,6 +197,10 @@
     <string name="settings_dev_title">Entwickler &amp; Vorschau</string>
     <string name="settings_dev_preview_pro">Pro-Stufe testen</string>
     <string name="settings_dev_active_tier_format">Aktiver Tarif: %1$s</string>
+    <string name="settings_btn_privacy_web">Online-Datenschutzerklärung</string>
+    <string name="settings_btn_delete_account_web">Online-Anleitung zur Kontolöschung</string>
+    <string name="error_no_browser">Kein Browser zum Öffnen dieses Links verfügbar.</string>
+    <string name="error_open_link_failed">Weblink kann derzeit nicht geöffnet werden.</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">Aus Cloud-Sync abmelden?</string>

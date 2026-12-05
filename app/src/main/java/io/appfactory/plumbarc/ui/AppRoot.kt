@@ -23,7 +23,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -61,6 +64,7 @@ fun AppRoot(
     modifier: Modifier = Modifier,
     initialRoute: String = PlumbArcDestination.LEVEL.route,
     initialUnit: SlopeUnit? = null,
+    navEventToken: Long = 0L,
     viewModel: PlumbArcViewModel =
         viewModel(
             factory = PlumbArcViewModel.factory(AppContainer.getInstance(LocalContext.current)),
@@ -70,16 +74,10 @@ fun AppRoot(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
+    var handledNavToken by rememberSaveable { mutableLongStateOf(-1L) }
 
-    AppRootEffects(
-        context = context,
-        initialRoute = initialRoute,
-        initialUnit = initialUnit,
-        uiState = uiState,
-        navController = navController,
-        snackbarHostState = snackbarHostState,
-        onAction = viewModel::onAction,
-    )
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val isGraphReady = backStackEntry != null
 
     val darkTheme =
         when (uiState.preferences.themeMode) {
@@ -94,7 +92,6 @@ fun AppRoot(
         darkTheme = darkTheme,
         dynamicColor = uiState.preferences.dynamicColorEnabled,
     ) {
-        val backStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = backStackEntry?.destination?.route ?: PlumbArcDestination.LEVEL.route
         val showBottomBar =
             currentRoute != PlumbArcRoutes.AUTH && currentRoute != PlumbArcRoutes.SUBSCRIPTION
@@ -122,6 +119,20 @@ fun AppRoot(
             )
         }
     }
+
+    AppRootEffects(
+        context = context,
+        initialRoute = initialRoute,
+        initialUnit = initialUnit,
+        navEventToken = navEventToken,
+        handledNavToken = handledNavToken,
+        isGraphReady = isGraphReady,
+        onNavTokenHandled = { handledNavToken = it },
+        uiState = uiState,
+        navController = navController,
+        snackbarHostState = snackbarHostState,
+        onAction = viewModel::onAction,
+    )
 }
 
 @Composable
@@ -129,19 +140,29 @@ private fun AppRootEffects(
     context: Context,
     initialRoute: String,
     initialUnit: SlopeUnit?,
+    navEventToken: Long,
+    handledNavToken: Long,
+    isGraphReady: Boolean,
+    onNavTokenHandled: (Long) -> Unit,
     uiState: PlumbArcUiState,
     navController: NavHostController,
     snackbarHostState: SnackbarHostState,
     onAction: (PlumbArcAction) -> Unit,
 ) {
-    LaunchedEffect(initialUnit) {
-        if (initialUnit != null) {
-            onAction(PlumbArcAction.SelectUnit(initialUnit))
-        }
-    }
-    LaunchedEffect(initialRoute) {
-        if (initialRoute != PlumbArcDestination.LEVEL.route) {
-            navController.navigate(initialRoute) { launchSingleTop = true }
+    LaunchedEffect(navEventToken, initialRoute, initialUnit, isGraphReady) {
+        if (isGraphReady && navEventToken != handledNavToken) {
+            onNavTokenHandled(navEventToken)
+            if (initialUnit != null) {
+                onAction(PlumbArcAction.SelectUnit(initialUnit))
+            }
+            val currentRoute = navController.currentDestination?.route
+            if (currentRoute != initialRoute) {
+                navController.navigate(initialRoute) {
+                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            }
         }
     }
     LaunchedEffect(uiState.statusMessage, uiState.latestExportResult) {

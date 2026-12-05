@@ -197,6 +197,10 @@
     <string name="settings_dev_title">개발자 및 미리보기</string>
     <string name="settings_dev_preview_pro">Pro 등급 미리보기</string>
     <string name="settings_dev_active_tier_format">활성 등급: %1$s</string>
+    <string name="settings_btn_privacy_web">웹 개인정보 처리방침</string>
+    <string name="settings_btn_delete_account_web">웹 계정 삭제 안내</string>
+    <string name="error_no_browser">이 링크를 열 수 있는 브라우저 앱이 없습니다.</string>
+    <string name="error_open_link_failed">지금은 웹 링크를 열 수 없습니다.</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">클라우드 동기화에서 로그아웃할까요?</string>

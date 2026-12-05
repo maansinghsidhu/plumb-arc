@@ -197,6 +197,10 @@
     <string name="settings_dev_title">Développeur et aperçu</string>
     <string name="settings_dev_preview_pro">Aperçu du niveau Pro</string>
     <string name="settings_dev_active_tier_format">Niveau actif : %1$s</string>
+    <string name="settings_btn_privacy_web">Politique de confidentialité en ligne</string>
+    <string name="settings_btn_delete_account_web">Guide de suppression de compte en ligne</string>
+    <string name="error_no_browser">Aucun navigateur disponible pour ouvrir ce lien.</string>
+    <string name="error_open_link_failed">Impossible d\'ouvrir le lien web pour le moment.</string>
 
     <!-- Settings Dialogs -->
     <string name="dialog_logout_title">Se déconnecter du cloud ?</string>

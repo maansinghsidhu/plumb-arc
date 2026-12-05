@@ -125,4 +125,49 @@ class CarpentryMathEngineTest {
             assertFalse(response.isLiveGemini)
         }
     }
+
+    @Test
+    fun carpentryCalculatorsSanitizeNanAndInfiniteInputs() {
+        val nonFiniteValues = listOf(Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY)
+
+        for (bad in nonFiniteValues) {
+            for (mode in MiterMode.entries) {
+                val miter =
+                    CarpentryMathEngine.calculateMiter(
+                        MiterInput(wallCornerDeg = bad, springAngleDeg = bad, mode = mode),
+                    )
+                assertTrue(miter.wallCornerDeg.isFinite())
+                assertTrue(miter.springAngleDeg.isFinite())
+                assertTrue(miter.miterAngleDeg.isFinite())
+                assertTrue(miter.bevelAngleDeg.isFinite())
+                assertTrue(miter.complementAngleDeg.isFinite())
+                assertFalse(miter.sawTableSettingLabel.contains("NaN"))
+                assertFalse(miter.summary.contains("NaN"))
+            }
+
+            val stair =
+                CarpentryMathEngine.calculateStairStringer(
+                    StairInput(totalRiseIn = bad, desiredTreadRunIn = bad, maxRiserIn = bad),
+                )
+            assertTrue(stair.actualRiserIn.isFinite())
+            assertTrue(stair.treadRunIn.isFinite())
+            assertTrue(stair.totalRunIn.isFinite())
+            assertTrue(stair.stringerLengthIn.isFinite())
+            assertTrue(stair.pitchDeg.isFinite())
+            assertTrue(stair.heelCutDeg.isFinite())
+            assertTrue(stair.plumbCutDeg.isFinite())
+            assertTrue(stair.comfortIndex.isFinite())
+
+            val ramp =
+                CarpentryMathEngine.calculateAdaRamp(
+                    RampInput(totalRiseIn = bad, targetRatioRunPerRise = bad),
+                )
+            assertTrue(ramp.totalRiseIn.isFinite())
+            assertTrue(ramp.slopeRatio.isFinite())
+            assertTrue(ramp.slopePercent.isFinite())
+            assertTrue(ramp.slopeDeg.isFinite())
+            assertTrue(ramp.totalRunIn.isFinite())
+            assertTrue(ramp.rampLengthIn.isFinite())
+        }
+    }
 }

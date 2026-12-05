@@ -24,7 +24,11 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
         private const val COLLECTION_PREFS = "preferences"
         private const val DOC_BACKUP = "plumbarc-snapshot"
         private const val DOC_PREFS = "instrument-settings"
+        internal const val FIRESTORE_BATCH_LIMIT = 500
+        internal const val MAX_BACKUP_JSON_BYTES = 900_000
     }
+
+    internal data class BoundedPayload(val payloadJson: String, val includedCount: Int, val totalCount: Int)
 
     private val json = Json { encodeDefaults = true }
     private val _syncState = MutableStateFlow(CloudSyncState(isSupported = true))
@@ -33,6 +37,66 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
     private fun isolatedFirestore(): FirebaseFirestore {
         val app = FirebaseApp.getInstance()
         return FirebaseFirestore.getInstance(app, BuildConfig.FIRESTORE_DATABASE_ID)
+    }
+
+    internal fun buildBoundedBackupPayload(
+        logs: List<SurfaceLogEntity>,
+        exportedAtEpochMs: Long,
+        maxBytes: Int = MAX_BACKUP_JSON_BYTES,
+    ): BoundedPayload {
+        fun encodeSubset(count: Int): String {
+            val payload =
+                CloudBackupPayload(
+                    exportedAtEpochMs = exportedAtEpochMs,
+                    logs =
+                    logs.take(count).map {
+                        CloudSurfaceLogDto(
+                            title = it.title,
+                            projectTag = it.projectTag,
+                            rollDeg = it.rollDeg,
+                            pitchDeg = it.pitchDeg,
+                            activeAngleDeg = it.activeAngleDeg,
+                            unitName = it.unitName,
+                            notes = it.notes,
+                            createdAtEpochMs = it.createdAtEpochMs,
+                        )
+                    },
+                )
+            return json.encodeToString(payload)
+        }
+
+        val fullJson = encodeSubset(logs.size)
+        if (fullJson.toByteArray(Charsets.UTF_8).size <= maxBytes) {
+            return BoundedPayload(
+                payloadJson = fullJson,
+                includedCount = logs.size,
+                totalCount = logs.size,
+            )
+        }
+
+        var low = 0
+        var high = logs.size
+        var bestCount = 0
+        var bestJson = encodeSubset(0)
+        while (low <= high) {
+            val mid = (low + high) ushr 1
+            val candidate = encodeSubset(mid)
+            if (candidate.toByteArray(Charsets.UTF_8).size <= maxBytes) {
+                bestCount = mid
+                bestJson = candidate
+                low = mid + 1
+            } else {
+                high = mid - 1
+            }
+        }
+        check(bestJson.toByteArray(Charsets.UTF_8).size <= maxBytes) {
+            "Cloud backup payload exceeds Firestore 1 MiB document size limit."
+        }
+        return BoundedPayload(
+            payloadJson = bestJson,
+            includedCount = bestCount,
+            totalCount = logs.size,
+        )
     }
 
     override suspend fun syncNow(
@@ -57,28 +121,13 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
 
         return runCatching {
             val db = isolatedFirestore()
-            val payload =
-                CloudBackupPayload(
-                    exportedAtEpochMs = nowMs,
-                    logs =
-                    logs.map {
-                        CloudSurfaceLogDto(
-                            title = it.title,
-                            projectTag = it.projectTag,
-                            rollDeg = it.rollDeg,
-                            pitchDeg = it.pitchDeg,
-                            activeAngleDeg = it.activeAngleDeg,
-                            unitName = it.unitName,
-                            notes = it.notes,
-                            createdAtEpochMs = it.createdAtEpochMs,
-                        )
-                    },
-                )
+            val bounded = buildBoundedBackupPayload(logs = logs, exportedAtEpochMs = nowMs)
             val backupDoc =
                 mapOf(
                     "updatedAtMs" to nowMs,
-                    "payloadJson" to json.encodeToString(payload),
-                    "itemCount" to logs.size,
+                    "payloadJson" to bounded.payloadJson,
+                    "itemCount" to bounded.includedCount,
+                    "totalLocalCount" to bounded.totalCount,
                 )
             val prefsDoc =
                 mapOf(
@@ -99,7 +148,12 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
             batch.set(userRef.collection(COLLECTION_PREFS).document(DOC_PREFS), prefsDoc)
             batch.commit().await()
 
-            val summary = "Synced ${logs.size} logs & calibration to cloud"
+            val summary =
+                if (bounded.includedCount < bounded.totalCount) {
+                    "Synced ${bounded.includedCount}/${bounded.totalCount} recent logs (1 MiB cap)"
+                } else {
+                    "Synced ${logs.size} logs & calibration to cloud"
+                }
             _syncState.value =
                 CloudSyncState(
                     isSupported = true,
@@ -125,10 +179,12 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
             val userRef = db.collection(COLLECTION_USERS).document(uid)
             val backupsSnap = userRef.collection(COLLECTION_BACKUPS).get().await()
             val prefsSnap = userRef.collection(COLLECTION_PREFS).get().await()
-            val batch = db.batch()
-            backupsSnap.documents.forEach { batch.delete(it.reference) }
-            prefsSnap.documents.forEach { batch.delete(it.reference) }
-            batch.commit().await()
+            val docRefs = backupsSnap.documents.map { it.reference } + prefsSnap.documents.map { it.reference }
+            docRefs.chunked(FIRESTORE_BATCH_LIMIT).forEach { chunk ->
+                val batch = db.batch()
+                chunk.forEach { batch.delete(it) }
+                batch.commit().await()
+            }
             clearLocalSyncMetadata()
             Unit
         }.recoverCatching {

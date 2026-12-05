@@ -1,5 +1,12 @@
 package io.appfactory.plumbarc
 
+import android.app.Application
+import android.content.ActivityNotFoundException
+import android.content.ContextWrapper
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -9,28 +16,41 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.lifecycle.SavedStateHandle
 import androidx.room.Room
 import io.appfactory.plumbarc.data.export.SpecSheetExporter
 import io.appfactory.plumbarc.data.local.db.PlumbArcDatabase
 import io.appfactory.plumbarc.data.preferences.UserPreferencesRepository
 import io.appfactory.plumbarc.data.sensor.TiltSensorRepository
+import io.appfactory.plumbarc.domain.model.MiterMode
+import io.appfactory.plumbarc.domain.model.StairRampMode
 import io.appfactory.plumbarc.platform.LocalPreviewEntitlementRepository
 import io.appfactory.plumbarc.platform.PlatformAccountAuthRepository
 import io.appfactory.plumbarc.platform.PlatformAiAdvisorRepository
 import io.appfactory.plumbarc.platform.PlatformCloudSyncRepository
 import io.appfactory.plumbarc.ui.AppRoot
+import io.appfactory.plumbarc.ui.PlumbArcAction
 import io.appfactory.plumbarc.ui.PlumbArcDependencies
+import io.appfactory.plumbarc.ui.PlumbArcDestination
 import io.appfactory.plumbarc.ui.PlumbArcViewModel
+import io.appfactory.plumbarc.ui.screens.DeleteAccountStepOneDialog
+import io.appfactory.plumbarc.ui.screens.STUDIO_HUB_DELETE_ACCOUNT_URL
+import io.appfactory.plumbarc.ui.screens.STUDIO_HUB_PRIVACY_URL
+import io.appfactory.plumbarc.ui.screens.openExternalUrl
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.nio.file.Files
 
@@ -143,7 +163,109 @@ class AppRootUiTest {
         composeRule.onNodeWithText("Instrument Settings").assertIsDisplayed()
     }
 
-    private fun createIsolatedHarness(): TestHarness {
+    @Test
+    fun settingsStudioHubPrivacyAndDeleteAccountLinksLaunchExpectedUrls() {
+        val harness = createIsolatedHarness()
+        val app = RuntimeEnvironment.getApplication() as Application
+        composeRule.setContent {
+            AppRoot(viewModel = harness.viewModel)
+        }
+
+        composeRule.onNodeWithTag("nav_settings").performClick()
+        composeRule.onNodeWithTag("btn_privacy_policy_web").performScrollTo().performClick()
+
+        val cardPrivacyIntent = shadowOf(app).nextStartedActivity
+        assertNotNull(cardPrivacyIntent)
+        assertEquals(Intent.ACTION_VIEW, cardPrivacyIntent.action)
+        assertEquals(Uri.parse(STUDIO_HUB_PRIVACY_URL), cardPrivacyIntent.data)
+
+        composeRule.onNodeWithTag("btn_privacy_policy").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_dialog_privacy_web").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_dialog_privacy_web").performClick()
+
+        val dialogPrivacyIntent = shadowOf(app).nextStartedActivity
+        assertNotNull(dialogPrivacyIntent)
+        assertEquals(Intent.ACTION_VIEW, dialogPrivacyIntent.action)
+        assertEquals(Uri.parse(STUDIO_HUB_PRIVACY_URL), dialogPrivacyIntent.data)
+    }
+
+    @Test
+    fun deleteAccountStepOneDialogOpensStudioHubDeleteUrlAndHandlesNoBrowser() {
+        val app = RuntimeEnvironment.getApplication() as Application
+        composeRule.setContent {
+            DeleteAccountStepOneDialog(
+                email = "builder@example.com",
+                onDismiss = {},
+                onContinueToFinalConfirm = {},
+            )
+        }
+
+        composeRule.onNodeWithTag("btn_dialog_delete_account_web").performClick()
+        val deleteIntent = shadowOf(app).nextStartedActivity
+        assertNotNull(deleteIntent)
+        assertEquals(Intent.ACTION_VIEW, deleteIntent.action)
+        assertEquals(Uri.parse(STUDIO_HUB_DELETE_ACCOUNT_URL), deleteIntent.data)
+
+        var errorMessage: String? = null
+        val noBrowserContext =
+            object : ContextWrapper(app) {
+                override fun startActivity(intent: Intent?): Unit = throw ActivityNotFoundException("No browser")
+            }
+        openExternalUrl(noBrowserContext, STUDIO_HUB_DELETE_ACCOUNT_URL) { errorMessage = it }
+        assertNotNull(errorMessage)
+        assertTrue(errorMessage!!.isNotBlank())
+    }
+
+    @Test
+    fun navEventTokenNavigatesBackToLevelFromCarpentryTab() {
+        val harness = createIsolatedHarness()
+        val routeState = mutableStateOf(PlumbArcDestination.LEVEL.route)
+        val tokenState = mutableLongStateOf(1L)
+        composeRule.setContent {
+            AppRoot(
+                initialRoute = routeState.value,
+                navEventToken = tokenState.longValue,
+                viewModel = harness.viewModel,
+            )
+        }
+
+        composeRule.onNodeWithTag("nav_carpentry").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_unlock_pro_preview").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        routeState.value = PlumbArcDestination.LEVEL.route
+        tokenState.longValue = 2L
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("primary_angle_readout").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("primary_angle_readout").assertIsDisplayed()
+    }
+
+    @Test
+    fun viewModelRestoresSavedStateHandleInputsHoldTareAndLogTag() {
+        val savedState = SavedStateHandle()
+        val harness1 = createIsolatedHarness(savedState)
+        harness1.viewModel.onAction(PlumbArcAction.SetMiterMode(MiterMode.SIMPLE_MITER))
+        harness1.viewModel.onAction(PlumbArcAction.UpdateWallCorner(120.0))
+        harness1.viewModel.onAction(PlumbArcAction.SetStairRampMode(StairRampMode.ADA_RAMP))
+        harness1.viewModel.onAction(PlumbArcAction.SelectLogTag("Roof"))
+        harness1.viewModel.onAction(PlumbArcAction.ToggleTare)
+        harness1.viewModel.onAction(PlumbArcAction.ToggleHold)
+
+        val harness2 = createIsolatedHarness(savedState)
+        val restored = harness2.viewModel.uiState.value
+        assertEquals(MiterMode.SIMPLE_MITER, restored.miterInput.mode)
+        assertEquals(120.0, restored.miterInput.wallCornerDeg, 1e-6)
+        assertEquals(StairRampMode.ADA_RAMP, restored.stairRampMode)
+        assertEquals("Roof", restored.selectedLogTag)
+        assertTrue(restored.reading.isTareActive)
+        assertTrue(restored.reading.isHeld)
+    }
+
+    private fun createIsolatedHarness(savedStateHandle: SavedStateHandle = SavedStateHandle()): TestHarness {
         val context = RuntimeEnvironment.getApplication()
         val tempDir = Files.createTempDirectory("plumbarc-ui-test").toFile()
         val dsScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -172,6 +294,7 @@ class AppRootUiTest {
                     tiltSensorRepository = TiltSensorRepository(context),
                     specSheetExporter = SpecSheetExporter(context),
                 ),
+                savedStateHandle = savedStateHandle,
             )
         return TestHarness(
             viewModel = viewModel,

@@ -1,6 +1,10 @@
 package io.appfactory.plumbarc.ui.screens
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,6 +51,31 @@ import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.platform.AppLocaleManager
 import io.appfactory.plumbarc.platform.AuthProviderType
 import io.appfactory.plumbarc.platform.DeleteAccountResult
+
+internal const val STUDIO_HUB_PRIVACY_URL =
+    "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#plumb-arc"
+internal const val STUDIO_HUB_DELETE_ACCOUNT_URL =
+    "https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#plumb-arc"
+
+internal fun openExternalUrl(context: Context, url: String, onError: (String) -> Unit) {
+    val intent =
+        Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+            if (context !is Activity) {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        }
+    runCatching {
+        context.startActivity(intent)
+    }.onFailure { err ->
+        val messageRes =
+            if (err is ActivityNotFoundException) {
+                R.string.error_no_browser
+            } else {
+                R.string.error_open_link_failed
+            }
+        onError(context.getString(messageRes))
+    }
+}
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -123,21 +152,35 @@ fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit)
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onContinueToFinalConfirm: () -> Unit) {
+fun DeleteAccountStepOneDialog(
+    email: String,
+    onDismiss: () -> Unit,
+    onContinueToFinalConfirm: () -> Unit,
+    onShowStatus: (String) -> Unit = {},
+) {
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_delete_step1_title)) },
         text = {
-            Text(
-                text =
-                if (email.isNotBlank()) {
-                    stringResource(R.string.dialog_delete_step1_body_email, email)
-                } else {
-                    stringResource(R.string.dialog_delete_step1_body)
-                },
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text =
+                    if (email.isNotBlank()) {
+                        stringResource(R.string.dialog_delete_step1_body_email, email)
+                    } else {
+                        stringResource(R.string.dialog_delete_step1_body)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                TextButton(
+                    onClick = { openExternalUrl(context, STUDIO_HUB_DELETE_ACCOUNT_URL, onShowStatus) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_dialog_delete_account_web"),
+                ) {
+                    Text(stringResource(R.string.settings_btn_delete_account_web))
+                }
+            }
         },
         confirmButton = {
             Button(

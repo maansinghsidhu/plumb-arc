@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -102,42 +101,20 @@ fun SettingsScreen(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            text = stringResource(R.string.settings_title),
-            style = MaterialTheme.typography.headlineMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        AccountSyncSectionCard(
+        SettingsCardList(
+            context = context,
             uiState = uiState,
-            onOpenAuth = onNavigateToAuth,
-            onSyncNow = { onAction(PlumbArcAction.SyncCloudNow) },
+            devExpanded = devExpanded,
+            onToggleDevExpanded = { devExpanded = !devExpanded },
+            onAction = onAction,
+            onNavigateToAuth = onNavigateToAuth,
+            onNavigateToSubscription = onNavigateToSubscription,
             onRequestLogout = { showLogoutConfirm = true },
             onRequestDeleteAccount = { deleteStep = 1 },
+            onOpenLanguagePicker = { showLanguageDialog = true },
+            onOpenClearCache = { showClearCacheConfirm = true },
+            onOpenLegalDoc = { activeLegalDoc = it },
         )
-        SubscriptionSummaryCard(isPro = uiState.isPro, onManagePlan = onNavigateToSubscription)
-        CalibrationAndFeedbackCard(uiState = uiState, onAction = onAction)
-        AppearanceCard(uiState = uiState, onAction = onAction)
-        LanguageSettingsCard(onOpenLanguagePicker = { showLanguageDialog = true })
-        DataAndPrivacyCard(
-            onExportBackup = { onAction(PlumbArcAction.ExportLocalBackup) },
-            onClearCache = { showClearCacheConfirm = true },
-            onOpenPrivacy = { activeLegalDoc = LegalDocumentType.PRIVACY_POLICY },
-            onOpenTerms = { activeLegalDoc = LegalDocumentType.TERMS_OF_SERVICE },
-        )
-        AboutAndGrowthCard(
-            context = context,
-            onOpenLicenses = { activeLegalDoc = LegalDocumentType.OPEN_SOURCE_LICENSES },
-        )
-        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
-            DeveloperPreviewCard(
-                uiState = uiState,
-                expanded = devExpanded,
-                onToggleExpanded = { devExpanded = !devExpanded },
-                onAction = onAction,
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
     }
 
     SettingsDialogHost(
@@ -163,6 +140,64 @@ fun SettingsScreen(
         onDismissLegal = { activeLegalDoc = null },
         onAction = onAction,
     )
+}
+
+@Composable
+private fun SettingsCardList(
+    context: Context,
+    uiState: PlumbArcUiState,
+    devExpanded: Boolean,
+    onToggleDevExpanded: () -> Unit,
+    onAction: (PlumbArcAction) -> Unit,
+    onNavigateToAuth: () -> Unit,
+    onNavigateToSubscription: () -> Unit,
+    onRequestLogout: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
+    onOpenLanguagePicker: () -> Unit,
+    onOpenClearCache: () -> Unit,
+    onOpenLegalDoc: (LegalDocumentType) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.settings_title),
+        style = MaterialTheme.typography.headlineMedium,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+    AccountSyncSectionCard(
+        context = context,
+        uiState = uiState,
+        onOpenAuth = onNavigateToAuth,
+        onSyncNow = { onAction(PlumbArcAction.SyncCloudNow) },
+        onRequestLogout = onRequestLogout,
+        onRequestDeleteAccount = onRequestDeleteAccount,
+        onShowStatus = { onAction(PlumbArcAction.ShowStatusMessage(it)) },
+    )
+    SubscriptionSummaryCard(isPro = uiState.isPro, onManagePlan = onNavigateToSubscription)
+    CalibrationAndFeedbackCard(uiState = uiState, onAction = onAction)
+    AppearanceCard(uiState = uiState, onAction = onAction)
+    LanguageSettingsCard(onOpenLanguagePicker = onOpenLanguagePicker)
+    DataAndPrivacyCard(
+        context = context,
+        onExportBackup = { onAction(PlumbArcAction.ExportLocalBackup) },
+        onClearCache = onOpenClearCache,
+        onOpenPrivacy = { onOpenLegalDoc(LegalDocumentType.PRIVACY_POLICY) },
+        onOpenTerms = { onOpenLegalDoc(LegalDocumentType.TERMS_OF_SERVICE) },
+        onShowStatus = { onAction(PlumbArcAction.ShowStatusMessage(it)) },
+    )
+    AboutAndGrowthCard(
+        context = context,
+        onOpenLicenses = { onOpenLegalDoc(LegalDocumentType.OPEN_SOURCE_LICENSES) },
+        onShowStatus = { onAction(PlumbArcAction.ShowStatusMessage(it)) },
+    )
+    if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+        DeveloperPreviewCard(
+            uiState = uiState,
+            expanded = devExpanded,
+            onToggleExpanded = onToggleDevExpanded,
+            onAction = onAction,
+        )
+    }
+    Spacer(modifier = Modifier.height(8.dp))
 }
 
 @Composable
@@ -192,6 +227,7 @@ private fun SettingsDialogHost(
             email = signedInEmail,
             onDismiss = { onSetDeleteStep(0) },
             onContinueToFinalConfirm = { onSetDeleteStep(2) },
+            onShowStatus = { onAction(PlumbArcAction.ShowStatusMessage(it)) },
         )
     } else if (deleteStep == 2) {
         DeleteAccountFinalConfirmDialog(
@@ -221,7 +257,11 @@ private fun SettingsDialogHost(
         LanguagePickerDialog(onDismiss = onDismissLanguage)
     }
     activeLegalDoc?.let { doc ->
-        LegalDocumentDialog(type = doc, onDismiss = onDismissLegal)
+        LegalDocumentDialog(
+            type = doc,
+            onDismiss = onDismissLegal,
+            onShowStatus = { onAction(PlumbArcAction.ShowStatusMessage(it)) },
+        )
     }
 }
 
@@ -276,11 +316,13 @@ private fun LanguageSettingsCard(onOpenLanguagePicker: () -> Unit) {
 
 @Composable
 private fun AccountSyncSectionCard(
+    context: Context,
     uiState: PlumbArcUiState,
     onOpenAuth: () -> Unit,
     onSyncNow: () -> Unit,
     onRequestLogout: () -> Unit,
     onRequestDeleteAccount: () -> Unit,
+    onShowStatus: (String) -> Unit,
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -320,6 +362,16 @@ private fun AccountSyncSectionCard(
                         onSyncNow = onSyncNow,
                         onRequestLogout = onRequestLogout,
                         onRequestDeleteAccount = onRequestDeleteAccount,
+                    )
+                }
+                TextButton(
+                    onClick = { openExternalUrl(context, STUDIO_HUB_DELETE_ACCOUNT_URL, onShowStatus) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_delete_account_web"),
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_btn_delete_account_web),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -679,10 +731,12 @@ private fun AppearanceCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) 
 
 @Composable
 private fun DataAndPrivacyCard(
+    context: Context,
     onExportBackup: () -> Unit,
     onClearCache: () -> Unit,
     onOpenPrivacy: () -> Unit,
     onOpenTerms: () -> Unit,
+    onShowStatus: (String) -> Unit,
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -716,19 +770,35 @@ private fun DataAndPrivacyCard(
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                TextButton(onClick = onOpenPrivacy, modifier = Modifier.testTag("btn_privacy_policy")) {
+                TextButton(
+                    onClick = onOpenPrivacy,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_privacy_policy"),
+                ) {
                     Text(stringResource(R.string.legal_privacy_title))
                 }
-                TextButton(onClick = onOpenTerms, modifier = Modifier.testTag("btn_terms_of_service")) {
+                TextButton(
+                    onClick = onOpenTerms,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_terms_of_service"),
+                ) {
                     Text(stringResource(R.string.legal_terms_title))
                 }
+            }
+            TextButton(
+                onClick = { openExternalUrl(context, STUDIO_HUB_PRIVACY_URL, onShowStatus) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_privacy_policy_web"),
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_btn_privacy_web),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
 }
 
 @Composable
-private fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
+private fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit, onShowStatus: (String) -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = Modifier.fillMaxWidth(),
@@ -738,11 +808,11 @@ private fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(stringResource(R.string.settings_about_title), style = MaterialTheme.typography.titleMedium)
-            AboutRateAndShareRow(context = context)
+            AboutRateAndShareRow(context = context, onShowStatus = onShowStatus)
             OutlinedButton(
                 onClick = {
                     val url = "https://github.com/maansinghsidhu/plumb-arc/issues/new"
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                    openExternalUrl(context, url, onShowStatus)
                 },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_send_feedback"),
             ) {
@@ -779,7 +849,7 @@ private fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
 }
 
 @Composable
-private fun AboutRateAndShareRow(context: Context) {
+private fun AboutRateAndShareRow(context: Context, onShowStatus: (String) -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
             onClick = {
@@ -789,7 +859,7 @@ private fun AboutRateAndShareRow(context: Context) {
                     } else {
                         "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
                     }
-                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                openExternalUrl(context, url, onShowStatus)
             },
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_rate_app"),
         ) {
