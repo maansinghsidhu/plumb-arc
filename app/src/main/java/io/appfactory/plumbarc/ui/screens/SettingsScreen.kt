@@ -189,7 +189,7 @@ private fun SettingsCardList(
         onOpenLicenses = { onOpenLegalDoc(LegalDocumentType.OPEN_SOURCE_LICENSES) },
         onShowStatus = { onAction(PlumbArcAction.ShowStatusMessage(it)) },
     )
-    if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+    if (BuildConfig.DEBUG) {
         DeveloperPreviewCard(
             uiState = uiState,
             expanded = devExpanded,

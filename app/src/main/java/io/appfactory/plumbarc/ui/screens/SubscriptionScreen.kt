@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.BuildConfig
 import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.platform.AppTier
 import io.appfactory.plumbarc.platform.DistributionInfo
@@ -171,7 +172,7 @@ fun SubscriptionScreen(
         }
     }
 
-    if (showPreviewActivateDialog) {
+    if (BuildConfig.DEBUG && showPreviewActivateDialog) {
         PreBillingActivationDialog(
             planTitle = stringResource(selectedPlan.titleRes),
             onDismiss = { showPreviewActivateDialog = false },
@@ -342,21 +343,23 @@ private fun PricingOptionsCard(
             )
         }
 
-        val selectedPlanTitle = stringResource(selectedPlan.titleRes)
-        Button(
-            onClick = onContinue,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_subscription_upgrade"),
-        ) {
-            Text(
-                text =
-                if (isPro) {
-                    stringResource(R.string.sub_btn_switch_free)
-                } else {
-                    stringResource(R.string.sub_btn_unlock_plan_format, selectedPlanTitle)
-                },
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+        if (BuildConfig.DEBUG) {
+            val selectedPlanTitle = stringResource(selectedPlan.titleRes)
+            Button(
+                onClick = onContinue,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_subscription_upgrade"),
+            ) {
+                Text(
+                    text =
+                    if (isPro) {
+                        stringResource(R.string.sub_btn_switch_free)
+                    } else {
+                        stringResource(R.string.sub_btn_unlock_plan_format, selectedPlanTitle)
+                    },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }

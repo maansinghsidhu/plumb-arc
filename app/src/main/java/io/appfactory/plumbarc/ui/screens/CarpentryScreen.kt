@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.plumbarc.BuildConfig
 import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.domain.model.AdvisorQueryType
 import io.appfactory.plumbarc.domain.model.AdvisorResponse
@@ -126,11 +127,13 @@ fun ProFeatureGateCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onTertiaryContainer,
             )
-            Button(
-                onClick = onEnablePro,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(buttonTag),
-            ) {
-                Text(stringResource(R.string.pro_gate_preview_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (BuildConfig.DEBUG) {
+                Button(
+                    onClick = onEnablePro,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(buttonTag),
+                ) {
+                    Text(stringResource(R.string.pro_gate_preview_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
             if (onComparePlans != null) {
                 OutlinedButton(
