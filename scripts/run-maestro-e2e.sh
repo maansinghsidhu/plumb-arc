@@ -31,11 +31,16 @@ if [ -d ".maestro" ] && [ -n "$(find .maestro -maxdepth 1 \( -name '*.yaml' -o -
   maestro test .maestro/ \
     --format junit \
     --output maestro-artifacts/maestro-report.xml \
+    --test-output-dir maestro-artifacts/buttons \
     --debug-output maestro-artifacts/debug || MAESTRO_EXIT=$?
 else
   echo "::error::No .maestro/*.yaml flows found!"
   MAESTRO_EXIT=1
 fi
+
+find "$HOME/.maestro" maestro-artifacts -maxdepth 6 -type f -name '[0-9][0-9]_*.png' \
+  -exec cp -n {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+ls -la maestro-artifacts/buttons | head -n 80 || true
 
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 adb shell pkill -2 screenrecord || true

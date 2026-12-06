@@ -89,15 +89,27 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - tapOn:
     id: "planner_mode_ramp"
+- scrollUntilVisible:
+    element:
+      id: "ramp_summary_text"
+    direction: DOWN
 - assertVisible:
     id: "ramp_summary_text"
-- takeScreenshot: "maestro-artifacts/buttons/30_carpentry_ada_ramp"
+- takeScreenshot: "30_carpentry_ada_ramp"
 
+- scrollUntilVisible:
+    element:
+      id: "planner_mode_stair"
+    direction: UP
 - tapOn:
     id: "planner_mode_stair"
+- scrollUntilVisible:
+    element:
+      id: "stair_summary_text"
+    direction: DOWN
 - assertVisible:
     id: "stair_summary_text"
-- takeScreenshot: "maestro-artifacts/buttons/31_carpentry_stair_stringer"
+- takeScreenshot: "31_carpentry_stair_stringer"
 
 - scrollUntilVisible:
     element:

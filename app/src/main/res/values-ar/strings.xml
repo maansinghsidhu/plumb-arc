@@ -47,7 +47,7 @@
     <string name="slope_unit_percent_label">نسبة الميل</string>
     <string name="slope_unit_percent_short" formatted="false">% ميل</string>
     <string name="slope_unit_pitch_label">ميل السقف</string>
-    <string name="slope_unit_pitch_short">الميل</string>
+    <string name="slope_unit_pitch_short">ميل السقف</string>
     <string name="slope_unit_mm_label">مم / متر</string>
     <string name="slope_unit_mm_short">mm/m</string>
 

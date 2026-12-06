@@ -14,7 +14,7 @@
     <string name="nav_level">Waage</string>
     <string name="nav_carpentry">Holzbau</string>
     <string name="nav_logbook">Logbuch</string>
-    <string name="nav_settings">Einstellungen</string>
+    <string name="nav_settings">Optionen</string>
 
     <!-- Common Actions & Labels -->
     <string name="action_back">Zurück</string>

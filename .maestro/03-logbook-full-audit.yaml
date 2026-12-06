@@ -17,10 +17,14 @@ appId: io.appfactory.plumbarc
 
 - tapOn:
     id: "nav_level"
+- scrollUntilVisible:
+    element:
+      id: "btn_quick_log"
+    direction: DOWN
 - tapOn:
     id: "btn_quick_log"
 - assertVisible: "Logged.*"
-- takeScreenshot: "maestro-artifacts/buttons/38_level_quick_log_pro"
+- takeScreenshot: "38_level_quick_log_pro"
 
 - tapOn:
     id: "nav_logbook"
