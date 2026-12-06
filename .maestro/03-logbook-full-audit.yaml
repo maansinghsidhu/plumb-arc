@@ -14,6 +14,9 @@ appId: io.appfactory.plumbarc
 - assertVisible:
     id: "logbook_empty_state"
 - takeScreenshot: "37_logbook_empty"
+- extendedWaitUntil:
+    notVisible: "Switched plan to PRO."
+    timeout: 7000
 
 - tapOn:
     id: "nav_level"
@@ -107,6 +110,9 @@ appId: io.appfactory.plumbarc
     id: "btn_export_png"
 - assertVisible: "Exported PNG.*"
 - takeScreenshot: "45_logbook_export_png"
+- extendedWaitUntil:
+    notVisible: "Exported PNG.*"
+    timeout: 7000
 
 - scrollUntilVisible:
     element:

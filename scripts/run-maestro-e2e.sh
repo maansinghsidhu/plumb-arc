@@ -118,7 +118,7 @@ def make_contact_sheet(pattern, out_path, cols=6, thumb_w=270, thumb_h=585):
     sheet.save(out_path)
     print(f"Saved {out_path} ({len(files)} images)")
 
-make_contact_sheet("maestro-artifacts/buttons/*.png", "maestro-artifacts/buttons_contact_sheet.png", cols=6)
+make_contact_sheet("maestro-artifacts/buttons/[0-9][0-9]_*.png", "maestro-artifacts/buttons_contact_sheet.png", cols=6)
 make_contact_sheet("maestro-artifacts/i18n/*.png", "maestro-artifacts/i18n_contact_sheet.png", cols=6)
 PY
 
