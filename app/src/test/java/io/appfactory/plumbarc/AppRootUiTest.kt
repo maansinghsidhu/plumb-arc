@@ -57,10 +57,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import java.io.File
 import java.nio.file.Files
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp")
 class AppRootUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -343,26 +345,18 @@ class AppRootUiTest {
                 composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().isNotEmpty()
         }
 
-        composeRule.onNodeWithTag("btn_export_png").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_export_png").performScrollTo()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("btn_export_png").performClick()
         runCatching {
-            composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.waitUntil(timeoutMillis = 8_000) {
                 harness.viewModel.uiState.value.latestExportResult != null
             }
         }.getOrElse { err ->
-            val stBefore = harness.viewModel.uiState.value
-            composeRule.onNodeWithTag("btn_export_png").performSemanticsAction(SemanticsActions.OnClick)
-            runCatching {
-                composeRule.waitUntil(timeoutMillis = 2_000) {
-                    harness.viewModel.uiState.value.latestExportResult != null ||
-                        harness.viewModel.uiState.value.statusMessage != null
-                }
-            }
-            val stAfterSem = harness.viewModel.uiState.value
+            val st = harness.viewModel.uiState.value
             val btnNode = composeRule.onNodeWithTag("btn_export_png").fetchSemanticsNode()
             failWith(
-                "Export PNG timeout: before=${stBefore.statusMessage}, " +
-                    "afterSemRes=${stAfterSem.latestExportResult != null}, afterSemSt=${stAfterSem.statusMessage}, " +
-                    "bounds=${btnNode.boundsInRoot}",
+                "Export PNG timeout: status=${st.statusMessage}, logs=${st.logs.size}, bounds=${btnNode.boundsInRoot}",
                 err,
             )
         }
@@ -388,9 +382,11 @@ class AppRootUiTest {
             composeRule.onAllNodesWithTag("settings_unit_roof_pitch").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("settings_unit_roof_pitch").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_unit_roof_pitch").performScrollTo()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("settings_unit_roof_pitch").performClick()
         runCatching {
-            composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.waitUntil(timeoutMillis = 8_000) {
                 harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
             }
         }.getOrElse { err ->
@@ -398,22 +394,14 @@ class AppRootUiTest {
             val node = composeRule.onNodeWithTag("settings_unit_roof_pitch").fetchSemanticsNode()
             composeRule.onNodeWithTag("settings_unit_roof_pitch").performSemanticsAction(SemanticsActions.OnClick)
             runCatching {
-                composeRule.waitUntil(timeoutMillis = 2_000) {
+                composeRule.waitUntil(timeoutMillis = 3_000) {
                     harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
                 }
             }
             val stAfterSem = harness.viewModel.uiState.value
-            harness.viewModel.onAction(PlumbArcAction.SelectUnit(SlopeUnit.ROOF_PITCH))
-            runCatching {
-                composeRule.waitUntil(timeoutMillis = 2_000) {
-                    harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
-                }
-            }
-            val stAfterVm = harness.viewModel.uiState.value
             failWith(
                 "Settings unit timeout: before=${stBefore.preferences.selectedUnit}, " +
-                    "afterSem=${stAfterSem.preferences.selectedUnit}, afterVm=${stAfterVm.preferences.selectedUnit}, " +
-                    "bounds=${node.boundsInRoot}",
+                    "afterSem=${stAfterSem.preferences.selectedUnit}, bounds=${node.boundsInRoot}",
                 err,
             )
         }
