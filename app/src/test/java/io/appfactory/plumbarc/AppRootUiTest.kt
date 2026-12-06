@@ -315,6 +315,9 @@ class AppRootUiTest {
         }
 
         composeRule.onNodeWithTag("nav_logbook").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("logbook_title_input").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("logbook_title_input").performScrollTo().performTextInput("North Rafter")
         composeRule.onNodeWithTag("logbook_save_tag_roof").performScrollTo().performClick()
         composeRule.onNodeWithTag("logbook_save_btn").performScrollTo().performClick()
@@ -329,9 +332,11 @@ class AppRootUiTest {
             composeRule.onAllNodesWithTag("logbook_empty_state").fetchSemanticsNodes().isNotEmpty()
         }
 
+        composeRule.onNodeWithTag("btn_export_pdf").performScrollTo()
         composeRule.onNodeWithTag("logbook_filter_all").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty() &&
+                composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().isNotEmpty()
         }
 
         composeRule.onNodeWithTag("btn_export_png").performScrollTo().performClick()
@@ -356,6 +361,10 @@ class AppRootUiTest {
         }
 
         composeRule.onNodeWithTag("nav_settings").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("settings_unit_roof_pitch").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("haptic_switch").performScrollTo()
         composeRule.onNodeWithTag("settings_unit_roof_pitch").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
