@@ -163,7 +163,11 @@ object OfflineCarpentryAdvisor {
         )
     }
 
-    private fun adviseCustom(request: AdvisorRequest, engineLabel: String, engineKey: AdvisorTextKey?): AdvisorResponse {
+    private fun adviseCustom(
+        request: AdvisorRequest,
+        engineLabel: String,
+        engineKey: AdvisorTextKey?,
+    ): AdvisorResponse {
         val q = request.userQuestion.lowercase(Locale.US)
         val engineSpec = engineKey?.let { AdvisorTextSpec(it) }
         val (steps, stepSpecs) = customStepsForQuery(q, request.summaryContext)
