@@ -257,7 +257,7 @@ class DataLayerAndEntitlementsTest {
     }
 
     @Test
-    fun specSheetExporterGeneratesUniqueFilesAndHandlesMoreThanEighteenLogs() = runBlocking {
+    fun specSheetExporterGeneratesUniqueFilesAndHandlesMoreThanEighteenLogs(): Unit = runBlocking {
         val context = RuntimeEnvironment.getApplication()
         val exporter = SpecSheetExporter(context)
         val logs =

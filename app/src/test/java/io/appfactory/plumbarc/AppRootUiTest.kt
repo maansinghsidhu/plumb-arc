@@ -281,12 +281,16 @@ class AppRootUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("miter_result_card").fetchSemanticsNodes().isNotEmpty()
         }
+        harness.viewModel.onAction(PlumbArcAction.ClearStatusMessage)
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("miter_mode_simple").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            harness.viewModel.uiState.value.miterInput.mode == MiterMode.SIMPLE_MITER
+        }
         composeRule.onNodeWithTag("corner_preset_120").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            harness.viewModel.uiState.value.miterInput.mode == MiterMode.SIMPLE_MITER &&
-                harness.viewModel.uiState.value.miterInput.wallCornerDeg == 120.0
+            harness.viewModel.uiState.value.miterInput.wallCornerDeg == 120.0
         }
 
         composeRule.onNodeWithTag("planner_mode_ramp").performScrollTo().performClick()
@@ -317,6 +321,8 @@ class AppRootUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty()
         }
+        harness.viewModel.onAction(PlumbArcAction.ClearStatusMessage)
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("logbook_filter_stairs").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
@@ -333,6 +339,8 @@ class AppRootUiTest {
             harness.viewModel.uiState.value.latestExportResult != null
         }
         assertTrue(harness.viewModel.uiState.value.latestExportResult!!.file.exists())
+        harness.viewModel.onAction(PlumbArcAction.ClearStatusMessage)
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("logbook_delete_btn").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
@@ -348,14 +356,17 @@ class AppRootUiTest {
         }
 
         composeRule.onNodeWithTag("nav_settings").performClick()
-        composeRule.onNodeWithTag("theme_dark").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_unit_roof_pitch").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
+        }
         composeRule.onNodeWithTag("haptic_switch").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            val prefs = harness.viewModel.uiState.value.preferences
-            prefs.themeMode == ThemeMode.DARK &&
-                prefs.selectedUnit == SlopeUnit.ROOF_PITCH &&
-                !prefs.hapticDetentsEnabled
+            !harness.viewModel.uiState.value.preferences.hapticDetentsEnabled
+        }
+        composeRule.onNodeWithTag("theme_dark").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            harness.viewModel.uiState.value.preferences.themeMode == ThemeMode.DARK
         }
 
         composeRule.onNodeWithTag("language_settings_card").performScrollTo().performClick()
