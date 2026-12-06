@@ -20,13 +20,20 @@ appId: io.appfactory.plumbarc
 
 - tapOn:
     id: "nav_level"
+- tapOn:
+    id: "dismiss_onboarding_btn"
+    optional: true
 - scrollUntilVisible:
     element:
       id: "btn_quick_log"
     direction: DOWN
+- assertVisible:
+    id: "btn_quick_log"
 - tapOn:
     id: "btn_quick_log"
-- assertVisible: "Logged.*"
+- extendedWaitUntil:
+    visible: "Logged.*"
+    timeout: 5000
 - takeScreenshot: "38_level_quick_log_pro"
 
 - tapOn:
