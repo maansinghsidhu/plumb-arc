@@ -15,15 +15,19 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.SavedStateHandle
 import androidx.room.Room
 import io.appfactory.plumbarc.data.export.SpecSheetExporter
 import io.appfactory.plumbarc.data.local.db.PlumbArcDatabase
+import io.appfactory.plumbarc.data.preferences.ThemeMode
 import io.appfactory.plumbarc.data.preferences.UserPreferencesRepository
 import io.appfactory.plumbarc.data.sensor.TiltSensorRepository
 import io.appfactory.plumbarc.domain.model.MiterMode
+import io.appfactory.plumbarc.domain.model.SlopeUnit
 import io.appfactory.plumbarc.domain.model.StairRampMode
+import io.appfactory.plumbarc.platform.AppTier
 import io.appfactory.plumbarc.platform.LocalPreviewEntitlementRepository
 import io.appfactory.plumbarc.platform.PlatformAccountAuthRepository
 import io.appfactory.plumbarc.platform.PlatformAiAdvisorRepository
@@ -263,6 +267,124 @@ class AppRootUiTest {
         assertEquals("Roof", restored.selectedLogTag)
         assertTrue(restored.reading.isTareActive)
         assertTrue(restored.reading.isHeld)
+    }
+
+    @Test
+    fun carpentryTabExercisesMiterModesRampPlannerAndAiAdvisor() {
+        val harness = createIsolatedHarness()
+        composeRule.setContent {
+            AppRoot(viewModel = harness.viewModel)
+        }
+
+        composeRule.onNodeWithTag("nav_carpentry").performClick()
+        composeRule.onNodeWithTag("btn_unlock_pro_preview").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("miter_result_card").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag("miter_mode_simple").performScrollTo().performClick()
+        composeRule.onNodeWithTag("corner_preset_120").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            harness.viewModel.uiState.value.miterInput.mode == MiterMode.SIMPLE_MITER &&
+                harness.viewModel.uiState.value.miterInput.wallCornerDeg == 120.0
+        }
+
+        composeRule.onNodeWithTag("planner_mode_ramp").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("ramp_summary_text").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag("ai_question_input").performScrollTo().performTextInput("roof slope")
+        composeRule.onNodeWithTag("ai_ask_btn").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("ai_response_card").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("ai_response_card").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun logbookTabSavesFiltersExportsAndDeletesEntry() {
+        val harness = createIsolatedHarness()
+        harness.viewModel.onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO))
+        composeRule.setContent {
+            AppRoot(viewModel = harness.viewModel)
+        }
+
+        composeRule.onNodeWithTag("nav_logbook").performClick()
+        composeRule.onNodeWithTag("logbook_title_input").performScrollTo().performTextInput("North Rafter")
+        composeRule.onNodeWithTag("logbook_save_tag_roof").performScrollTo().performClick()
+        composeRule.onNodeWithTag("logbook_save_btn").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag("logbook_filter_stairs").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("logbook_empty_state").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag("logbook_filter_all").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag("btn_export_png").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            harness.viewModel.uiState.value.latestExportResult != null
+        }
+        assertTrue(harness.viewModel.uiState.value.latestExportResult!!.file.exists())
+
+        composeRule.onNodeWithTag("logbook_delete_btn").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("logbook_empty_state").fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    @Test
+    fun settingsTogglesThemeUnitsAndDialogsWorkEndToEnd() {
+        val harness = createIsolatedHarness()
+        composeRule.setContent {
+            AppRoot(viewModel = harness.viewModel)
+        }
+
+        composeRule.onNodeWithTag("nav_settings").performClick()
+        composeRule.onNodeWithTag("theme_dark").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_unit_roof_pitch").performScrollTo().performClick()
+        composeRule.onNodeWithTag("haptic_switch").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            val prefs = harness.viewModel.uiState.value.preferences
+            prefs.themeMode == ThemeMode.DARK &&
+                prefs.selectedUnit == SlopeUnit.ROOF_PITCH &&
+                !prefs.hapticDetentsEnabled
+        }
+
+        composeRule.onNodeWithTag("language_settings_card").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_lang_cancel").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_lang_cancel").performClick()
+
+        composeRule.onNodeWithTag("btn_terms_of_service").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_legal_close").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_legal_close").performClick()
+
+        val app = RuntimeEnvironment.getApplication() as Application
+        composeRule.onNodeWithTag("btn_rate_app").performScrollTo().performClick()
+        val rateIntent = shadowOf(app).nextStartedActivity
+        assertNotNull(rateIntent)
+        assertEquals(Intent.ACTION_VIEW, rateIntent.action)
+
+        composeRule.onNodeWithTag("btn_share_app").performScrollTo().performClick()
+        val shareIntent = shadowOf(app).nextStartedActivity
+        assertNotNull(shareIntent)
+        assertEquals(Intent.ACTION_CHOOSER, shareIntent.action)
+
+        composeRule.onNodeWithTag("btn_send_feedback").performScrollTo().performClick()
+        val feedbackIntent = shadowOf(app).nextStartedActivity
+        assertNotNull(feedbackIntent)
+        assertEquals(Intent.ACTION_VIEW, feedbackIntent.action)
     }
 
     private fun createIsolatedHarness(savedStateHandle: SavedStateHandle = SavedStateHandle()): TestHarness {

@@ -44,7 +44,7 @@
 
     <string name="slope_unit_degrees_label">Gradi</string>
     <string name="slope_unit_degrees_short">Gradi</string>
-    <string name="slope_unit_percent_label">Pendenza %</string>
+    <string name="slope_unit_percent_label" formatted="false">Pendenza %</string>
     <string name="slope_unit_percent_short" formatted="false">% Pend.</string>
     <string name="slope_unit_pitch_label">Pendenza tetto</string>
     <string name="slope_unit_pitch_short">Falda</string>
@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">Pianificatore scale IRC e rampe ADA</string>
     <string name="plan_feat_ai">Assistente IA falegnameria</string>
     <string name="plan_feat_logbook">Registro angoli + schede PDF / PNG</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">Misura superficie</string>
+    <string name="miter_saw_label_simple">Taglio obliquo %1$.1f° · Inclinazione 0.0°</string>
+    <string name="miter_saw_label_compound">Taglio piatto: Obliquo %1$.1f° · Inclinazione %2$.1f°</string>
+    <string name="miter_summary_simple">Taglio semplice per angolo muro %1$.1f°: imposta piano a %2$.1f° (bisettrice %3$.1f°).</string>
+    <string name="miter_summary_compound">Cornice (%1$.0f° molla) su angolo %2$.1f° in piano: obliquo %3$.1f°, inclinazione %4$.1f°.</string>
+    <string name="note_stair_riser_exceeds">Alzata %1$.2f\" supera il max IRC 7.75\" — aggiungi 1 gradino.</string>
+    <string name="note_stair_riser_below">Alzata %1$.2f\" sotto il minimo di 4.00\".</string>
+    <string name="note_stair_riser_pass">Alzata %1$.2f\" conforme IRC (≤ 7.75\").</string>
+    <string name="note_stair_tread_below">Pedata %1$.2f\" sotto il minimo IRC 10.00\".</string>
+    <string name="note_stair_tread_pass">Pedata %1$.2f\" conforme IRC (≥ 10.00\").</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (intervallo ergonomico ideale 24–26\").</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (fuori fascia comfort ideale 24–26\").</string>
+    <string name="note_ramp_slope_pass">Pendenza 1:%1$.1f conforme al max ADA 1:12.</string>
+    <string name="note_ramp_slope_exceeds">Pendenza 1:%1$.1f supera il limite ADA 1:12.</string>
+    <string name="note_ramp_landings_required">Richiede %1$d pianerottolo/i intermedio/i 60\"×60\" (salita &gt; 30\").</string>
+    <string name="note_ramp_landings_single">Rampa singola entro il max ADA di 30\" tra pianerottoli.</string>
+    <string name="note_ramp_handrails_required">Corrimani obbligatori su entrambi i lati (salita &gt; 6\").</string>
+    <string name="note_ramp_handrails_optional">Salita ≤ 6\": corrimani opzionali per ADA 405.8.</string>
+    <string name="advisor_miter_empty_headline">Guida tagli obliqui e cornici</string>
+    <string name="advisor_miter_empty_verdict">Inserisci angolo muro e molla per calcolare le impostazioni sega.</string>
+    <string name="advisor_miter_empty_step1">Misura l\'angolo reale con la livella PlumbArc prima di tagliare.</string>
+    <string name="advisor_miter_crown_headline">Configurazione composta per cornice</string>
+    <string name="advisor_miter_simple_headline">Configurazione taglio obliquo semplice</string>
+    <string name="advisor_miter_warn_nonsquare">Muro fuori squadra (%1$.1f°) — fai una prova su due scarti prima del taglio finale.</string>
+    <string name="advisor_miter_warn_over45">Angolo oltre 45°: verifica il fermo della troncatrice o usa una guida ausiliaria.</string>
+    <string name="advisor_miter_crown_step1">Appoggia la cornice piatta sul piano con il bordo soffitto contro la guida.</string>
+    <string name="advisor_miter_crown_step2">Imposta il piano obliquo a %1$.1f° e inclina la lama a %2$.1f°.</string>
+    <string name="advisor_miter_crown_step3">Per angoli interni, valuta la sagomatura con seghetto per giunti più stretti.</string>
+    <string name="advisor_miter_crown_step4">Blocca saldamente il pezzo — i tagli composti tirano verso la guida.</string>
+    <string name="advisor_miter_simple_step1">Appoggia il listello in verticale alla guida e imposta %1$.1f° (inclinazione 0.0°).</string>
+    <string name="advisor_miter_simple_step2">Taglia leggermente abbondante (+1/32\") alla prima passata e rifila al segno.</string>
+    <string name="advisor_miter_simple_step3">Accosta a secco entrambi i pezzi nell\'angolo per verificare zero fessure.</string>
+    <string name="advisor_stair_empty_headline">Verifica cosciale scala IRC</string>
+    <string name="advisor_stair_empty_verdict">Inserisci alzata totale e pedata per verificare la norma IRC R311.7.</string>
+    <string name="advisor_stair_empty_step1">Misura da pavimento finito a pavimento finito prima di tracciare.</string>
+    <string name="advisor_stair_headline">Verifica codice e tracciatura scala IRC</string>
+    <string name="advisor_stair_verdict_pass">CONFORME — Normativa IRC R311.7 (%1$d alzate, %2$.1f°)</string>
+    <string name="advisor_stair_verdict_check">VERIFICARE — Fuori tolleranze IRC R311.7</string>
+    <string name="advisor_stair_warn_violation">Il progetto viola i limiti IRC R311.7 — regola alzate o pedata.</string>
+    <string name="advisor_stair_warn_steep">Pendenza %1$.1f° ripida — verifica altezza minima di passaggio 6\'8\".</string>
+    <string name="advisor_stair_step1">Usa travi 2×12 (≥ %1$.1f\" lung.) e traccia %2$d alzate da %3$.2f\" × %4$.2f\".</string>
+    <string name="advisor_stair_step2">Imposta squadra o sega: taglio verticale %1$.1f°, taglio appoggio %2$.1f°.</string>
+    <string name="advisor_stair_step3">Riduci l\'alzata inferiore dello spessore di una pedata finita.</string>
+    <string name="advisor_stair_step4">Lascia almeno 3.5\" di sezione integra lungo il bordo inferiore del cosciale.</string>
+    <string name="advisor_ramp_empty_headline">Verifica rampa ADA</string>
+    <string name="advisor_ramp_empty_verdict">Inserisci dislivello totale e rapporto per verificare ADA 405.</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">Punta a 1:12 (8.33%) o inferiore per rampe accessibili.</string>
+    <string name="advisor_ramp_headline">Verifica rampa ADA 405</string>
+    <string name="advisor_ramp_verdict_pass">CONFORME — Normativa ADA 1:12</string>
+    <string name="advisor_ramp_verdict_fail">NON CONFORME — Troppo ripida per ADA</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">Pendenza oltre 1:12 (8.33%) — aumenta lo sviluppo orizzontale (ADA 405.2).</string>
+    <string name="advisor_ramp_warn_handrails">Installa corrimani continui (34\"–38\") su entrambi i lati con estensioni di 12\".</string>
+    <string name="advisor_ramp_step1">Sviluppo orizzontale: %1$.1f\" (%2$.1f ft) a 1:%3$.1f (%4$.2f° / %5$.2f%%).</string>
+    <string name="advisor_ramp_step2" formatted="false">Mantieni larghezza libera minima di 36\" e pendenza trasversale ≤ 1:48 (2.08%).</string>
+    <string name="advisor_ramp_step3_landings">Includi %1$d pianerottolo/i intermedio/i piano/i da 60\"×60\".</string>
+    <string name="advisor_ramp_step3_clear">Prevedi pianerottoli piani 60\"×60\" in cima e alla base della rampa.</string>
+    <string name="advisor_custom_headline">Consulente falegnameria da cantiere</string>
+    <string name="advisor_custom_verdict">Guida offline generata per i parametri attuali.</string>
+    <string name="advisor_custom_crown_1">Misura prima l\'angolo del muro — gli spigoli in cartongesso sono spesso 88°–92°.</string>
+    <string name="advisor_custom_crown_2">Verifica l\'angolo molla (38° o 45°) prima di bloccare i fermi della sega.</string>
+    <string name="advisor_custom_crown_3">Fai una prova su due scarti da 12\" segnando lato sinistro/destro.</string>
+    <string name="advisor_custom_stair_1">Mantieni le alzate uniformi entro 3/8\" su tutta la rampa (IRC R311.7.5.1).</string>
+    <string name="advisor_custom_stair_2">Punta a 2R + T tra 24\" e 26\" per un passo confortevole.</string>
+    <string name="advisor_custom_stair_3">Ricorda di sottrarre lo spessore della pedata finita alla prima alzata.</string>
+    <string name="advisor_custom_roof_1">Usa Pendenza Tetto (X:12) di PlumbArc su un travetto o fascia dritta.</string>
+    <string name="advisor_custom_roof_2" formatted="false">Patii e scarichi richiedono tipicamente 1–2% di pendenza (10–20 mm/m).</string>
+    <string name="advisor_custom_roof_3">Le tegole bituminose standard richiedono in genere ≥ 2:12 (4:12+ consigliato).</string>
+    <string name="advisor_custom_gen_1">Calibra PlumbArc con inversione a 180° (2 punti) prima dei tagli critici.</string>
+    <string name="advisor_custom_gen_2">Usa Zero Relativo (Tara) per trasferire direttamente una pendenza esistente.</string>
+    <string name="advisor_custom_gen_3">Contesto attivo: %1$s</string>
+    <string name="advisor_engine_foss">Euristica offline PlumbArc (FOSS)</string>
+    <string name="advisor_engine_play_local">Euristica locale da officina (offline)</string>
+    <string name="advisor_engine_play_fallback">Fallback offline (Gemini non disponibile)</string>
+    <string name="status_calibration_reset">Calibrazione ripristinata a 0.0° di fabbrica.</string>
+    <string name="status_tare_cleared">Zero relativo cancellato.</string>
+    <string name="status_tare_locked">Zero relativo (Tara) bloccato a %1$s.</string>
+    <string name="status_cal_step1">Passo 1/2 acquisito. Ruota il telefono di 180° e tocca di nuovo Calibra.</string>
+    <string name="status_cal_saved">Calibrazione a 2 punti salvata.</string>
+    <string name="status_log_saved">Salvato \"%1$s\" (%2$s).</string>
+    <string name="status_log_deleted">Misurazione rimossa.</string>
+    <string name="status_cache_clean">La cache di esportazione è già pulita.</string>
+    <string name="status_cache_cleared">Rimossi %1$d file di esportazione dalla cache.</string>
+    <string name="status_export_failed">Esportazione non riuscita: %1$s</string>
+    <string name="status_plan_switched">Piano passato a %1$s.</string>
+    <string name="status_pro_active">PlumbArc Pro è attivo.</string>
+    <string name="status_foss_verified">Edizione FOSS verificata — tutti gli strumenti offline pronti.</string>
+    <string name="status_play_no_sub">Google Play verificato — nessun abbonamento attivo trovato.</string>
+    <string name="status_export_pdf">Scheda PDF esportata (%1$s, %2$d superfici).</string>
+    <string name="status_export_png">Scheda PNG esportata (%1$s, %2$d superfici).</string>
+    <string name="status_export_json">Backup locale esportato (%1$s, %2$d voci).</string>
+    <string name="status_signed_in">Accesso effettuato come %1$s.</string>
+    <string name="status_signed_out">Disconnesso. I tuoi registri e la calibrazione restano al sicuro.</string>
+    <string name="status_cloud_synced">Backup cloud sincronizzato (%1$d voci).</string>
+    <string name="status_account_deleted">Account cloud eliminato. Modalità offline attiva.</string>
 </resources>
+

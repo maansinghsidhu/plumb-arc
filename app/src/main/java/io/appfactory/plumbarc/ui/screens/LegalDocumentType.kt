@@ -65,7 +65,10 @@ fun LegalDocumentDialog(type: LegalDocumentType, onDismiss: () -> Unit, onShowSt
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_legal_close"),
+            ) {
                 Text(stringResource(R.string.action_close))
             }
         },

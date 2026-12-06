@@ -305,10 +305,12 @@ private fun LanguageSettingsCard(onOpenLanguagePicker: () -> Unit) {
                     )
                 }
             }
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = stringResource(R.string.settings_language_change),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
             )
         }
     }
@@ -351,7 +353,7 @@ private fun AccountSyncSectionCard(
                     onClick = onOpenAuth,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_open_auth"),
                 ) {
-                    Text(stringResource(R.string.settings_foss_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.settings_foss_btn), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             } else {
                 when (val account = uiState.accountState) {
@@ -579,7 +581,7 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onManagePlan: () -> Unit) {
                 onClick = onManagePlan,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_open_subscription"),
             ) {
-                Text(stringResource(R.string.settings_btn_sub_details), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.settings_btn_sub_details), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -654,7 +656,7 @@ private fun CalibrationAndFeedbackCard(uiState: PlumbArcUiState, onAction: (Plum
                 onClick = { onAction(PlumbArcAction.ResetCalibration) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_reset_calibration"),
             ) {
-                Text(stringResource(R.string.settings_btn_reset_cal), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.settings_btn_reset_cal), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Text(stringResource(R.string.settings_default_unit_label), style = MaterialTheme.typography.labelLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -665,6 +667,7 @@ private fun CalibrationAndFeedbackCard(uiState: PlumbArcUiState, onAction: (Plum
                         label = {
                             Text(stringResource(unit.shortLabelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         },
+                        modifier = Modifier.testTag("settings_unit_${unit.name.lowercase(Locale.US)}"),
                     )
                 }
             }
@@ -754,7 +757,7 @@ private fun DataAndPrivacyCard(
                 ) {
                     Text(
                         stringResource(R.string.settings_btn_backup_json),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -764,7 +767,7 @@ private fun DataAndPrivacyCard(
                 ) {
                     Text(
                         stringResource(R.string.settings_btn_clear_cache),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -884,6 +887,8 @@ private fun AboutRateAndShareRow(context: Context, onShowStatus: (String) -> Uni
                             context.getString(R.string.settings_share_app_chooser),
                         ),
                     )
+                }.onFailure {
+                    onShowStatus(context.getString(R.string.error_open_link_failed))
                 }
             },
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_share_app"),

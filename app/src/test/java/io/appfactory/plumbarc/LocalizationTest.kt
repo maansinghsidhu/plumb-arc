@@ -62,6 +62,14 @@ class LocalizationTest {
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
+
+            // Verify formatted strings with positional arguments resolve cleanly without format exceptions
+            assertTrue(localized.getString(R.string.miter_saw_label_simple, 45.0).contains("45.0"))
+            assertTrue(localized.getString(R.string.miter_saw_label_compound, 31.6, 33.9).contains("31.6"))
+            assertTrue(localized.getString(R.string.note_stair_riser_pass, 7.5).contains("7.50"))
+            assertTrue(localized.getString(R.string.advisor_stair_verdict_pass, 14, 36.2).contains("14"))
+            assertTrue(localized.getString(R.string.advisor_ramp_step1, 288.0, 24.0, 12.0, 4.76, 8.33).contains("12.0"))
+            assertTrue(localized.getString(R.string.status_export_pdf, "spec.pdf", 3).contains("spec.pdf"))
         }
     }
 }

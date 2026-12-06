@@ -101,6 +101,7 @@ fun LogbookScreen(
             return@Column
         }
 
+        val defaultTitle = stringResource(R.string.logbook_default_title)
         SaveReadingFormCard(
             liveFormatted = uiState.reading.formattedPrimary,
             titleInput = titleInput,
@@ -110,7 +111,13 @@ fun LogbookScreen(
             onNotesChange = { notesInput = it },
             onTagChange = { chosenTag = it },
             onSave = {
-                onAction(PlumbArcAction.SaveCurrentReading(titleInput, chosenTag, notesInput))
+                onAction(
+                    PlumbArcAction.SaveCurrentReading(
+                        title = titleInput.ifBlank { defaultTitle },
+                        projectTag = chosenTag,
+                        notes = notesInput,
+                    ),
+                )
                 titleInput = ""
                 notesInput = ""
             },
@@ -199,6 +206,7 @@ private fun ExportAndFilterSection(
                 selected = selectedTag == tag,
                 onClick = { onSelectTag(tag) },
                 label = { Text(stringResource(logTagLabelRes(tag)), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag("logbook_filter_${tag.lowercase()}"),
             )
         }
     }
@@ -218,7 +226,7 @@ private fun SaveReadingFormCard(
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("logbook_entry_card"),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -246,6 +254,7 @@ private fun SaveReadingFormCard(
                         label = {
                             Text(stringResource(logTagLabelRes(tag)), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         },
+                        modifier = Modifier.testTag("logbook_save_tag_${tag.lowercase()}"),
                     )
                 }
             }
@@ -254,7 +263,7 @@ private fun SaveReadingFormCard(
                 onValueChange = onNotesChange,
                 label = { Text(stringResource(R.string.logbook_note_input)) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("logbook_notes_input"),
             )
             Button(
                 onClick = onSave,
@@ -273,7 +282,7 @@ private fun LogEntryCard(entry: SurfaceLogEntity, deltaFromLatest: Double, onDel
     val tagLabel = stringResource(logTagLabelRes(entry.projectTag))
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("logbook_entry_card"),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -310,7 +319,7 @@ private fun LogEntryCard(entry: SurfaceLogEntity, deltaFromLatest: Double, onDel
                     )
                 }
             }
-            IconButton(onClick = onDelete) {
+            IconButton(onClick = onDelete, modifier = Modifier.testTag("logbook_delete_btn")) {
                 Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.logbook_delete_cd))
             }
         }

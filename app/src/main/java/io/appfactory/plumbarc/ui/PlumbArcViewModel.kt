@@ -7,6 +7,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.plumbarc.AppContainer
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.data.export.SpecSheetExporter
 import io.appfactory.plumbarc.data.local.db.SurfaceLogDao
 import io.appfactory.plumbarc.data.local.db.SurfaceLogEntity
@@ -281,7 +282,10 @@ class PlumbArcViewModel(
                 calibrationStepASample = null
                 localState.update { it.copy(calibrationStepPending = false) }
                 viewModelScope.launch { preferencesRepository.setCalibration(CalibrationOffset()) }
-                postStatus("Calibration reset to factory 0.0°.")
+                postStatus(
+                    message = "Calibration reset to factory 0.0°.",
+                    uiText = UiText.Resource(R.string.status_calibration_reset),
+                )
             }
             PlumbArcAction.DismissOnboarding -> viewModelScope.launch { preferencesRepository.dismissOnboarding() }
             is PlumbArcAction.SetSimulationMode ->
@@ -298,7 +302,10 @@ class PlumbArcViewModel(
             val cleared = RelativeTare(isActive = false)
             tareState.value = cleared
             persistTareState(savedStateHandle, cleared)
-            postStatus("Relative zero cleared.")
+            postStatus(
+                message = "Relative zero cleared.",
+                uiText = UiText.Resource(R.string.status_tare_cleared),
+            )
         } else {
             val reading = uiState.value.reading
             val locked =
@@ -309,7 +316,10 @@ class PlumbArcViewModel(
                 )
             tareState.value = locked
             persistTareState(savedStateHandle, locked)
-            postStatus("Relative zero (Tare) locked at ${reading.formattedPrimary}.")
+            postStatus(
+                message = "Relative zero (Tare) locked at ${reading.formattedPrimary}.",
+                uiText = UiText.Resource(R.string.status_tare_locked, reading.formattedPrimary),
+            )
         }
     }
 
@@ -319,13 +329,19 @@ class PlumbArcViewModel(
         if (stepA == null) {
             calibrationStepASample = sample
             localState.update { it.copy(calibrationStepPending = true) }
-            postStatus("Step 1/2 captured. Rotate phone 180° on the same surface and tap Calibrate again.")
+            postStatus(
+                message = "Step 1/2 captured. Rotate phone 180° on the same surface and tap Calibrate again.",
+                uiText = UiText.Resource(R.string.status_cal_step1),
+            )
         } else {
             val offset = SlopeMathEngine.computeTwoPointCalibration(stepA, sample)
             calibrationStepASample = null
             localState.update { it.copy(calibrationStepPending = false) }
             viewModelScope.launch { preferencesRepository.setCalibration(offset) }
-            postStatus("2-point calibration saved.")
+            postStatus(
+                message = "2-point calibration saved.",
+                uiText = UiText.Resource(R.string.status_cal_saved),
+            )
         }
     }
 
@@ -427,13 +443,19 @@ class PlumbArcViewModel(
                     )
                 viewModelScope.launch {
                     surfaceLogDao.insert(entity)
-                    postStatus("Logged \"${entity.title}\" (${reading.formattedPrimary}).")
+                    postStatus(
+                        message = "Logged \"${entity.title}\" (${reading.formattedPrimary}).",
+                        uiText = UiText.Resource(R.string.status_log_saved, entity.title, reading.formattedPrimary),
+                    )
                 }
             }
             is PlumbArcAction.DeleteLog -> {
                 viewModelScope.launch {
                     surfaceLogDao.deleteById(action.id)
-                    postStatus("Measurement removed.")
+                    postStatus(
+                        message = "Measurement removed.",
+                        uiText = UiText.Resource(R.string.status_log_deleted),
+                    )
                 }
             }
             is PlumbArcAction.SelectLogTag -> {
@@ -446,13 +468,17 @@ class PlumbArcViewModel(
             PlumbArcAction.ClearExportCache ->
                 viewModelScope.launch {
                     val count = specSheetExporter.clearExportCache()
-                    postStatus(
-                        if (count == 0) {
-                            "Export cache is already clean."
-                        } else {
-                            "Cleared $count cached export file(s)."
-                        },
-                    )
+                    if (count == 0) {
+                        postStatus(
+                            message = "Export cache is already clean.",
+                            uiText = UiText.Resource(R.string.status_cache_clean),
+                        )
+                    } else {
+                        postStatus(
+                            message = "Cleared $count cached export file(s).",
+                            uiText = UiText.Resource(R.string.status_cache_cleared, count),
+                        )
+                    }
                 }
             PlumbArcAction.ClearLatestExport -> localState.update { it.copy(latestExportResult = null) }
             else -> Unit
@@ -470,8 +496,20 @@ class PlumbArcViewModel(
                 }
             result
                 .onSuccess { exported ->
-                    localState.update { it.copy(latestExportResult = exported, statusMessage = exported.summary) }
-                }.onFailure { postStatus("Export failed: ${it.message ?: "unknown error"}") }
+                    localState.update {
+                        it.copy(
+                            latestExportResult = exported,
+                            statusMessage = exported.summary,
+                            statusUiText = exported.summaryUiText,
+                        )
+                    }
+                }.onFailure { err ->
+                    val reason = err.message ?: "unknown error"
+                    postStatus(
+                        message = "Export failed: $reason",
+                        uiText = UiText.Resource(R.string.status_export_failed, reason),
+                    )
+                }
         }
     }
 
@@ -488,28 +526,48 @@ class PlumbArcViewModel(
             is PlumbArcAction.SetPreviewTier ->
                 viewModelScope.launch {
                     entitlementRepository.setPreviewTier(action.tier)
-                    postStatus("Switched plan to ${action.tier.name}.")
+                    postStatus(
+                        message = "Switched plan to ${action.tier.name}.",
+                        uiText = UiText.Resource(R.string.status_plan_switched, action.tier.name),
+                    )
                 }
             PlumbArcAction.RefreshEntitlements ->
                 viewModelScope.launch {
                     entitlementRepository.refreshEntitlements()
                     val currentTier = entitlementRepository.tier.value
-                    postStatus(
-                        when {
-                            currentTier == AppTier.PRO -> "PlumbArc Pro is active."
-                            DistributionInfo.IS_FOSS -> "FOSS edition verified — all offline tools ready."
-                            else -> "Checked Google Play — no active subscription found."
-                        },
-                    )
+                    when {
+                        currentTier == AppTier.PRO ->
+                            postStatus(
+                                message = "PlumbArc Pro is active.",
+                                uiText = UiText.Resource(R.string.status_pro_active),
+                            )
+                        DistributionInfo.IS_FOSS ->
+                            postStatus(
+                                message = "FOSS edition verified — all offline tools ready.",
+                                uiText = UiText.Resource(R.string.status_foss_verified),
+                            )
+                        else ->
+                            postStatus(
+                                message = "Checked Google Play — no active subscription found.",
+                                uiText = UiText.Resource(R.string.status_play_no_sub),
+                            )
+                    }
                 }
             is PlumbArcAction.ShowStatusMessage -> postStatus(action.message)
-            PlumbArcAction.ClearStatusMessage -> localState.update { it.copy(statusMessage = null) }
+            PlumbArcAction.ClearStatusMessage ->
+                localState.update { it.copy(statusMessage = null, statusUiText = null) }
             else -> Unit
         }
     }
 
-    private fun postStatus(message: String) {
-        localState.update { it.copy(statusMessage = message, latestExportResult = null) }
+    private fun postStatus(message: String, uiText: UiText? = null) {
+        localState.update {
+            it.copy(
+                statusMessage = message,
+                statusUiText = uiText ?: UiText.Dynamic(message),
+                latestExportResult = null,
+            )
+        }
     }
 
     companion object {

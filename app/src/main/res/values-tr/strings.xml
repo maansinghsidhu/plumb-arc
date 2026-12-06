@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">IRC Merdiven Kirişi ve ADA Rampa Planlayıcı</string>
     <string name="plan_feat_ai">YZ Marangozluk Danışmanı</string>
     <string name="plan_feat_logbook">Şantiye Açı Kayıt Defteri + PDF / PNG Sayfaları</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">Yüzey Ölçümü</string>
+    <string name="miter_saw_label_simple">Gönye %1$.1f° · Şev 0.0°</string>
+    <string name="miter_saw_label_compound">Düz Kesim: Gönye %1$.1f° · Şev %2$.1f°</string>
+    <string name="miter_summary_simple">%1$.1f° duvar köşesi için basit gönye: testere tablasını %2$.1f° yapın (açıortay %3$.1f°).</string>
+    <string name="miter_summary_compound">%2$.1f° köşede kartonpiyer (%1$.0f° yay) düz kesim: gönye %3$.1f°, şev %4$.1f°.</string>
+    <string name="note_stair_riser_exceeds">Rıht %1$.2f\" IRC 7.75\" sınırını aşıyor — 1 basamak ekleyin.</string>
+    <string name="note_stair_riser_below">Rıht %1$.2f\" minimum 4.00\" değerinin altında.</string>
+    <string name="note_stair_riser_pass">Rıht %1$.2f\" IRC uyumlu (≤ 7.75\").</string>
+    <string name="note_stair_tread_below">Basamak %1$.2f\" IRC 10.00\" minimumunun altında.</string>
+    <string name="note_stair_tread_pass">Basamak %1$.2f\" IRC uyumlu (≥ 10.00\").</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (ideal ergonomi aralığı 24–26\").</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (ideal 24–26\" konfor aralığı dışında).</string>
+    <string name="note_ramp_slope_pass">Eğim 1:%1$.1f ADA 1:12 sınırına uygun.</string>
+    <string name="note_ramp_slope_exceeds">Eğim 1:%1$.1f ADA 1:12 sınırını aşıyor.</string>
+    <string name="note_ramp_landings_required">Yükseklik &gt; 30\" için %1$d adet 60\"×60\" düz sahanlık gerekir.</string>
+    <string name="note_ramp_landings_single">Tek kol ADA 30\" maks yükseklik sınırı içinde.</string>
+    <string name="note_ramp_handrails_required">İki yanda küpeşte zorunlu (yükseklik &gt; 6\").</string>
+    <string name="note_ramp_handrails_optional">Yükseklik ≤ 6\": ADA 405.8 kapsamında küpeşte isteğe bağlı.</string>
+    <string name="advisor_miter_empty_headline">Gönye ve Kartonpiyer Rehberi</string>
+    <string name="advisor_miter_empty_verdict">Testere ayarları için duvar köşe ve yay açısını girin.</string>
+    <string name="advisor_miter_empty_step1">Kesmeden önce gerçek köşeyi PlumbArc su terazisi ile ölçün.</string>
+    <string name="advisor_miter_crown_headline">Bileşik Kartonpiyer Testere Ayarı</string>
+    <string name="advisor_miter_simple_headline">Basit Gönye Testere Ayarı</string>
+    <string name="advisor_miter_warn_nonsquare">Dik olmayan %1$.1f° duvar — asıl kesimden önce iki fire parçada deneyin.</string>
+    <string name="advisor_miter_warn_over45">Gönye açısı 45° üzerinde: testere durdurucusunu kontrol edin veya ek dayama kullanın.</string>
+    <string name="advisor_miter_crown_step1">Çıtayı tablaya düz yatırın, tavan kenarını dayamaya yaslayın.</string>
+    <string name="advisor_miter_crown_step2">Gönye tablasını %1$.1f° yapın ve bıçak şevini %2$.1f° eğin.</string>
+    <string name="advisor_miter_crown_step3">İç köşelerde sıkı birleşim için kıl testeresiyle oyma birleştirme düşünün.</string>
+    <string name="advisor_miter_crown_step4">Parçayı sıkıca kelepçeleyin — bileşik kesimler parçayı dayamaya çeker.</string>
+    <string name="advisor_miter_simple_step1">Çıtayı dayamaya dik yaslayın ve gönyeyi %1$.1f° (şev 0.0°) ayarlayın.</string>
+    <string name="advisor_miter_simple_step2">İlk geçişte biraz uzun (+1/32\") kesin ve çizgiye kadar düzeltin.</string>
+    <string name="advisor_miter_simple_step3">Dış köşede boşluk olmadığını doğrulamak için iki parçayı kuru birleştirin.</string>
+    <string name="advisor_stair_empty_headline">IRC Merdiven Limonu Denetimi</string>
+    <string name="advisor_stair_empty_verdict">IRC R311.7 uyumu için toplam yükseklik ve basamak girin.</string>
+    <string name="advisor_stair_empty_step1">Çizimden önce bitmiş döşemeden bitmiş döşemeye yüksekliği ölçün.</string>
+    <string name="advisor_stair_headline">IRC Merdiven Kodu ve Yerleşim Denetimi</string>
+    <string name="advisor_stair_verdict_pass">GEÇTİ — IRC R311.7 uyumlu (%1$d rıht, %2$.1f° eğim)</string>
+    <string name="advisor_stair_verdict_check">KONTROL GEREKLİ — IRC R311.7 toleransları dışında</string>
+    <string name="advisor_stair_warn_violation">Yerleşim IRC R311.7 sınırlarını ihlal ediyor — kesmeden önce rıht/basamak ayarlayın.</string>
+    <string name="advisor_stair_warn_steep">Eğim %1$.1f° dik — en az 6\'8\" baş yüksekliğini doğrulayın.</string>
+    <string name="advisor_stair_step1">2×12 kereste (≥ %1$.1f\" uzun) kullanın ve %2$d rıhtı (%3$.2f\" × %4$.2f\") işaretleyin.</string>
+    <string name="advisor_stair_step2">Gönye veya daire testereyi ayarlayın: şakul kesimi %1$.1f°, yatay kesim %2$.1f°.</string>
+    <string name="advisor_stair_step3">İlk basamağın aynı kalması için en alt rıhttan bir basamak kalınlığı düşün.</string>
+    <string name="advisor_stair_step4">Her limonun alt kenarı boyunca en az 3.5\" kesilmemiş et kalınlığı bırakın.</string>
+    <string name="advisor_ramp_empty_headline">ADA Rampa Uygunluk Denetimi</string>
+    <string name="advisor_ramp_empty_verdict">ADA 405 eğim kuralları için toplam yükseklik ve hedef oranı girin.</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">Erişilebilir rampalar için 1:12 (8.33%) veya daha yatık hedefleyin.</string>
+    <string name="advisor_ramp_headline">ADA 405 Rampa Denetimi</string>
+    <string name="advisor_ramp_verdict_pass">GEÇTİ — ADA 1:12 Uyumlu</string>
+    <string name="advisor_ramp_verdict_fail">UYUMSUZ — ADA İçin Çok Dik</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">1:12\'den dik — ADA 405.2 için yatay uzunluğu artırın.</string>
+    <string name="advisor_ramp_warn_handrails">Her iki tarafa 34\"–38\" yüksekliğinde sürekli küpeşte ve 12\" uzatma ekleyin.</string>
+    <string name="advisor_ramp_step1">Toplam yatay uzunluk: %1$.1f\" (%2$.1f ft), 1:%3$.1f (%4$.2f° / %5$.2f%%).</string>
+    <string name="advisor_ramp_step2" formatted="false">Küpeşteler arasında min 36\" net genişlik ve enine eğim ≤ 1:48 (2.08%) koruyun.</string>
+    <string name="advisor_ramp_step3_landings">%1$d adet düz 60\"×60\" ara dinlenme sahanlığı ekleyin.</string>
+    <string name="advisor_ramp_step3_clear">Rampa başında ve sonunda 60\"×60\" düz sahanlık bırakın.</string>
+    <string name="advisor_custom_headline">Şantiye Marangozluk Danışmanı</string>
+    <string name="advisor_custom_verdict">Aktif yerleşim parametreleriniz için çevrimdışı rehber oluşturuldu.</string>
+    <string name="advisor_custom_crown_1">Önce duvar köşe açısını ölçün — alçıpan köşeleri genelde 88°–92° olur.</string>
+    <string name="advisor_custom_crown_2">Şev ve gönye durdurucularını kilitlemeden önce yay açısını (38° veya 45°) doğrulayın.</string>
+    <string name="advisor_custom_crown_3">İki 12\" fire parçada test edin ve sol/sağ duvar yönünü işaretleyin.</string>
+    <string name="advisor_custom_stair_1">Tüm merdivende rıht farkını 3/8\" içinde eşit tutun (IRC R311.7.5.1).</string>
+    <string name="advisor_custom_stair_2">Rahat adım ritmi için 2R + T değerini 24\"–26\" arasında hedefleyin.</string>
+    <string name="advisor_custom_stair_3">Limonun en alt rıhtından kaplama kalınlığını düşmeyi unutmayın.</string>
+    <string name="advisor_custom_roof_1">Düz bir mertek veya alın tahtasında PlumbArc Çatı Eğimi (X:12) kullanın.</string>
+    <string name="advisor_custom_roof_2" formatted="false">Dış teras ve giderler genelde 1–2% eğim (10–20 mm/m) gerektirir.</string>
+    <string name="advisor_custom_roof_3">Standart asfalt şıngıl genellikle ≥ 2:12 eğim (4:12+ önerilir) ister.</string>
+    <string name="advisor_custom_gen_1">Kritik kesimlerden önce PlumbArc\'ı 2 nokta 180° çevirme ile kalibre edin.</string>
+    <string name="advisor_custom_gen_2">Mevcut bir mertek veya tezgah eğimini aktarmak için Göreceli Sıfır (Dara) kullanın.</string>
+    <string name="advisor_custom_gen_3">Aktif yerleşim bağlamı: %1$s</string>
+    <string name="advisor_engine_foss">PlumbArc Çevrimdışı Sezgisel Motor (FOSS)</string>
+    <string name="advisor_engine_play_local">Yerel Atölye Sezgisel Motoru (Çevrimdışı)</string>
+    <string name="advisor_engine_play_fallback">Çevrimdışı Yedek (Gemini Kullanılamıyor)</string>
+    <string name="status_calibration_reset">Kalibrasyon fabrika ayarı 0.0° değerine sıfırlandı.</string>
+    <string name="status_tare_cleared">Göreceli sıfır temizlendi.</string>
+    <string name="status_tare_locked">Göreceli sıfır (Dara) %1$s konumunda kilitlendi.</string>
+    <string name="status_cal_step1">Adım 1/2 alındı. Aynı yüzeyde telefonu 180° döndürüp tekrar Kalibre Et\'e dokunun.</string>
+    <string name="status_cal_saved">2 nokta kalibrasyonu kaydedildi.</string>
+    <string name="status_log_saved">\"%1$s\" (%2$s) kaydedildi.</string>
+    <string name="status_log_deleted">Ölçüm silindi.</string>
+    <string name="status_cache_clean">Dışa aktarma önbelleği zaten temiz.</string>
+    <string name="status_cache_cleared">%1$d önbellek dosyası temizlendi.</string>
+    <string name="status_export_failed">Dışa aktarma başarısız: %1$s</string>
+    <string name="status_plan_switched">Plan %1$s olarak değiştirildi.</string>
+    <string name="status_pro_active">PlumbArc Pro etkin.</string>
+    <string name="status_foss_verified">FOSS sürümü doğrulandı — tüm çevrimdışı araçlar hazır.</string>
+    <string name="status_play_no_sub">Google Play kontrol edildi — etkin abonelik bulunamadı.</string>
+    <string name="status_export_pdf">PDF teknik föy dışa aktarıldı (%1$s, %2$d yüzey).</string>
+    <string name="status_export_png">PNG teknik föy dışa aktarıldı (%1$s, %2$d yüzey).</string>
+    <string name="status_export_json">Yerel yedek dışa aktarıldı (%1$s, %2$d kayıt).</string>
+    <string name="status_signed_in">%1$s olarak oturum açıldı.</string>
+    <string name="status_signed_out">Oturum kapatıldı. Yerel kayıtlar ve kalibrasyon cihazda güvende.</string>
+    <string name="status_cloud_synced">Bulut yedeği eşitlendi (%1$d kayıt).</string>
+    <string name="status_account_deleted">Bulut hesabı silindi. Çevrimdışı mod etkin.</string>
 </resources>
+

@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.data.local.db.SurfaceLogEntity
 import io.appfactory.plumbarc.data.preferences.UserPreferences
 import io.appfactory.plumbarc.domain.engine.SlopeMathEngine
@@ -15,6 +16,7 @@ import io.appfactory.plumbarc.domain.model.SlopeUnit
 import io.appfactory.plumbarc.domain.model.StairResult
 import io.appfactory.plumbarc.platform.CloudBackupPayload
 import io.appfactory.plumbarc.platform.CloudSurfaceLogDto
+import io.appfactory.plumbarc.ui.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -26,7 +28,12 @@ import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicLong
 
-data class SpecSheetExportResult(val file: File, val mimeType: String, val summary: String)
+data class SpecSheetExportResult(
+    val file: File,
+    val mimeType: String,
+    val summary: String,
+    val summaryUiText: UiText? = null,
+)
 
 @Serializable
 private data class LocalBackupEnvelope(
@@ -78,6 +85,7 @@ class SpecSheetExporter(private val context: Context) {
                 file = outFile,
                 mimeType = "application/pdf",
                 summary = "Exported PDF spec sheet (${outFile.name}, ${logs.size} logged surfaces).",
+                summaryUiText = UiText.Resource(R.string.status_export_pdf, outFile.name, logs.size),
             )
         }
     }
@@ -107,6 +115,7 @@ class SpecSheetExporter(private val context: Context) {
                 file = outFile,
                 mimeType = "image/png",
                 summary = "Exported PNG spec sheet (${outFile.name}, ${logs.size} logged surfaces).",
+                summaryUiText = UiText.Resource(R.string.status_export_png, outFile.name, logs.size),
             )
         }
     }
@@ -149,6 +158,7 @@ class SpecSheetExporter(private val context: Context) {
                 file = outFile,
                 mimeType = "application/json",
                 summary = "Exported local backup (${outFile.name}, ${logs.size} surface logs).",
+                summaryUiText = UiText.Resource(R.string.status_export_json, outFile.name, logs.size),
             )
         }
     }

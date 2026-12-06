@@ -163,7 +163,11 @@ fun SubscriptionScreen(
                 onRestorePurchases = { onAction(PlumbArcAction.RefreshEntitlements) },
                 onManagePlaySubscription = {
                     val uri = Uri.parse("https://play.google.com/store/account/subscriptions")
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }.onFailure {
+                        onAction(
+                            PlumbArcAction.ShowStatusMessage(context.getString(R.string.error_open_link_failed)),
+                        )
+                    }
                 },
                 onOpenPrivacy = { activeLegalDoc = LegalDocumentType.PRIVACY_POLICY },
                 onOpenTerms = { activeLegalDoc = LegalDocumentType.TERMS_OF_SERVICE },
@@ -184,7 +188,11 @@ fun SubscriptionScreen(
     }
 
     activeLegalDoc?.let { doc ->
-        LegalDocumentDialog(type = doc, onDismiss = { activeLegalDoc = null })
+        LegalDocumentDialog(
+            type = doc,
+            onDismiss = { activeLegalDoc = null },
+            onShowStatus = { onAction(PlumbArcAction.ShowStatusMessage(it)) },
+        )
     }
 }
 
@@ -496,7 +504,9 @@ private fun PreBillingActivationDialog(planTitle: String, onDismiss: () -> Unit,
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.sub_dialog_preview_dismiss)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_dismiss_activate_preview")) {
+                Text(stringResource(R.string.sub_dialog_preview_dismiss))
+            }
         },
     )
 }

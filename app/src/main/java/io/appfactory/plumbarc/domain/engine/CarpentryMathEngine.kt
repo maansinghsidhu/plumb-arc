@@ -1,5 +1,7 @@
 package io.appfactory.plumbarc.domain.engine
 
+import io.appfactory.plumbarc.domain.model.ComplianceNote
+import io.appfactory.plumbarc.domain.model.ComplianceNoteKey
 import io.appfactory.plumbarc.domain.model.MiterInput
 import io.appfactory.plumbarc.domain.model.MiterMode
 import io.appfactory.plumbarc.domain.model.MiterResult
@@ -99,28 +101,36 @@ object CarpentryMathEngine {
         val comfortIndex = (2.0 * actualRiser) + treadRun
 
         val notes = mutableListOf<String>()
+        val noteSpecs = mutableListOf<ComplianceNote>()
         var compliant = true
         if (actualRiser > IRC_MAX_RISER_IN) {
             compliant = false
             notes += String.format(Locale.US, "Riser %.2f\" exceeds IRC 7.75\" max — add 1 riser.", actualRiser)
+            noteSpecs += ComplianceNote(ComplianceNoteKey.STAIR_RISER_EXCEEDS_MAX, numberArg = actualRiser)
         } else if (actualRiser < IRC_MIN_RISER_IN) {
             compliant = false
             notes += String.format(Locale.US, "Riser %.2f\" is below 4.00\" minimum.", actualRiser)
+            noteSpecs += ComplianceNote(ComplianceNoteKey.STAIR_RISER_BELOW_MIN, numberArg = actualRiser)
         } else {
             notes += String.format(Locale.US, "Riser %.2f\" passes IRC (<= 7.75\").", actualRiser)
+            noteSpecs += ComplianceNote(ComplianceNoteKey.STAIR_RISER_PASS, numberArg = actualRiser)
         }
 
         if (treadRun < IRC_MIN_TREAD_IN) {
             compliant = false
             notes += String.format(Locale.US, "Tread %.2f\" is below IRC 10.00\" minimum.", treadRun)
+            noteSpecs += ComplianceNote(ComplianceNoteKey.STAIR_TREAD_BELOW_MIN, numberArg = treadRun)
         } else {
             notes += String.format(Locale.US, "Tread %.2f\" passes IRC (>= 10.00\").", treadRun)
+            noteSpecs += ComplianceNote(ComplianceNoteKey.STAIR_TREAD_PASS, numberArg = treadRun)
         }
 
         val comfortNote =
             if (comfortIndex in 24.0..26.0) {
+                noteSpecs += ComplianceNote(ComplianceNoteKey.STAIR_COMFORT_IDEAL, numberArg = comfortIndex)
                 String.format(Locale.US, "2R+T = %.2f\" (ideal ergonomic range 24–26\").", comfortIndex)
             } else {
+                noteSpecs += ComplianceNote(ComplianceNoteKey.STAIR_COMFORT_OUTSIDE, numberArg = comfortIndex)
                 String.format(Locale.US, "2R+T = %.2f\" (outside ideal 24–26\" comfort band).", comfortIndex)
             }
         notes += comfortNote
@@ -138,6 +148,7 @@ object CarpentryMathEngine {
             comfortIndex = comfortIndex,
             isIrcCompliant = compliant,
             complianceNotes = notes,
+            noteSpecs = noteSpecs,
         )
     }
 
@@ -153,8 +164,10 @@ object CarpentryMathEngine {
         val isAdaCompliant = slopePercent <= ADA_MAX_SLOPE_PERCENT
 
         val notes = mutableListOf<String>()
+        val noteSpecs = mutableListOf<ComplianceNote>()
         if (isAdaCompliant) {
             notes += String.format(Locale.US, "Slope 1:%.1f (%.2f%%) meets ADA 1:12 max.", ratio, slopePercent)
+            noteSpecs += ComplianceNote(ComplianceNoteKey.RAMP_SLOPE_PASS, numberArg = ratio)
         } else {
             notes +=
                 String.format(
@@ -163,16 +176,21 @@ object CarpentryMathEngine {
                     ratio,
                     slopePercent,
                 )
+            noteSpecs += ComplianceNote(ComplianceNoteKey.RAMP_SLOPE_EXCEEDS, numberArg = ratio)
         }
         if (landingsRequired > 0) {
             notes += "Requires $landingsRequired intermediate 60\"×60\" level landing(s) (rise > 30\")."
+            noteSpecs += ComplianceNote(ComplianceNoteKey.RAMP_LANDINGS_REQUIRED, intArg = landingsRequired)
         } else {
             notes += "Single run within ADA 30\" max rise between landings."
+            noteSpecs += ComplianceNote(ComplianceNoteKey.RAMP_LANDINGS_SINGLE_RUN)
         }
         if (handrailsRequired) {
             notes += "Handrails required on both sides (rise exceeds 6\")."
+            noteSpecs += ComplianceNote(ComplianceNoteKey.RAMP_HANDRAILS_REQUIRED)
         } else {
             notes += "Rise <= 6\": handrails optional under ADA 405.8."
+            noteSpecs += ComplianceNote(ComplianceNoteKey.RAMP_HANDRAILS_OPTIONAL)
         }
 
         return RampResult(
@@ -186,6 +204,7 @@ object CarpentryMathEngine {
             handrailsRequired = handrailsRequired,
             isAdaCompliant = isAdaCompliant,
             complianceNotes = notes,
+            noteSpecs = noteSpecs,
         )
     }
 }

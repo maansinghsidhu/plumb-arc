@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">IRC 楼梯斜梁与 ADA 坡道规划</string>
     <string name="plan_feat_ai">AI 木工排障助手</string>
     <string name="plan_feat_logbook">工地角度记录本 + PDF / PNG 规格表</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">表面测量</string>
+    <string name="miter_saw_label_simple">斜切 %1$.1f° · 倒角 0.0°</string>
+    <string name="miter_saw_label_compound">平放切割：斜切 %1$.1f° · 倒角 %2$.1f°</string>
+    <string name="miter_summary_simple">%1$.1f° 墙角单斜切：将锯台设为 %2$.1f°（角平分 %3$.1f°）。</string>
+    <string name="miter_summary_compound">顶角线（%1$.0f° 弹簧角）用于 %2$.1f° 墙角平放：斜切 %3$.1f°，倒角 %4$.1f°。</string>
+    <string name="note_stair_riser_exceeds">踢板 %1$.2f\" 超过 IRC 7.75\" 上限 — 请增加 1 级。</string>
+    <string name="note_stair_riser_below">踢板 %1$.2f\" 低于 4.00\" 最小值。</string>
+    <string name="note_stair_riser_pass">踢板 %1$.2f\" 符合 IRC（≤ 7.75\"）。</string>
+    <string name="note_stair_tread_below">踏板 %1$.2f\" 低于 IRC 10.00\" 最小值。</string>
+    <string name="note_stair_tread_pass">踏板 %1$.2f\" 符合 IRC（≥ 10.00\"）。</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\"（理想人体工学区间 24–26\"）。</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\"（超出理想舒适区间 24–26\"）。</string>
+    <string name="note_ramp_slope_pass">坡度 1:%1$.1f 符合 ADA 1:12 上限。</string>
+    <string name="note_ramp_slope_exceeds">坡度 1:%1$.1f 超出 ADA 1:12 限制。</string>
+    <string name="note_ramp_landings_required">需设置 %1$d 个 60\"×60\" 水平中间平台（高差 &gt; 30\"）。</string>
+    <string name="note_ramp_landings_single">单段坡道在 ADA 30\" 最大高差范围内。</string>
+    <string name="note_ramp_handrails_required">高差超过 6\"，两侧均须安装扶手。</string>
+    <string name="note_ramp_handrails_optional">高差 ≤ 6\"：依据 ADA 405.8 扶手可选。</string>
+    <string name="advisor_miter_empty_headline">斜切与顶角线设置指南</string>
+    <string name="advisor_miter_empty_verdict">输入墙角与弹簧角以生成精确锯台设置。</string>
+    <string name="advisor_miter_empty_step1">切割前请先用 PlumbArc 水平仪实测墙角。</string>
+    <string name="advisor_miter_crown_headline">复合顶角线锯台设置</string>
+    <string name="advisor_miter_simple_headline">单斜切锯台设置</string>
+    <string name="advisor_miter_warn_nonsquare">检测到非直角墙（%1$.1f°）— 正式切割前先用两块废料试拼。</string>
+    <string name="advisor_miter_warn_over45">斜切角超过 45°：请检查斜切锯定位范围或使用辅助靠山。</string>
+    <string name="advisor_miter_crown_step1">将顶角线平放在锯台上，天花板边靠紧靠山。</string>
+    <string name="advisor_miter_crown_step2">将斜切台调至 %1$.1f°，锯片倒角倾斜至 %2$.1f°。</string>
+    <string name="advisor_miter_crown_step3">内角建议用线锯掏背（Coping）以获得更紧密的接缝。</string>
+    <string name="advisor_miter_crown_step4">务必夹紧木料 — 复合倒角切割若未夹紧会向靠山偏移。</string>
+    <string name="advisor_miter_simple_step1">将木线竖立靠紧靠山，斜切设至 %1$.1f°（倒角 0.0°）。</string>
+    <string name="advisor_miter_simple_step2">第一刀略留余量（+1/32\"），再微调至划线位置。</string>
+    <string name="advisor_miter_simple_step3">将两半在墙角干试拼装，确认外尖角无缝隙。</string>
+    <string name="advisor_stair_empty_headline">IRC 楼梯斜梁审核</string>
+    <string name="advisor_stair_empty_verdict">输入总高度和踏板深以核查 IRC R311.7 合规性。</string>
+    <string name="advisor_stair_empty_step1">放样前请测量完工地面到完工地面的总高差。</string>
+    <string name="advisor_stair_headline">IRC 楼梯规范与放样审核</string>
+    <string name="advisor_stair_verdict_pass">通过 — 符合 IRC R311.7（%1$d 级，%2$.1f° 坡度）</string>
+    <string name="advisor_stair_verdict_check">需检查 — 超出 IRC R311.7 公差</string>
+    <string name="advisor_stair_warn_violation">布局违反 IRC R311.7 限制 — 请在切割前调整级数或踏板。</string>
+    <string name="advisor_stair_warn_steep">坡度 %1$.1f° 较陡 — 请核查 6\'8\" 最小净高。</string>
+    <string name="advisor_stair_step1">选用 2×12 木方（长度 ≥ %1$.1f\"），标记 %2$d 级（%3$.2f\" × %4$.2f\"）。</string>
+    <string name="advisor_stair_step2">设置角尺或圆锯：垂直切角 %1$.1f°，水平底切角 %2$.1f°。</string>
+    <string name="advisor_stair_step3">最底级踢板减去一块完工踏板厚度，使首级高度一致。</string>
+    <string name="advisor_stair_step4">每根斜梁底边至少保留 3.5\" 未切割喉深。</string>
+    <string name="advisor_ramp_empty_headline">ADA 坡道合规审核</string>
+    <string name="advisor_ramp_empty_verdict">输入总高差与目标坡比以验证 ADA 405 规则。</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">无障碍坡道请采用 1:12（8.33%）或更平缓坡度。</string>
+    <string name="advisor_ramp_headline">ADA 405 坡道审核</string>
+    <string name="advisor_ramp_verdict_pass">通过 — 符合 ADA 1:12 标准</string>
+    <string name="advisor_ramp_verdict_fail">不合规 — 坡度过陡</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">坡度陡于 1:12（8.33%）— 请加长水平投影以满足 ADA 405.2。</string>
+    <string name="advisor_ramp_warn_handrails">两侧加装 34\"–38\" 高连续扶手及两端 12\" 延伸段。</string>
+    <string name="advisor_ramp_step1">水平总长：%1$.1f\" (%2$.1f ft)，坡比 1:%3$.1f (%4$.2f° / %5$.2f%%)。</string>
+    <string name="advisor_ramp_step2" formatted="false">扶手间保持至少 36\" 净宽，横向坡度 ≤ 1:48（2.08%）。</string>
+    <string name="advisor_ramp_step3_landings">增设 %1$d 个 60\"×60\" 水平中间休息平台。</string>
+    <string name="advisor_ramp_step3_clear">坡道顶端和底端均需预留 60\"×60\" 水平平台。</string>
+    <string name="advisor_custom_headline">工地木工排障助手</string>
+    <string name="advisor_custom_verdict">已根据当前参数生成离线指导。</string>
+    <string name="advisor_custom_crown_1">先测墙角角度 — 石膏板墙角常见为 88°–92°。</string>
+    <string name="advisor_custom_crown_2">锁定斜切和倒角前确认顶角线弹簧角（通常 38° 或 45°）。</string>
+    <string name="advisor_custom_crown_3">用两段 12\" 废料试切并标明左右墙向再切成品。</string>
+    <string name="advisor_custom_stair_1">整跑楼梯各踢板高度误差保持在 3/8\" 以内（IRC R311.7.5.1）。</string>
+    <string name="advisor_custom_stair_2">建议 2R + T 控制在 24\"–26\" 以获得舒适步幅。</string>
+    <string name="advisor_custom_stair_3">切记在斜梁最底级扣除饰面踏板厚度。</string>
+    <string name="advisor_custom_roof_1">将 PlumbArc 屋面坡度（X:12）置于直椽或封檐板上测量。</string>
+    <string name="advisor_custom_roof_2" formatted="false">室外露台和排水通常需 1–2% 坡度（10–20 mm/m）。</string>
+    <string name="advisor_custom_roof_3">标准沥青瓦通常要求 ≥ 2:12 坡度（推荐 4:12 以上）。</string>
+    <string name="advisor_custom_gen_1">关键放样切割前先执行 2 点 180° 翻转校准。</string>
+    <string name="advisor_custom_gen_2">使用相对零点（去皮）直接传递现有椽条或台面角度。</string>
+    <string name="advisor_custom_gen_3">当前参数上下文：%1$s</string>
+    <string name="advisor_engine_foss">PlumbArc 离线启发式引擎 (FOSS)</string>
+    <string name="advisor_engine_play_local">本地工坊启发式引擎 (离线)</string>
+    <string name="advisor_engine_play_fallback">离线回退引擎 (Gemini 不可用)</string>
+    <string name="status_calibration_reset">校准已重置为出厂 0.0°。</string>
+    <string name="status_tare_cleared">相对零点已清除。</string>
+    <string name="status_tare_locked">相对零点（去皮）已锁定于 %1$s。</string>
+    <string name="status_cal_step1">已采集第 1/2 步。在同一表面旋转手机 180° 后再次点击校准。</string>
+    <string name="status_cal_saved">2 点校准已保存。</string>
+    <string name="status_log_saved">已记录“%1$s”(%2$s)。</string>
+    <string name="status_log_deleted">测量记录已删除。</string>
+    <string name="status_cache_clean">导出缓存已清理干净。</string>
+    <string name="status_cache_cleared">已清除 %1$d 个导出缓存文件。</string>
+    <string name="status_export_failed">导出失败：%1$s</string>
+    <string name="status_plan_switched">方案已切换为 %1$s。</string>
+    <string name="status_pro_active">PlumbArc Pro 已激活。</string>
+    <string name="status_foss_verified">FOSS 版本已验证 — 全部离线工具就绪。</string>
+    <string name="status_play_no_sub">已检查 Google Play — 未发现有效订阅。</string>
+    <string name="status_export_pdf">已导出 PDF 规格表（%1$s，%2$d 条记录）。</string>
+    <string name="status_export_png">已导出 PNG 规格表（%1$s，%2$d 条记录）。</string>
+    <string name="status_export_json">已导出本地备份（%1$s，%2$d 条记录）。</string>
+    <string name="status_signed_in">已登录为 %1$s。</string>
+    <string name="status_signed_out">已退出登录。本地记录和校准数据安全保留在设备上。</string>
+    <string name="status_cloud_synced">云备份已同步（%1$d 条记录）。</string>
+    <string name="status_account_deleted">云账号已删除。离线模式已启用。</string>
 </resources>
+

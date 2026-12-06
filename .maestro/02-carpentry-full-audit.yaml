@@ -1,0 +1,156 @@
+appId: io.appfactory.plumbarc
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_carpentry"
+- assertVisible: "Carpentry & Saw Lab"
+- assertVisible:
+    id: "btn_unlock_pro_preview"
+- takeScreenshot: "maestro-artifacts/buttons/22_carpentry_pro_gate"
+
+- tapOn:
+    id: "btn_unlock_pro_preview_plans"
+- assertVisible: "PlumbArc Plans"
+- takeScreenshot: "maestro-artifacts/buttons/23_carpentry_compare_plans"
+
+- tapOn:
+    id: "btn_subscription_back"
+- assertVisible: "Carpentry & Saw Lab"
+- tapOn:
+    id: "btn_unlock_pro_preview"
+- assertVisible:
+    id: "miter_result_card"
+- takeScreenshot: "maestro-artifacts/buttons/24_carpentry_pro_unlocked"
+
+- tapOn:
+    id: "miter_mode_simple"
+- assertVisible: "Saw Miter.*"
+- takeScreenshot: "maestro-artifacts/buttons/25_carpentry_simple_miter"
+
+- scrollUntilVisible:
+    element:
+      id: "corner_preset_120"
+    direction: DOWN
+- tapOn:
+    id: "corner_preset_120"
+- scrollUntilVisible:
+    element:
+      id: "miter_setting_readout"
+    direction: UP
+- assertVisible: "Saw Miter 30.0°.*"
+- takeScreenshot: "maestro-artifacts/buttons/26_carpentry_corner_120"
+
+- scrollUntilVisible:
+    element:
+      id: "corner_preset_135"
+    direction: DOWN
+- tapOn:
+    id: "corner_preset_135"
+- tapOn:
+    id: "corner_preset_88"
+- tapOn:
+    id: "corner_preset_90"
+- scrollUntilVisible:
+    element:
+      id: "miter_mode_crown"
+    direction: UP
+- tapOn:
+    id: "miter_mode_crown"
+- assertVisible: "Flat Cut:.*"
+- takeScreenshot: "maestro-artifacts/buttons/27_carpentry_compound_crown"
+
+- scrollUntilVisible:
+    element:
+      id: "spring_preset_45"
+    direction: DOWN
+- tapOn:
+    id: "spring_preset_45"
+- scrollUntilVisible:
+    element:
+      id: "miter_setting_readout"
+    direction: UP
+- assertVisible: "Flat Cut: Miter 35.3°.*"
+- takeScreenshot: "maestro-artifacts/buttons/28_carpentry_spring_45"
+
+- scrollUntilVisible:
+    element:
+      id: "spring_preset_52"
+    direction: DOWN
+- tapOn:
+    id: "spring_preset_52"
+- tapOn:
+    id: "spring_preset_38"
+- takeScreenshot: "maestro-artifacts/buttons/29_carpentry_spring_38"
+
+- scrollUntilVisible:
+    element:
+      id: "planner_mode_ramp"
+    direction: DOWN
+- tapOn:
+    id: "planner_mode_ramp"
+- assertVisible:
+    id: "ramp_summary_text"
+- takeScreenshot: "maestro-artifacts/buttons/30_carpentry_ada_ramp"
+
+- tapOn:
+    id: "planner_mode_stair"
+- assertVisible:
+    id: "stair_summary_text"
+- takeScreenshot: "maestro-artifacts/buttons/31_carpentry_stair_stringer"
+
+- scrollUntilVisible:
+    element:
+      id: "ai_audit_crown_btn"
+    direction: DOWN
+- tapOn:
+    id: "ai_audit_crown_btn"
+- scrollUntilVisible:
+    element:
+      id: "ai_response_card"
+    direction: DOWN
+- assertVisible: "Compound Crown Saw Setup"
+- takeScreenshot: "maestro-artifacts/buttons/32_carpentry_ai_crown"
+
+- scrollUntilVisible:
+    element:
+      id: "ai_audit_stair_btn"
+    direction: UP
+- tapOn:
+    id: "ai_audit_stair_btn"
+- scrollUntilVisible:
+    element:
+      id: "ai_response_card"
+    direction: DOWN
+- assertVisible: "IRC Stair Code.*"
+- takeScreenshot: "maestro-artifacts/buttons/33_carpentry_ai_stair"
+
+- scrollUntilVisible:
+    element:
+      id: "ai_audit_ramp_btn"
+    direction: UP
+- tapOn:
+    id: "ai_audit_ramp_btn"
+- scrollUntilVisible:
+    element:
+      id: "ai_response_card"
+    direction: DOWN
+- assertVisible: "ADA 405 Ramp Audit"
+- takeScreenshot: "maestro-artifacts/buttons/34_carpentry_ai_ramp"
+
+- scrollUntilVisible:
+    element:
+      id: "ai_question_input"
+    direction: UP
+- tapOn:
+    id: "ai_question_input"
+- inputText: "roof pitch"
+- hideKeyboard
+- tapOn:
+    id: "ai_ask_btn"
+- scrollUntilVisible:
+    element:
+      id: "ai_response_card"
+    direction: DOWN
+- assertVisible: "Jobsite Carpentry Troubleshooter"
+- takeScreenshot: "maestro-artifacts/buttons/35_carpentry_ai_custom"

@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">Planejador de escada IRC e rampa ADA</string>
     <string name="plan_feat_ai">Assistente IA de carpintaria</string>
     <string name="plan_feat_logbook">Diário de ângulos + fichas técnicas PDF / PNG</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">Medição de superfície</string>
+    <string name="miter_saw_label_simple">Esquadria %1$.1f° · Chanfro 0.0°</string>
+    <string name="miter_saw_label_compound">Corte plano: Esquadria %1$.1f° · Chanfro %2$.1f°</string>
+    <string name="miter_summary_simple">Esquadria simples para canto de %1$.1f°: ajuste a mesa para %2$.1f° (bissetriz %3$.1f°).</string>
+    <string name="miter_summary_compound">Moldura coroa (%1$.0f° mola) em canto de %2$.1f° plana: esquadria %3$.1f°, chanfro %4$.1f°.</string>
+    <string name="note_stair_riser_exceeds">Espelho %1$.2f\" excede máx. IRC 7.75\" — adicione 1 degrau.</string>
+    <string name="note_stair_riser_below">Espelho %1$.2f\" abaixo do mínimo de 4.00\".</string>
+    <string name="note_stair_riser_pass">Espelho %1$.2f\" aprovado no IRC (≤ 7.75\").</string>
+    <string name="note_stair_tread_below">Piso %1$.2f\" abaixo do mínimo IRC 10.00\".</string>
+    <string name="note_stair_tread_pass">Piso %1$.2f\" aprovado no IRC (≥ 10.00\").</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (faixa ergonômica ideal 24–26\").</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (fora da faixa ideal de conforto 24–26\").</string>
+    <string name="note_ramp_slope_pass">Inclinação 1:%1$.1f atende ao máx. ADA 1:12.</string>
+    <string name="note_ramp_slope_exceeds">Inclinação 1:%1$.1f excede o limite ADA 1:12.</string>
+    <string name="note_ramp_landings_required">Requer %1$d patamar(es) nivelado(s) de 60\"×60\" (altura &gt; 30\").</string>
+    <string name="note_ramp_landings_single">Lance único dentro do máximo ADA de 30\" entre patamares.</string>
+    <string name="note_ramp_handrails_required">Corrimãos obrigatórios nos dois lados (altura &gt; 6\").</string>
+    <string name="note_ramp_handrails_optional">Altura ≤ 6\": corrimãos opcionais pela ADA 405.8.</string>
+    <string name="advisor_miter_empty_headline">Guia de esquadria e moldura</string>
+    <string name="advisor_miter_empty_verdict">Informe o ângulo da parede e da mola para gerar os ajustes da serra.</string>
+    <string name="advisor_miter_empty_step1">Meça o canto real com o nível PlumbArc antes de cortar.</string>
+    <string name="advisor_miter_crown_headline">Ajuste composto para moldura coroa</string>
+    <string name="advisor_miter_simple_headline">Ajuste de esquadria simples</string>
+    <string name="advisor_miter_warn_nonsquare">Parede fora de esquadro (%1$.1f°) — teste em duas sobras antes do corte final.</string>
+    <string name="advisor_miter_warn_over45">Esquadria acima de 45°: verifique o batente da serra ou use guia auxiliar.</string>
+    <string name="advisor_miter_crown_step1">Apoie a moldura plana na mesa com a borda do teto contra o batente.</string>
+    <string name="advisor_miter_crown_step2">Ajuste a mesa de esquadria em %1$.1f° e incline o chanfro para %2$.1f°.</string>
+    <string name="advisor_miter_crown_step3">Em cantos internos, considere recortar a peça oposta com serra copo/tico-tico.</string>
+    <string name="advisor_miter_crown_step4">Prenda bem a peça — cortes compostos puxam a moldura para o batente.</string>
+    <string name="advisor_miter_simple_step1">Apoie o rodapé na vertical contra o batente e ajuste a esquadria para %1$.1f° (chanfro 0.0°).</string>
+    <string name="advisor_miter_simple_step2">Corte um pouco maior (+1/32\") no primeiro passe e aproxime da marcação.</string>
+    <string name="advisor_miter_simple_step3">Encaixe as duas metades a seco para conferir zero folga na ponta.</string>
+    <string name="advisor_stair_empty_headline">Auditoria de viga de escada IRC</string>
+    <string name="advisor_stair_empty_verdict">Informe altura total e piso para verificar a norma IRC R311.7.</string>
+    <string name="advisor_stair_empty_step1">Meça de piso acabado a piso acabado antes de riscar a viga.</string>
+    <string name="advisor_stair_headline">Auditoria de código e projeto de escada IRC</string>
+    <string name="advisor_stair_verdict_pass">APROVADO — Conforme IRC R311.7 (%1$d espelhos, %2$.1f°)</string>
+    <string name="advisor_stair_verdict_check">VERIFICAR — Fora das tolerâncias IRC R311.7</string>
+    <string name="advisor_stair_warn_violation">Projeto viola limites IRC R311.7 — ajuste degraus ou profundidade.</string>
+    <string name="advisor_stair_warn_steep">Inclinação de %1$.1f° íngreme — confira pé-direito mínimo de 6\'8\".</string>
+    <string name="advisor_stair_step1">Use madeira 2×12 (≥ %1$.1f\" compr.) e marque %2$d espelhos de %3$.2f\" × %4$.2f\".</string>
+    <string name="advisor_stair_step2">Ajuste esquadro ou serra: corte prumo %1$.1f°, corte assento %2$.1f°.</string>
+    <string name="advisor_stair_step3">Desconte a espessura de um piso acabado no primeiro degrau inferior.</string>
+    <string name="advisor_stair_step4">Deixe ao menos 3.5\" de alma intacta ao longo da borda inferior da viga.</string>
+    <string name="advisor_ramp_empty_headline">Auditoria de rampa ADA</string>
+    <string name="advisor_ramp_empty_verdict">Informe altura total e razão alvo para verificar a norma ADA 405.</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">Mire em 1:12 (8.33%) ou menor para rampas acessíveis.</string>
+    <string name="advisor_ramp_headline">Auditoria de rampa ADA 405</string>
+    <string name="advisor_ramp_verdict_pass">APROVADO — Conforme ADA 1:12</string>
+    <string name="advisor_ramp_verdict_fail">NÃO CONFORME — Íngreme demais para ADA</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">Inclinação maior que 1:12 (8.33%) — aumente o comprimento (ADA 405.2).</string>
+    <string name="advisor_ramp_warn_handrails">Instale corrimãos contínuos de 34\"–38\" dos dois lados com extensões de 12\".</string>
+    <string name="advisor_ramp_step1">Comprimento horizontal: %1$.1f\" (%2$.1f ft) em 1:%3$.1f (%4$.2f° / %5$.2f%%).</string>
+    <string name="advisor_ramp_step2" formatted="false">Mantenha largura livre mínima de 36\" e inclinação transversal ≤ 1:48 (2.08%).</string>
+    <string name="advisor_ramp_step3_landings">Inclua %1$d patamar(es) intermediário(s) nivelado(s) de 60\"×60\".</string>
+    <string name="advisor_ramp_step3_clear">Garanta patamares nivelados de 60\"×60\" no topo e na base da rampa.</string>
+    <string name="advisor_custom_headline">Consultor de marcenaria em obra</string>
+    <string name="advisor_custom_verdict">Orientação offline gerada para seus parâmetros atuais.</string>
+    <string name="advisor_custom_crown_1">Meça o ângulo do canto primeiro — cantos de drywall variam de 88° a 92°.</string>
+    <string name="advisor_custom_crown_2">Confira o ângulo da mola (38° ou 45°) antes de travar chanfro e esquadria.</string>
+    <string name="advisor_custom_crown_3">Teste em duas sobras de 12\" e marque parede esquerda/direita antes do corte final.</string>
+    <string name="advisor_custom_stair_1">Mantenha espelhos uniformes dentro de 3/8\" em todo o lance (IRC R311.7.5.1).</string>
+    <string name="advisor_custom_stair_2">Mire 2R + T entre 24\" e 26\" para passada confortável.</string>
+    <string name="advisor_custom_stair_3">Lembre de subtrair a espessura do piso do primeiro espelho inferior.</string>
+    <string name="advisor_custom_roof_1">Use Inclinação do Telhado (X:12) sobre um caibro ou testeira reta.</string>
+    <string name="advisor_custom_roof_2" formatted="false">Pátios e drenagens exigem geralmente 1–2% de queda (10–20 mm/m).</string>
+    <string name="advisor_custom_roof_3">Telhas asfálticas padrão exigem geralmente ≥ 2:12 (4:12+ recomendado).</string>
+    <string name="advisor_custom_gen_1">Calibre o PlumbArc com giro de 180° em 2 pontos antes de cortes críticos.</string>
+    <string name="advisor_custom_gen_2">Use Zero Relativo (Tara) para transferir o ângulo de um caibro ou bancada.</string>
+    <string name="advisor_custom_gen_3">Contexto ativo: %1$s</string>
+    <string name="advisor_engine_foss">Heurística offline PlumbArc (FOSS)</string>
+    <string name="advisor_engine_play_local">Heurística local de oficina (offline)</string>
+    <string name="advisor_engine_play_fallback">Fallback offline (Gemini indisponível)</string>
+    <string name="status_calibration_reset">Calibração redefinida para 0.0° de fábrica.</string>
+    <string name="status_tare_cleared">Zero relativo limpo.</string>
+    <string name="status_tare_locked">Zero relativo (Tara) travado em %1$s.</string>
+    <string name="status_cal_step1">Etapa 1/2 capturada. Gire o celular 180° na mesma superfície e toque em Calibrar.</string>
+    <string name="status_cal_saved">Calibração de 2 pontos salva.</string>
+    <string name="status_log_saved">Registrado \"%1$s\" (%2$s).</string>
+    <string name="status_log_deleted">Medição removida.</string>
+    <string name="status_cache_clean">O cache de exportação já está limpo.</string>
+    <string name="status_cache_cleared">%1$d arquivo(s) em cache removido(s).</string>
+    <string name="status_export_failed">Falha ao exportar: %1$s</string>
+    <string name="status_plan_switched">Plano alterado para %1$s.</string>
+    <string name="status_pro_active">PlumbArc Pro está ativo.</string>
+    <string name="status_foss_verified">Edição FOSS verificada — ferramentas offline prontas.</string>
+    <string name="status_play_no_sub">Google Play verificado — nenhuma assinatura ativa.</string>
+    <string name="status_export_pdf">Ficha PDF exportada (%1$s, %2$d superfícies).</string>
+    <string name="status_export_png">Ficha PNG exportada (%1$s, %2$d superfícies).</string>
+    <string name="status_export_json">Backup local exportado (%1$s, %2$d registros).</string>
+    <string name="status_signed_in">Conectado como %1$s.</string>
+    <string name="status_signed_out">Desconectado. Seus registros locais e calibração seguem salvos.</string>
+    <string name="status_cloud_synced">Backup na nuvem sincronizado (%1$d registros).</string>
+    <string name="status_account_deleted">Conta na nuvem excluída. Modo offline ativo.</string>
 </resources>
+

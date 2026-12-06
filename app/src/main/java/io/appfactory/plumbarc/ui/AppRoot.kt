@@ -165,8 +165,8 @@ private fun AppRootEffects(
             }
         }
     }
-    LaunchedEffect(uiState.statusMessage, uiState.latestExportResult) {
-        val message = uiState.statusMessage ?: return@LaunchedEffect
+    LaunchedEffect(uiState.statusMessage, uiState.statusUiText, uiState.latestExportResult) {
+        val message = uiState.statusUiText?.resolve(context) ?: uiState.statusMessage ?: return@LaunchedEffect
         val exportResult = uiState.latestExportResult
         val result =
             snackbarHostState.showSnackbar(

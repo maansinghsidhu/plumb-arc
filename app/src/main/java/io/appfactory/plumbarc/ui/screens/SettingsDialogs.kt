@@ -99,6 +99,7 @@ fun LanguagePickerDialog(onDismiss: () -> Unit) {
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
+                            .testTag("lang_option_${tag.ifEmpty { "system" }}")
                             .selectable(
                                 selected = selected,
                                 role = Role.RadioButton,
@@ -119,7 +120,10 @@ fun LanguagePickerDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_lang_cancel"),
+            ) {
                 Text(stringResource(R.string.action_cancel))
             }
         },
@@ -145,7 +149,9 @@ fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_logout")) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }
@@ -192,7 +198,9 @@ fun DeleteAccountStepOneDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_delete_step1")) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }
@@ -335,7 +343,9 @@ fun ClearCacheConfirmDialog(onDismiss: () -> Unit, onConfirmClear: () -> Unit) {
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_clear_cache")) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }
