@@ -325,19 +325,8 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("logbook_title_input").performScrollTo().performTextInput("North Rafter")
         composeRule.onNodeWithTag("logbook_save_tag_roof").performScrollTo().performClick()
         composeRule.onNodeWithTag("logbook_save_btn").performScrollTo().performClick()
-        runCatching {
-            composeRule.waitUntil(timeoutMillis = 5_000) {
-                composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty()
-            }
-        }.getOrElse { err ->
-            val st = harness.viewModel.uiState.value
-            val btnBounds = composeRule.onNodeWithTag("logbook_save_btn").fetchSemanticsNode().boundsInRoot
-            val tree = composeRule.onRoot().printToString().take(2500)
-            throw AssertionError(
-                "Save timeout: logs=${st.logs.size}, tier=${st.tier}, status=${st.statusMessage}, " +
-                    "btnBounds=$btnBounds, tree=$tree",
-                err,
-            )
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty()
         }
         harness.viewModel.onAction(PlumbArcAction.ClearStatusMessage)
         composeRule.waitForIdle()
@@ -349,20 +338,9 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag("btn_export_pdf").performScrollTo()
         composeRule.onNodeWithTag("logbook_filter_all").performScrollTo().performClick()
-        runCatching {
-            composeRule.waitUntil(timeoutMillis = 5_000) {
-                composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty() &&
-                    composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().isNotEmpty()
-            }
-        }.getOrElse { err ->
-            val st = harness.viewModel.uiState.value
-            val cards = composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().size
-            val dels = composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().size
-            throw AssertionError(
-                "Filter All timeout: tag=${st.selectedLogTag}, logs=${st.logs.size}, " +
-                    "filtered=${st.filteredLogs.size}, cards=$cards, dels=$dels",
-                err,
-            )
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty() &&
+                composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().isNotEmpty()
         }
 
         composeRule.onNodeWithTag("btn_export_png").performScrollTo().performClick()
