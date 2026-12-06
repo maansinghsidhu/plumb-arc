@@ -7,17 +7,17 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.printToString
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.SavedStateHandle
 import androidx.room.Room
@@ -366,8 +366,18 @@ class AppRootUiTest {
         }
 
         composeRule.onNodeWithTag("btn_export_png").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            harness.viewModel.uiState.value.latestExportResult != null
+        runCatching {
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                harness.viewModel.uiState.value.latestExportResult != null
+            }
+        }.getOrElse { err ->
+            val st = harness.viewModel.uiState.value
+            val btnNode = composeRule.onNodeWithTag("btn_export_png").fetchSemanticsNode()
+            throw AssertionError(
+                "Export PNG timeout: status=${st.statusMessage}, logs=${st.logs.size}, " +
+                    "bounds=${btnNode.boundsInRoot}, win=${btnNode.boundsInWindow}",
+                err,
+            )
         }
         assertTrue(harness.viewModel.uiState.value.latestExportResult!!.file.exists())
         harness.viewModel.onAction(PlumbArcAction.ClearStatusMessage)
@@ -397,12 +407,16 @@ class AppRootUiTest {
                 harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
             }
         }.getOrElse { err ->
-            val st = harness.viewModel.uiState.value
+            val stBefore = harness.viewModel.uiState.value
             val node = composeRule.onNodeWithTag("settings_unit_roof_pitch").fetchSemanticsNode()
-            val tree = composeRule.onRoot().printToString().take(2500)
+            composeRule.onNodeWithTag("settings_unit_roof_pitch")
+                .performSemanticsAction(SemanticsActions.OnClick)
+            composeRule.waitForIdle()
+            val stAfter = harness.viewModel.uiState.value
             throw AssertionError(
-                "Settings unit timeout: unit=${st.preferences.selectedUnit}, " +
-                    "bounds=${node.boundsInRoot}, win=${node.boundsInWindow}, tree=$tree",
+                "Settings unit timeout: unitBefore=${stBefore.preferences.selectedUnit}, " +
+                    "unitAfterSem=${stAfter.preferences.selectedUnit}, " +
+                    "bounds=${node.boundsInRoot}, win=${node.boundsInWindow}",
                 err,
             )
         }
