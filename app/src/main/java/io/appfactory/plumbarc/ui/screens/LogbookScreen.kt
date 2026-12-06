@@ -226,7 +226,7 @@ private fun SaveReadingFormCard(
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        modifier = Modifier.fillMaxWidth().testTag("logbook_entry_card"),
+        modifier = Modifier.fillMaxWidth().testTag("logbook_save_form_card"),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
