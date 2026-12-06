@@ -349,11 +349,20 @@ class AppRootUiTest {
                 harness.viewModel.uiState.value.latestExportResult != null
             }
         }.getOrElse { err ->
-            val st = harness.viewModel.uiState.value
+            val stBefore = harness.viewModel.uiState.value
+            composeRule.onNodeWithTag("btn_export_png").performSemanticsAction(SemanticsActions.OnClick)
+            runCatching {
+                composeRule.waitUntil(timeoutMillis = 2_000) {
+                    harness.viewModel.uiState.value.latestExportResult != null ||
+                        harness.viewModel.uiState.value.statusMessage != null
+                }
+            }
+            val stAfterSem = harness.viewModel.uiState.value
             val btnNode = composeRule.onNodeWithTag("btn_export_png").fetchSemanticsNode()
-            throw AssertionError(
-                "Export PNG timeout: status=${st.statusMessage}, logs=${st.logs.size}, " +
-                    "bounds=${btnNode.boundsInRoot}, win=${btnNode.boundsInWindow}",
+            failWith(
+                "Export PNG timeout: before=${stBefore.statusMessage}, " +
+                    "afterSemRes=${stAfterSem.latestExportResult != null}, afterSemSt=${stAfterSem.statusMessage}, " +
+                    "bounds=${btnNode.boundsInRoot}",
                 err,
             )
         }
@@ -387,14 +396,24 @@ class AppRootUiTest {
         }.getOrElse { err ->
             val stBefore = harness.viewModel.uiState.value
             val node = composeRule.onNodeWithTag("settings_unit_roof_pitch").fetchSemanticsNode()
-            composeRule.onNodeWithTag("settings_unit_roof_pitch")
-                .performSemanticsAction(SemanticsActions.OnClick)
-            composeRule.waitForIdle()
-            val stAfter = harness.viewModel.uiState.value
-            throw AssertionError(
-                "Settings unit timeout: unitBefore=${stBefore.preferences.selectedUnit}, " +
-                    "unitAfterSem=${stAfter.preferences.selectedUnit}, " +
-                    "bounds=${node.boundsInRoot}, win=${node.boundsInWindow}",
+            composeRule.onNodeWithTag("settings_unit_roof_pitch").performSemanticsAction(SemanticsActions.OnClick)
+            runCatching {
+                composeRule.waitUntil(timeoutMillis = 2_000) {
+                    harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
+                }
+            }
+            val stAfterSem = harness.viewModel.uiState.value
+            harness.viewModel.onAction(PlumbArcAction.SelectUnit(SlopeUnit.ROOF_PITCH))
+            runCatching {
+                composeRule.waitUntil(timeoutMillis = 2_000) {
+                    harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
+                }
+            }
+            val stAfterVm = harness.viewModel.uiState.value
+            failWith(
+                "Settings unit timeout: before=${stBefore.preferences.selectedUnit}, " +
+                    "afterSem=${stAfterSem.preferences.selectedUnit}, afterVm=${stAfterVm.preferences.selectedUnit}, " +
+                    "bounds=${node.boundsInRoot}",
                 err,
             )
         }
@@ -487,4 +506,6 @@ class AppRootUiTest {
             tempDir.deleteRecursively()
         }
     }
+
+    private fun failWith(message: String, cause: Throwable): Nothing = throw AssertionError(message, cause)
 }
