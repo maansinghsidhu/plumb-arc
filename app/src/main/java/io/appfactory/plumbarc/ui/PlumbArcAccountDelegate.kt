@@ -1,5 +1,6 @@
 package io.appfactory.plumbarc.ui
 
+import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.platform.AccountAuthRepository
 import io.appfactory.plumbarc.platform.AccountState
 import io.appfactory.plumbarc.platform.CloudSyncRepository
@@ -15,7 +16,7 @@ internal class PlumbArcAccountDelegate(
     private val cloudSyncRepository: CloudSyncRepository,
     private val localState: MutableStateFlow<PlumbArcUiState>,
     private val stateProvider: () -> PlumbArcUiState,
-    private val postStatus: (String) -> Unit,
+    private val postStatus: (String, UiText?) -> Unit,
 ) {
     fun handle(action: PlumbArcAction) {
         when (action) {
@@ -56,6 +57,7 @@ internal class PlumbArcAccountDelegate(
                             authSucceededEvent = true,
                             latestExportResult = null,
                             statusMessage = "Signed in as ${signedIn.displayName}.",
+                            statusUiText = UiText.Resource(R.string.status_signed_in, signedIn.displayName),
                         )
                     }
                 }.onFailure { err ->
@@ -103,9 +105,12 @@ internal class PlumbArcAccountDelegate(
                     logs = state.logs,
                     preferences = state.preferences,
                 ).onSuccess {
-                    postStatus("Cloud backup synced (${state.logs.size} surface logs).")
+                    postStatus(
+                        "Cloud backup synced (${state.logs.size} surface logs).",
+                        UiText.Resource(R.string.status_cloud_synced, state.logs.size),
+                    )
                 }.onFailure { err ->
-                    postStatus(err.message ?: "Cloud sync unavailable offline.")
+                    postStatus(err.message ?: "Cloud sync unavailable offline.", null)
                 }
         }
     }
@@ -114,7 +119,10 @@ internal class PlumbArcAccountDelegate(
         scope.launch {
             accountAuthRepository.signOut()
             cloudSyncRepository.clearLocalSyncMetadata()
-            postStatus("Signed out. Your local logs and calibration remain safe on this device.")
+            postStatus(
+                "Signed out. Your local logs and calibration remain safe on this device.",
+                UiText.Resource(R.string.status_signed_out),
+            )
         }
     }
 
@@ -134,6 +142,7 @@ internal class PlumbArcAccountDelegate(
                             authLoading = false,
                             latestExportResult = null,
                             statusMessage = err.message ?: "Could not delete account right now.",
+                            statusUiText = null,
                         )
                     }
                 }
@@ -150,6 +159,7 @@ internal class PlumbArcAccountDelegate(
                         deleteAccountReauthRequired = null,
                         latestExportResult = null,
                         statusMessage = "Cloud account and synced backups deleted. Offline mode active.",
+                        statusUiText = UiText.Resource(R.string.status_account_deleted),
                     )
                 }
             }

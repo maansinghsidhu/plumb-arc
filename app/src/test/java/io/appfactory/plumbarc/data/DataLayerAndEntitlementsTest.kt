@@ -257,7 +257,7 @@ class DataLayerAndEntitlementsTest {
     }
 
     @Test
-    fun specSheetExporterGeneratesUniqueFilesAndHandlesMoreThanEighteenLogs() = runBlocking {
+    fun specSheetExporterGeneratesUniqueFilesAndHandlesMoreThanEighteenLogs(): Unit = runBlocking {
         val context = RuntimeEnvironment.getApplication()
         val exporter = SpecSheetExporter(context)
         val logs =
@@ -282,9 +282,21 @@ class DataLayerAndEntitlementsTest {
             assertTrue(png2.file.exists())
             assertTrue(json1.file.exists())
             assertFalse(png1.file.name == png2.file.name)
-            // Verify exportPdf handles Robolectric's headless PdfDocument gracefully via Result
+            val pngHeader = png1.file.readBytes().take(4)
+            assertEquals(listOf(0x89.toByte(), 0x50.toByte(), 0x4E.toByte(), 0x47.toByte()), pngHeader)
+            val jsonBody = json1.file.readText()
+            assertTrue(jsonBody.contains("Surface 1"))
+            assertTrue(jsonBody.contains("DEGREES"))
+            // PdfDocument on headless Robolectric may succeed or throw UnsupportedOperationException
             val pdfResult = exporter.exportPdf(logs, null, null)
-            assertTrue(pdfResult.isSuccess || pdfResult.isFailure)
+            pdfResult
+                .onSuccess { pdf ->
+                    assertTrue(pdf.file.exists())
+                    assertTrue(pdf.file.length() > 0L)
+                    assertEquals("application/pdf", pdf.mimeType)
+                }.onFailure { err ->
+                    assertTrue("Unexpected PDF failure: $err", err is RuntimeException || err is LinkageError)
+                }
         } finally {
             exporter.clearExportCache()
         }

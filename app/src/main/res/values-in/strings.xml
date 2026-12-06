@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">Perencana Tangga IRC &amp; Rampa ADA</string>
     <string name="plan_feat_ai">Asisten Masalah Pertukangan AI</string>
     <string name="plan_feat_logbook">Catatan Sudut Proyek + Lembar Spek PDF / PNG</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">Pengukuran Permukaan</string>
+    <string name="miter_saw_label_simple">Miter %1$.1f° · Bevel 0.0°</string>
+    <string name="miter_saw_label_compound">Potong Datar: Miter %1$.1f° · Bevel %2$.1f°</string>
+    <string name="miter_summary_simple">Miter sederhana sudut dinding %1$.1f°: atur meja gergaji ke %2$.1f° (bisektor %3$.1f°).</string>
+    <string name="miter_summary_compound">Lis mahkota (%1$.0f° spring) sudut %2$.1f° datar: miter %3$.1f°, bevel %4$.1f°.</string>
+    <string name="note_stair_riser_exceeds">Tinggi anak tangga %1$.2f\" melebihi batas IRC 7.75\" — tambah 1 anak tangga.</string>
+    <string name="note_stair_riser_below">Tinggi anak tangga %1$.2f\" di bawah minimum 4.00\".</string>
+    <string name="note_stair_riser_pass">Tinggi anak tangga %1$.2f\" lolos IRC (≤ 7.75\").</string>
+    <string name="note_stair_tread_below">Pijakan %1$.2f\" di bawah minimum IRC 10.00\".</string>
+    <string name="note_stair_tread_pass">Pijakan %1$.2f\" lolos IRC (≥ 10.00\").</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (rentang ergonomis ideal 24–26\").</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (di luar rentang nyaman ideal 24–26\").</string>
+    <string name="note_ramp_slope_pass">Kemiringan 1:%1$.1f memenuhi maks ADA 1:12.</string>
+    <string name="note_ramp_slope_exceeds">Kemiringan 1:%1$.1f melebihi batas ADA 1:12.</string>
+    <string name="note_ramp_landings_required">Perlu %1$d bordes datar 60\"×60\" di tengah (tinggi &gt; 30\").</string>
+    <string name="note_ramp_landings_single">Satu bentang dalam batas tinggi ADA 30\" antar bordes.</string>
+    <string name="note_ramp_handrails_required">Pegangan tangan wajib di kedua sisi (tinggi &gt; 6\").</string>
+    <string name="note_ramp_handrails_optional">Tinggi ≤ 6\": pegangan tangan opsional menurut ADA 405.8.</string>
+    <string name="advisor_miter_empty_headline">Panduan Setelan Miter &amp; Mahkota</string>
+    <string name="advisor_miter_empty_verdict">Masukkan sudut dinding dan sudut spring untuk setelan gergaji.</string>
+    <string name="advisor_miter_empty_step1">Ukur sudut asli dengan waterpas PlumbArc sebelum memotong.</string>
+    <string name="advisor_miter_crown_headline">Setelan Gergaji Lis Mahkota Majemuk</string>
+    <string name="advisor_miter_simple_headline">Setelan Gergaji Miter Sederhana</string>
+    <string name="advisor_miter_warn_nonsquare">Dinding tidak siku (%1$.1f°) — uji pada dua potongan sisa sebelum memotong bahan jadi.</string>
+    <string name="advisor_miter_warn_over45">Sudut miter di atas 45°: cek batas detent gergaji atau pakai pagar bantu.</string>
+    <string name="advisor_miter_crown_step1">Letakkan lis mahkota datar di meja gergaji dengan sisi plafon menempel ke pagar.</string>
+    <string name="advisor_miter_crown_step2">Atur meja miter ke %1$.1f° dan miringkan bilah bevel ke %2$.1f°.</string>
+    <string name="advisor_miter_crown_step3">Untuk sudut dalam, pertimbangkan teknik coping dengan gergaji coping agar rapat.</string>
+    <string name="advisor_miter_crown_step4">Jepit bahan dengan kuat — potongan majemuk menarik lis ke arah pagar.</string>
+    <string name="advisor_miter_simple_step1">Berdirikan lis vertikal menempel pagar dan atur miter %1$.1f° (bevel 0.0°).</string>
+    <string name="advisor_miter_simple_step2">Potong sedikit lebih panjang (+1/32\") dulu lalu rapikan hingga pas garis.</string>
+    <string name="advisor_miter_simple_step3">Coba gabungkan kedua sisi di sudut dinding untuk memastikan tanpa celah.</string>
+    <string name="advisor_stair_empty_headline">Audit Ibu Tangga IRC</string>
+    <string name="advisor_stair_empty_verdict">Masukkan total tinggi dan lebar pijakan untuk cek IRC R311.7.</string>
+    <string name="advisor_stair_empty_step1">Ukur tinggi lantai jadi ke lantai jadi sebelum membuat garis potong.</string>
+    <string name="advisor_stair_headline">Audit Kode &amp; Tata Letak Tangga IRC</string>
+    <string name="advisor_stair_verdict_pass">LULUS — Sesuai IRC R311.7 (%1$d tangga, kemiringan %2$.1f°)</string>
+    <string name="advisor_stair_verdict_check">PERLU CEK — Di luar toleransi IRC R311.7</string>
+    <string name="advisor_stair_warn_violation">Desain melanggar batas IRC R311.7 — ubah jumlah anak tangga atau pijakan.</string>
+    <string name="advisor_stair_warn_steep">Kemiringan %1$.1f° curam — pastikan ruang kepala minimal 6\'8\".</string>
+    <string name="advisor_stair_step1">Gunakan kayu 2×12 (panjang ≥ %1$.1f\") dan tandai %2$d tangga (%3$.2f\" × %4$.2f\").</string>
+    <string name="advisor_stair_step2">Atur siku atau gergaji: potong tegak %1$.1f°, potong datar %2$.1f°.</string>
+    <string name="advisor_stair_step3">Kurangi tinggi tangga terbawah sebesar tebal satu papan pijakan jadi.</string>
+    <string name="advisor_stair_step4">Sisakan minimal 3.5\" kedalaman kayu utuh di bagian bawah ibu tangga.</string>
+    <string name="advisor_ramp_empty_headline">Audit Kepatuhan Ramp ADA</string>
+    <string name="advisor_ramp_empty_verdict">Masukkan total tinggi dan rasio target untuk cek aturan ADA 405.</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">Targetkan 1:12 (8.33%) atau lebih landai untuk ramp aksesibel.</string>
+    <string name="advisor_ramp_headline">Audit Ramp ADA 405</string>
+    <string name="advisor_ramp_verdict_pass">LULUS — Sesuai ADA 1:12</string>
+    <string name="advisor_ramp_verdict_fail">TIDAK SESUAI — Terlalu Curam untuk ADA</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">Lebih curam dari 1:12 (8.33%) — perpanjang bentang horizontal (ADA 405.2).</string>
+    <string name="advisor_ramp_warn_handrails">Pasang pegangan kontinu setinggi 34\"–38\" di kedua sisi (+12\" ujung).</string>
+    <string name="advisor_ramp_step1">Total bentang horizontal: %1$.1f\" (%2$.1f ft) pada 1:%3$.1f (%4$.2f° / %5$.2f%%).</string>
+    <string name="advisor_ramp_step2" formatted="false">Pertahankan lebar bersih min 36\" antar pegangan dan miring melintang ≤ 1:48 (2.08%).</string>
+    <string name="advisor_ramp_step3_landings">Sertakan %1$d bordes istirahat datar 60\"×60\" di tengah.</string>
+    <string name="advisor_ramp_step3_clear">Sediakan bordes datar 60\"×60\" di bagian atas dan bawah ramp.</string>
+    <string name="advisor_custom_headline">Asisten Pertukangan Lapangan</string>
+    <string name="advisor_custom_verdict">Panduan offline dibuat untuk parameter tata letak aktif Anda.</string>
+    <string name="advisor_custom_crown_1">Ukur sudut dinding dulu — sudut gypsum sering berkisar 88°–92°.</string>
+    <string name="advisor_custom_crown_2">Pastikan sudut spring lis (38° atau 45°) sebelum mengunci miter dan bevel.</string>
+    <string name="advisor_custom_crown_3">Uji pada dua potongan sisa 12\" dan tandai arah kiri/kanan dinding.</string>
+    <string name="advisor_custom_stair_1">Jaga keseragaman tinggi anak tangga dalam selisih 3/8\" (IRC R311.7.5.1).</string>
+    <string name="advisor_custom_stair_2">Targetkan 2R + T antara 24\" dan 26\" untuk langkah nyaman.</string>
+    <string name="advisor_custom_stair_3">Ingat kurangi tebal papan pijakan pada anak tangga paling bawah.</string>
+    <string name="advisor_custom_roof_1">Gunakan Kemiringan Atap (X:12) PlumbArc pada kaso atau lisplank lurus.</string>
+    <string name="advisor_custom_roof_2" formatted="false">Teras dan saluran luar biasanya butuh kemiringan 1–2% (10–20 mm/m).</string>
+    <string name="advisor_custom_roof_3">Sirap aspal standar umumnya butuh kemiringan ≥ 2:12 (disarankan 4:12+).</string>
+    <string name="advisor_custom_gen_1">Kalibrasi PlumbArc dengan balik 180° 2 titik sebelum pemotongan penting.</string>
+    <string name="advisor_custom_gen_2">Gunakan Nol Relatif (Tare) untuk menyalin kemiringan kaso atau meja yang ada.</string>
+    <string name="advisor_custom_gen_3">Konteks tata letak aktif: %1$s</string>
+    <string name="advisor_engine_foss">Heuristik Offline PlumbArc (FOSS)</string>
+    <string name="advisor_engine_play_local">Heuristik Bengkel Lokal (Offline)</string>
+    <string name="advisor_engine_play_fallback">Cadangan Offline (Gemini Tidak Tersedia)</string>
+    <string name="status_calibration_reset">Kalibrasi direset ke 0.0° pabrik.</string>
+    <string name="status_tare_cleared">Nol relatif dihapus.</string>
+    <string name="status_tare_locked">Nol relatif (Tare) dikunci di %1$s.</string>
+    <string name="status_cal_step1">Langkah 1/2 direkam. Putar ponsel 180° di bidang sama lalu ketuk Kalibrasi lagi.</string>
+    <string name="status_cal_saved">Kalibrasi 2 titik disimpan.</string>
+    <string name="status_log_saved">Tercatat \"%1$s\" (%2$s).</string>
+    <string name="status_log_deleted">Pengukuran dihapus.</string>
+    <string name="status_cache_clean">Cache ekspor sudah bersih.</string>
+    <string name="status_cache_cleared">%1$d file cache ekspor dihapus.</string>
+    <string name="status_export_failed">Ekspor gagal: %1$s</string>
+    <string name="status_plan_switched">Paket beralih ke %1$s.</string>
+    <string name="status_pro_active">PlumbArc Pro aktif.</string>
+    <string name="status_foss_verified">Edisi FOSS terverifikasi — semua alat offline siap.</string>
+    <string name="status_play_no_sub">Google Play diperiksa — tidak ada langganan aktif.</string>
+    <string name="status_export_pdf">Lembar spek PDF diekspor (%1$s, %2$d permukaan).</string>
+    <string name="status_export_png">Lembar spek PNG diekspor (%1$s, %2$d permukaan).</string>
+    <string name="status_export_json">Cadangan lokal diekspor (%1$s, %2$d catatan).</string>
+    <string name="status_signed_in">Masuk sebagai %1$s.</string>
+    <string name="status_signed_out">Keluar. Catatan lokal dan kalibrasi tetap aman di perangkat.</string>
+    <string name="status_cloud_synced">Cadangan cloud disinkronkan (%1$d catatan).</string>
+    <string name="status_account_deleted">Akun cloud dihapus. Mode offline aktif.</string>
 </resources>
+

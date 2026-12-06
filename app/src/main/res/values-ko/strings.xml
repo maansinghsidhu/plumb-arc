@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">IRC 계단 옆판 &amp; ADA 경사로 플래너</string>
     <string name="plan_feat_ai">AI 목공 문제 해결사</string>
     <string name="plan_feat_logbook">현장 각도 기록장 + PDF / PNG 사양서</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">표면 측정</string>
+    <string name="miter_saw_label_simple">마이터 %1$.1f° · 베벨 0.0°</string>
+    <string name="miter_saw_label_compound">평면 절단: 마이터 %1$.1f° · 베벨 %2$.1f°</string>
+    <string name="miter_summary_simple">%1$.1f° 벽 모서리 단순 마이터: 톱 테이블을 %2$.1f°로 설정 (이등분 %3$.1f°).</string>
+    <string name="miter_summary_compound">크라운 몰딩(%1$.0f° 스프링) %2$.1f° 모서리 평면 절단: 마이터 %3$.1f°, 베벨 %4$.1f°.</string>
+    <string name="note_stair_riser_exceeds">챌판 %1$.2f\"가 IRC 최대 7.75\" 초과 — 계단 수 1 추가.</string>
+    <string name="note_stair_riser_below">챌판 %1$.2f\"가 최소 4.00\" 미만입니다.</string>
+    <string name="note_stair_riser_pass">챌판 %1$.2f\" IRC 적합 (≤ 7.75\").</string>
+    <string name="note_stair_tread_below">디딤판 %1$.2f\"가 IRC 최소 10.00\" 미만입니다.</string>
+    <string name="note_stair_tread_pass">디딤판 %1$.2f\" IRC 적합 (≥ 10.00\").</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (이상적인 보행 범위 24–26\").</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (이상적 범위 24–26\" 벗어남).</string>
+    <string name="note_ramp_slope_pass">경사 1:%1$.1f — ADA 최대 1:12 기준 충족.</string>
+    <string name="note_ramp_slope_exceeds">경사 1:%1$.1f — ADA 1:12 제한 초과.</string>
+    <string name="note_ramp_landings_required">높이 30\" 초과로 60\"×60\" 수평 참 %1$d개 필요.</string>
+    <string name="note_ramp_landings_single">단일 경사로 ADA 최대 높이 30\" 이내.</string>
+    <string name="note_ramp_handrails_required">높이 6\" 초과로 양측 손잡이 필수.</string>
+    <string name="note_ramp_handrails_optional">높이 ≤ 6\": ADA 405.8 기준 손잡이 선택 사항.</string>
+    <string name="advisor_miter_empty_headline">마이터 &amp; 크라운 설정 가이드</string>
+    <string name="advisor_miter_empty_verdict">벽 각도와 스프링 각도를 입력해 정확한 톱 설정을 생성하세요.</string>
+    <string name="advisor_miter_empty_step1">절단 전 PlumbArc 수평계로 실제 모서리를 측정하세요.</string>
+    <string name="advisor_miter_crown_headline">복합 크라운 톱 설정</string>
+    <string name="advisor_miter_simple_headline">단순 마이터 톱 설정</string>
+    <string name="advisor_miter_warn_nonsquare">비직각 벽(%1$.1f°) 감지 — 마감재 절단 전 자투리 2개로 시험 맞춤하세요.</string>
+    <string name="advisor_miter_warn_over45">마이터 각도 45° 초과: 톱 멈춤 범위를 확인하거나 보조 펜스를 사용하세요.</string>
+    <string name="advisor_miter_crown_step1">크라운 몰딩을 테이블에 평평히 놓고 천장 쪽 모서리를 펜스에 댑니다.</string>
+    <string name="advisor_miter_crown_step2">마이터 테이블을 %1$.1f°로, 날 베벨을 %2$.1f°로 기울입니다.</string>
+    <string name="advisor_miter_crown_step3">안쪽 모서리는 코핑 톱으로 오려내면 틈새 없이 맞물립니다.</string>
+    <string name="advisor_miter_crown_step4">부재를 단단히 클램프하세요 — 복합 베벨 절단은 펜스 쪽으로 끌릴 수 있습니다.</string>
+    <string name="advisor_miter_simple_step1">몰딩을 펜스에 수직으로 세우고 마이터 %1$.1f°(베벨 0.0°)로 설정하세요.</string>
+    <string name="advisor_miter_simple_step2">첫 절단은 약간 길게(+1/32\") 잘라 기준선에 맞춰 다듬으세요.</string>
+    <string name="advisor_miter_simple_step3">두 부재를 모서리에 가조립해 바깥 틈이 없는지 확인하세요.</string>
+    <string name="advisor_stair_empty_headline">IRC 계단 스트링거 점검</string>
+    <string name="advisor_stair_empty_verdict">총 높이와 디딤판 길이를 입력해 IRC R311.7 준수를 확인하세요.</string>
+    <string name="advisor_stair_empty_step1">마름질 전 마감 바닥 간 총 높이를 측정하세요.</string>
+    <string name="advisor_stair_headline">IRC 계단 규정 및 배치 점검</string>
+    <string name="advisor_stair_verdict_pass">적합 — IRC R311.7 준수 (%1$d 단, %2$.1f° 경사)</string>
+    <string name="advisor_stair_verdict_check">확인 필요 — IRC R311.7 허용 오차 초과</string>
+    <string name="advisor_stair_warn_violation">IRC R311.7 기준 위반 — 절단 전 단수 또는 디딤판 깊이를 조정하세요.</string>
+    <string name="advisor_stair_warn_steep">경사 %1$.1f°는 가파름 — 최소 머리 공간 6\'8\"을 확인하세요.</string>
+    <string name="advisor_stair_step1">2×12 목재(≥ %1$.1f\" 길이)에 %2$d개 챌판(%3$.2f\" × %4$.2f\")을 표시하세요.</string>
+    <string name="advisor_stair_step2">직각자 또는 원형톱 설정: 수직 절단 %1$.1f°, 수평 받침 절단 %2$.1f°.</string>
+    <string name="advisor_stair_step3">첫 단 높이가 같아지도록 맨 아래 챌판에서 마감 디딤판 두께만큼 뺍니다.</string>
+    <string name="advisor_stair_step4">스트링거 하단 가장자리에 최소 3.5\"의 절단되지 않은 목 두께를 남기세요.</string>
+    <string name="advisor_ramp_empty_headline">ADA 경사로 규정 점검</string>
+    <string name="advisor_ramp_empty_verdict">총 높이와 목표 비율을 입력해 ADA 405 경사 규정을 확인하세요.</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">접근성 경사로는 1:12(8.33%) 이하로 설계하세요.</string>
+    <string name="advisor_ramp_headline">ADA 405 경사로 점검</string>
+    <string name="advisor_ramp_verdict_pass">적합 — ADA 1:12 준수</string>
+    <string name="advisor_ramp_verdict_fail">부적합 — ADA 기준보다 가파름</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">1:12(8.33%)보다 가파름 — ADA 405.2 충족을 위해 수평 길이를 늘리세요.</string>
+    <string name="advisor_ramp_warn_handrails">양쪽에 높이 34\"–38\" 연속 손잡이와 12\" 상하단 연장을 설치하세요.</string>
+    <string name="advisor_ramp_step1">총 수평 길이: %1$.1f\" (%2$.1f ft), 1:%3$.1f (%4$.2f° / %5$.2f%%).</string>
+    <string name="advisor_ramp_step2" formatted="false">손잡이 사이 최소 유효 폭 36\" 및 횡경사 ≤ 1:48(2.08%)을 유지하세요.</string>
+    <string name="advisor_ramp_step3_landings">중간 60\"×60\" 수평 참을 %1$d개 포함하세요.</string>
+    <string name="advisor_ramp_step3_clear">경사로 상단과 하단에 60\"×60\" 수평 참을 확보하세요.</string>
+    <string name="advisor_custom_headline">현장 목공 트러블슈터</string>
+    <string name="advisor_custom_verdict">현재 배치 파라미터에 대한 오프라인 안내가 생성되었습니다.</string>
+    <string name="advisor_custom_crown_1">벽 모서리 각도를 먼저 측정하세요 — 석고보드 코너는 흔히 88°–92°입니다.</string>
+    <string name="advisor_custom_crown_2">베벨과 마이터 스톱을 잠그기 전 스프링 각도(보통 38°/45°)를 확인하세요.</string>
+    <string name="advisor_custom_crown_3">12\" 자투리 2개로 시험 절단하고 좌/우 벽 방향을 표시하세요.</string>
+    <string name="advisor_custom_stair_1">전체 계단에서 개별 챌판 오차를 3/8\" 이내로 균일하게 유지하세요(IRC R311.7.5.1).</string>
+    <string name="advisor_custom_stair_2">편안한 보행을 위해 2R + T를 24\"–26\" 범위로 맞추세요.</string>
+    <string name="advisor_custom_stair_3">맨 아래 스트링거에서 마감 디딤판 두께를 빼는 것을 잊지 마세요.</string>
+    <string name="advisor_custom_roof_1">직선 서까래나 처마널에 PlumbArc 지붕 경사(X:12)를 대고 측정하세요.</string>
+    <string name="advisor_custom_roof_2" formatted="false">외부 테라스/배수는 보통 1–2% 경사(10–20 mm/m)가 필요합니다.</string>
+    <string name="advisor_custom_roof_3">표준 아스팔트 슁글은 일반적으로 ≥ 2:12(4:12+ 권장)가 필요합니다.</string>
+    <string name="advisor_custom_gen_1">중요한 절단 전 2점 180° 반전 보정을 수행하세요.</string>
+    <string name="advisor_custom_gen_2">기존 서까래나 상판 각도를 그대로 옮기려면 상대 영점(테어)을 쓰세요.</string>
+    <string name="advisor_custom_gen_3">현재 작업 컨텍스트: %1$s</string>
+    <string name="advisor_engine_foss">PlumbArc 오프라인 휴리스틱 (FOSS)</string>
+    <string name="advisor_engine_play_local">로컬 공방 휴리스틱 (오프라인)</string>
+    <string name="advisor_engine_play_fallback">오프라인 폴백 (Gemini 사용 불가)</string>
+    <string name="status_calibration_reset">보정이 공장 초기화 0.0°로 재설정되었습니다.</string>
+    <string name="status_tare_cleared">상대 영점이 해제되었습니다.</string>
+    <string name="status_tare_locked">상대 영점(테어)이 %1$s에 고정되었습니다.</string>
+    <string name="status_cal_step1">1/2단계 완료. 같은 면에서 폰을 180° 돌려 보정을 다시 누르세요.</string>
+    <string name="status_cal_saved">2점 보정이 저장되었습니다.</string>
+    <string name="status_log_saved">\"%1$s\" (%2$s) 기록됨.</string>
+    <string name="status_log_deleted">측정값이 삭제되었습니다.</string>
+    <string name="status_cache_clean">내보내기 캐시가 이미 비어 있습니다.</string>
+    <string name="status_cache_cleared">캐시된 내보내기 파일 %1$d개를 삭제했습니다.</string>
+    <string name="status_export_failed">내보내기 실패: %1$s</string>
+    <string name="status_plan_switched">플랜을 %1$s(으)로 전환했습니다.</string>
+    <string name="status_pro_active">PlumbArc Pro가 활성화되었습니다.</string>
+    <string name="status_foss_verified">FOSS 에디션 확인됨 — 모든 오프라인 도구 준비 완료.</string>
+    <string name="status_play_no_sub">Google Play 확인 완료 — 활성 구독이 없습니다.</string>
+    <string name="status_export_pdf">PDF 사양서 내보내기 완료 (%1$s, %2$d개).</string>
+    <string name="status_export_png">PNG 사양서 내보내기 완료 (%1$s, %2$d개).</string>
+    <string name="status_export_json">로컬 백업 내보내기 완료 (%1$s, %2$d개).</string>
+    <string name="status_signed_in">%1$s(으)로 로그인되었습니다.</string>
+    <string name="status_signed_out">로그아웃되었습니다. 로컬 기록과 보정값은 기기에 안전하게 보관됩니다.</string>
+    <string name="status_cloud_synced">클라우드 백업 동기화 완료 (%1$d개).</string>
+    <string name="status_account_deleted">클라우드 계정이 삭제되었습니다. 오프라인 모드가 활성화되었습니다.</string>
 </resources>
+

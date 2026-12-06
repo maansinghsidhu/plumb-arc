@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">IRC 階段ささら桁 &amp; ADA スロープ設計</string>
     <string name="plan_feat_ai">AI 木工トラブルシューター</string>
     <string name="plan_feat_logbook">角度ログブック + PDF / PNG 仕様書出力</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">表面測定</string>
+    <string name="miter_saw_label_simple">マイター %1$.1f° · ベベル 0.0°</string>
+    <string name="miter_saw_label_compound">平置きカット: マイター %1$.1f° · ベベル %2$.1f°</string>
+    <string name="miter_summary_simple">%1$.1f° の壁角用シンプルマイター: 鋸テーブルを %2$.1f° に設定（二等分 %3$.1f°）。</string>
+    <string name="miter_summary_compound">回り縁（スプリング角 %1$.0f°）を %2$.1f° の壁角で平置き: マイター %3$.1f°、ベベル %4$.1f°。</string>
+    <string name="note_stair_riser_exceeds">蹴上げ %1$.2f\" が IRC 上限 7.75\" を超過 — 段数を1増やしてください。</string>
+    <string name="note_stair_riser_below">蹴上げ %1$.2f\" が最小値 4.00\" 未満です。</string>
+    <string name="note_stair_riser_pass">蹴上げ %1$.2f\" は IRC 適合です（≤ 7.75\"）。</string>
+    <string name="note_stair_tread_below">踏面 %1$.2f\" が IRC 最小値 10.00\" 未満です。</string>
+    <string name="note_stair_tread_pass">踏面 %1$.2f\" は IRC 適合です（≥ 10.00\"）。</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\"（理想的な歩幅範囲 24–26\"）。</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\"（理想範囲 24–26\" 外）。</string>
+    <string name="note_ramp_slope_pass">勾配 1:%1$.1f は ADA 上限 1:12 に適合。</string>
+    <string name="note_ramp_slope_exceeds">勾配 1:%1$.1f は ADA 上限 1:12 を超過。</string>
+    <string name="note_ramp_landings_required">高さ 30\" 超のため 60\"×60\" 水平踊り場が %1$d か所必要です。</string>
+    <string name="note_ramp_landings_single">単一スロープで ADA 上限 30\" 以内です。</string>
+    <string name="note_ramp_handrails_required">高さ 6\" 超のため両側に手すりが必要です。</string>
+    <string name="note_ramp_handrails_optional">高さ ≤ 6\": ADA 405.8 により手すりは任意です。</string>
+    <string name="advisor_miter_empty_headline">マイター＆回り縁ガイド</string>
+    <string name="advisor_miter_empty_verdict">壁角とスプリング角を入力して鋸設定を生成してください。</string>
+    <string name="advisor_miter_empty_step1">切断前に PlumbArc 水準器で実際の壁角を測定してください。</string>
+    <string name="advisor_miter_crown_headline">複合回り縁ソー設定</string>
+    <string name="advisor_miter_simple_headline">シンプルマイターソー設定</string>
+    <string name="advisor_miter_warn_nonsquare">非直角壁（%1$.1f°）を検出 — 本切りの前に端材2本で仮合わせしてください。</string>
+    <string name="advisor_miter_warn_over45">マイター角が 45° 超です。デテント範囲または補助フェンスを確認してください。</string>
+    <string name="advisor_miter_crown_step1">回り縁をテーブルに平置きし、天井側エッジをフェンスに当てます。</string>
+    <string name="advisor_miter_crown_step2">マイターテーブルを %1$.1f°、ブレード傾斜（ベベル）を %2$.1f° に設定します。</string>
+    <string name="advisor_miter_crown_step3">入隅では相手材をコッピングソーで留め加工すると密着します。</string>
+    <string name="advisor_miter_crown_step4">材料を確実にクランプしてください。複合傾斜切りはフェンス側に引き込まれます。</string>
+    <string name="advisor_miter_simple_step1">見切り材をフェンスに垂直に立て、マイター %1$.1f°（ベベル 0.0°）に設定します。</string>
+    <string name="advisor_miter_simple_step2">1回目は少し長め（+1/32\"）に切り、墨線に合わせて詰めてください。</string>
+    <string name="advisor_miter_simple_step3">両部材を壁角に仮合わせし、外角に隙間がないか確認してください。</string>
+    <string name="advisor_stair_empty_headline">IRC 階段ささら桁チェック</string>
+    <string name="advisor_stair_empty_verdict">総高さと踏面を入力して IRC R311.7 適合性を確認してください。</string>
+    <string name="advisor_stair_empty_step1">墨付け前に仕上げ床から仕上げ床までの総高さを測ってください。</string>
+    <string name="advisor_stair_headline">IRC 階段基準＆レイアウト診断</string>
+    <string name="advisor_stair_verdict_pass">適合 — IRC R311.7 準拠（%1$d 段、勾配 %2$.1f°）</string>
+    <string name="advisor_stair_verdict_check">要確認 — IRC R311.7 許容範囲外</string>
+    <string name="advisor_stair_warn_violation">IRC R311.7 基準に違反 — 切断前に段数または踏面を調整してください。</string>
+    <string name="advisor_stair_warn_steep">勾配 %1$.1f° は急です — 最小頭上高さ 6\'8\" を確認してください。</string>
+    <string name="advisor_stair_step1">2×12 材（長さ ≥ %1$.1f\"）を使い、%2$d 段（%3$.2f\" × %4$.2f\"）を墨付けします。</string>
+    <string name="advisor_stair_step2">指矩または丸鋸を設定: 垂直切り %1$.1f°、水平座切り %2$.1f°。</string>
+    <string name="advisor_stair_step3">最下段の蹴上げから踏板1枚分の厚さを引き、初段の高さを揃えます。</string>
+    <string name="advisor_stair_step4">各ささら桁の下端に少なくとも 3.5\" の未切断スロート深さを残してください。</string>
+    <string name="advisor_ramp_empty_headline">ADA スロープ適合診断</string>
+    <string name="advisor_ramp_empty_verdict">総高さと目標勾配比を入力して ADA 405 を確認してください。</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">バリアフリースロープは 1:12（8.33%）以下を目標にしてください。</string>
+    <string name="advisor_ramp_headline">ADA 405 スロープ診断</string>
+    <string name="advisor_ramp_verdict_pass">適合 — ADA 1:12 準拠</string>
+    <string name="advisor_ramp_verdict_fail">不適合 — ADA 基準より急勾配</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">1:12（8.33%）より急です — ADA 405.2 に合わせて水平距離を伸ばしてください。</string>
+    <string name="advisor_ramp_warn_handrails">両側に高さ 34\"–38\" の連続手すり（上下 12\" 延長）を設置してください。</string>
+    <string name="advisor_ramp_step1">水平延長: %1$.1f\" (%2$.1f ft)、勾配 1:%3$.1f (%4$.2f° / %5$.2f%%)。</string>
+    <string name="advisor_ramp_step2" formatted="false">手すり間の有効幅 36\" 以上、横断勾配 ≤ 1:48（2.08%）を確保してください。</string>
+    <string name="advisor_ramp_step3_landings">途中に 60\"×60\" の水平踊り場を %1$d か所設けてください。</string>
+    <string name="advisor_ramp_step3_clear">スロープ上下端に 60\"×60\" の水平スペースを確保してください。</string>
+    <string name="advisor_custom_headline">現場木工トラブルシューター</string>
+    <string name="advisor_custom_verdict">現在の設定値に基づくオフラインガイダンスを生成しました。</string>
+    <string name="advisor_custom_crown_1">まず壁角を測定してください。石膏ボードの角は 88°–92° のことが多いです。</string>
+    <string name="advisor_custom_crown_2">ベベルとマイターを固定する前にスプリング角（通常 38° または 45°）を確認。</string>
+    <string name="advisor_custom_crown_3">12\" 端材2本で試し切りし、左右壁向きをマーキングしてから本切りします。</string>
+    <string name="advisor_custom_stair_1">全段の蹴上げ差を 3/8\" 以内に揃えてください（IRC R311.7.5.1）。</string>
+    <string name="advisor_custom_stair_2">快適な歩幅のため 2R + T を 24\"–26\" にしてください。</string>
+    <string name="advisor_custom_stair_3">最下段から仕上げ踏板厚を引くのを忘れないでください。</string>
+    <string name="advisor_custom_roof_1">垂木や鼻隠し板に PlumbArc の屋根勾配（X:12）を当てて計測します。</string>
+    <string name="advisor_custom_roof_2" formatted="false">屋外テラスや排水には通常 1–2% 勾配（10–20 mm/m）が必要です。</string>
+    <string name="advisor_custom_roof_3">標準アスファルトシングルは一般に ≥ 2:12（4:12 以上推奨）が必要です。</string>
+    <string name="advisor_custom_gen_1">重要な墨出し・切断前に2点 180° 反転校正を実施してください。</string>
+    <string name="advisor_custom_gen_2">既存部材の勾配をそのまま移すには相対ゼロ（風袋）を使用します。</string>
+    <string name="advisor_custom_gen_3">現在の作業コンテキスト: %1$s</string>
+    <string name="advisor_engine_foss">PlumbArc オフライン推論 (FOSS)</string>
+    <string name="advisor_engine_play_local">ローカル工房推論 (オフライン)</string>
+    <string name="advisor_engine_play_fallback">オフラインフォールバック (Gemini 利用不可)</string>
+    <string name="status_calibration_reset">校正を工場出荷時の 0.0° にリセットしました。</string>
+    <string name="status_tare_cleared">相対ゼロを解除しました。</string>
+    <string name="status_tare_locked">相対ゼロ（風袋）を %1$s に固定しました。</string>
+    <string name="status_cal_step1">ステップ 1/2 取得完了。同じ面で端末を 180° 回転し、再度「校正」をタップ。</string>
+    <string name="status_cal_saved">2点校正を保存しました。</string>
+    <string name="status_log_saved">「%1$s」(%2$s) を記録しました。</string>
+    <string name="status_log_deleted">測定記録を削除しました。</string>
+    <string name="status_cache_clean">エクスポートキャッシュは既に空です。</string>
+    <string name="status_cache_cleared">%1$d 件のキャッシュファイルを削除しました。</string>
+    <string name="status_export_failed">エクスポート失敗: %1$s</string>
+    <string name="status_plan_switched">プランを %1$s に切り替えました。</string>
+    <string name="status_pro_active">PlumbArc Pro が有効です。</string>
+    <string name="status_foss_verified">FOSS 版を確認済み — 全オフライン機能が利用可能です。</string>
+    <string name="status_play_no_sub">Google Play を確認 — 有効なサブスクリプションはありません。</string>
+    <string name="status_export_pdf">PDF 仕様書を出力しました (%1$s、%2$d 件)。</string>
+    <string name="status_export_png">PNG 仕様書を出力しました (%1$s、%2$d 件)。</string>
+    <string name="status_export_json">ローカルバックアップを出力しました (%1$s、%2$d 件)。</string>
+    <string name="status_signed_in">%1$s としてサインインしました。</string>
+    <string name="status_signed_out">サインアウトしました。ローカル記録と校正データは端末に保持されます。</string>
+    <string name="status_cloud_synced">クラウドバックアップを同期しました（%1$d 件）。</string>
+    <string name="status_account_deleted">クラウドアカウントを削除しました。オフラインモードが有効です。</string>
 </resources>
+

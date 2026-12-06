@@ -14,7 +14,7 @@
     <string name="nav_level">Waage</string>
     <string name="nav_carpentry">Holzbau</string>
     <string name="nav_logbook">Logbuch</string>
-    <string name="nav_settings">Einstellungen</string>
+    <string name="nav_settings">Optionen</string>
 
     <!-- Common Actions & Labels -->
     <string name="action_back">Zurück</string>
@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">IRC-Treppenwangen- &amp; ADA-Rampenplaner</string>
     <string name="plan_feat_ai">KI-Holzbau-Problemlöser</string>
     <string name="plan_feat_logbook">Winkellogbuch + PDF- / PNG-Datenblätter</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">Flächenmessung</string>
+    <string name="miter_saw_label_simple">Gehrung %1$.1f° · Neigung 0.0°</string>
+    <string name="miter_saw_label_compound">Flachschnitt: Gehrung %1$.1f° · Neigung %2$.1f°</string>
+    <string name="miter_summary_simple">Einfache Gehrung für %1$.1f° Ecke: Sägetisch auf %2$.1f° stellen (Winkelhalbierende %3$.1f°).</string>
+    <string name="miter_summary_compound">Zierleiste (%1$.0f° Winkel) an %2$.1f° Ecke flach: Gehrung %3$.1f°, Neigung %4$.1f°.</string>
+    <string name="note_stair_riser_exceeds">Steigung %1$.2f\" überschreitet IRC-Max 7.75\" — 1 Stufe hinzufügen.</string>
+    <string name="note_stair_riser_below">Steigung %1$.2f\" liegt unter dem Minimum von 4.00\".</string>
+    <string name="note_stair_riser_pass">Steigung %1$.2f\" erfüllt IRC (≤ 7.75\").</string>
+    <string name="note_stair_tread_below">Auftritt %1$.2f\" liegt unter dem IRC-Minimum von 10.00\".</string>
+    <string name="note_stair_tread_pass">Auftritt %1$.2f\" erfüllt IRC (≥ 10.00\").</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (ideales Schrittmaß 24–26\").</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (außerhalb des idealen Bereichs 24–26\").</string>
+    <string name="note_ramp_slope_pass">Gefälle 1:%1$.1f erfüllt ADA-Max 1:12.</string>
+    <string name="note_ramp_slope_exceeds">Gefälle 1:%1$.1f überschreitet ADA-Limit 1:12.</string>
+    <string name="note_ramp_landings_required">Erfordert %1$d Zwischenpodest(e) 60\"×60\" (Höhe &gt; 30\").</string>
+    <string name="note_ramp_landings_single">Einzellauf innerhalb der max. ADA-Höhe von 30\".</string>
+    <string name="note_ramp_handrails_required">Beidseitige Handläufe erforderlich (Höhe &gt; 6\").</string>
+    <string name="note_ramp_handrails_optional">Höhe ≤ 6\": Handläufe nach ADA 405.8 optional.</string>
+    <string name="advisor_miter_empty_headline">Gehrungs- &amp; Zierleisten-Guide</string>
+    <string name="advisor_miter_empty_verdict">Wand- und Leistenwinkel eingeben für exakte Sägedaten.</string>
+    <string name="advisor_miter_empty_step1">Echte Ecke vor dem Schnitt mit der PlumbArc-Waage messen.</string>
+    <string name="advisor_miter_crown_headline">Kombi-Zierleisten-Setup</string>
+    <string name="advisor_miter_simple_headline">Einfaches Gehrungssägen-Setup</string>
+    <string name="advisor_miter_warn_nonsquare">Nicht rechtwinklige Ecke (%1$.1f°) — zwei Reststücke vorab testen.</string>
+    <string name="advisor_miter_warn_over45">Gehrung über 45°: Rastanschlag prüfen oder Hilfsanschlag nutzen.</string>
+    <string name="advisor_miter_crown_step1">Zierleiste flach auflegen, Deckenkante an den Sägeanschlag.</string>
+    <string name="advisor_miter_crown_step2">Gehrungstisch auf %1$.1f° und Sägeblatt-Neigung auf %2$.1f° stellen.</string>
+    <string name="advisor_miter_crown_step3">Bei Innenecken Gegenschnitt mit Laubsäge ausklinken für dichte Fugen.</string>
+    <string name="advisor_miter_crown_step4">Leiste fest spannen — Kombischnitte ziehen sonst zum Anschlag.</string>
+    <string name="advisor_miter_simple_step1">Leiste senkrecht an den Anschlag stellen, Gehrung %1$.1f° (Neigung 0.0°).</string>
+    <string name="advisor_miter_simple_step2">Ersten Schnitt minimal länger (+1/32\") lassen und herantasten.</string>
+    <string name="advisor_miter_simple_step3">Beide Teile trocken an die Ecke halten, um Spaltfreiheit zu prüfen.</string>
+    <string name="advisor_stair_empty_headline">IRC-Treppenwangen-Prüfung</string>
+    <string name="advisor_stair_empty_verdict">Gesamthöhe und Auftritt eingeben für IRC R311.7 Prüfung.</string>
+    <string name="advisor_stair_empty_step1">Fertigfußboden zu Fertigfußboden vor dem Anreißen messen.</string>
+    <string name="advisor_stair_headline">IRC-Treppennorm &amp; Maßprüfung</string>
+    <string name="advisor_stair_verdict_pass">BESTANDEN — IRC R311.7 konform (%1$d Steigungen, %2$.1f°)</string>
+    <string name="advisor_stair_verdict_check">PRÜFEN — Außerhalb IRC R311.7 Toleranzen</string>
+    <string name="advisor_stair_warn_violation">Entwurf verletzt IRC R311.7 — Stufenzahl oder Auftritt anpassen.</string>
+    <string name="advisor_stair_warn_steep">Neigung %1$.1f° ist steil — mindestens 6\'8\" Durchgangshöhe prüfen.</string>
+    <string name="advisor_stair_step1">2×12-Holz (≥ %1$.1f\" lang) nutzen und %2$d Steigungen (%3$.2f\" × %4$.2f\") anreißen.</string>
+    <string name="advisor_stair_step2">Winkel/Säge einstellen: Lotschnitt %1$.1f°, Sohlschnitt %2$.1f°.</string>
+    <string name="advisor_stair_step3">Unterste Steigung um eine Stufendicke kürzen für gleichmäßigen Antritt.</string>
+    <string name="advisor_stair_step4">Mindestens 3.5\" Restquerschnitt entlang der Wangenunterkante belassen.</string>
+    <string name="advisor_ramp_empty_headline">ADA-Rampen-Prüfung</string>
+    <string name="advisor_ramp_empty_verdict">Gesamthöhe und Verhältnis eingeben für ADA 405 Prüfung.</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">Für barrierefreie Rampen 1:12 (8.33%) oder flacher wählen.</string>
+    <string name="advisor_ramp_headline">ADA 405 Rampen-Prüfung</string>
+    <string name="advisor_ramp_verdict_pass">BESTANDEN — ADA 1:12 konform</string>
+    <string name="advisor_ramp_verdict_fail">NICHT KONFORM — Zu steil für ADA</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">Steiler als 1:12 (8.33%) — Lauflänge für ADA 405.2 verlängern.</string>
+    <string name="advisor_ramp_warn_handrails">Durchgehende Handläufe (34\"–38\") beidseitig mit 12\" Überstand montieren.</string>
+    <string name="advisor_ramp_step1">Horizontale Länge: %1$.1f\" (%2$.1f ft) bei 1:%3$.1f (%4$.2f° / %5$.2f%%).</string>
+    <string name="advisor_ramp_step2" formatted="false">Mindestens 36\" lichte Breite und Quergefälle ≤ 1:48 (2.08%) einhalten.</string>
+    <string name="advisor_ramp_step3_landings">%1$d ebenes 60\"×60\" Zwischenpodest(e) einplanen.</string>
+    <string name="advisor_ramp_step3_clear">Ebene 60\"×60\" Podeste am Anfang und Ende vorsehen.</string>
+    <string name="advisor_custom_headline">Baustellen-Holzbauberater</string>
+    <string name="advisor_custom_verdict">Offline-Hinweise für deine aktiven Parameter erstellt.</string>
+    <string name="advisor_custom_crown_1">Wandwinkel zuerst messen — Trockenbauecken haben oft 88°–92°.</string>
+    <string name="advisor_custom_crown_2">Leistenwinkel (38° oder 45°) vor dem Fixieren der Anschläge prüfen.</string>
+    <string name="advisor_custom_crown_3">An zwei 12\"-Reststücken testen und links/rechts markieren.</string>
+    <string name="advisor_custom_stair_1">Steigungen über den gesamten Lauf auf 3/8\" genau gleich halten (IRC R311.7.5.1).</string>
+    <string name="advisor_custom_stair_2">2R + T zwischen 24\" und 26\" für angenehmes Gehen anstreben.</string>
+    <string name="advisor_custom_stair_3">Dicke der untersten Trittstufe an der Wange abziehen.</string>
+    <string name="advisor_custom_roof_1">PlumbArc Dachneigung (X:12) auf einem geraden Sparren nutzen.</string>
+    <string name="advisor_custom_roof_2" formatted="false">Terrassen/Abflüsse benötigen meist 1–2% Gefälle (10–20 mm/m).</string>
+    <string name="advisor_custom_roof_3">Standard-Bitumenschindeln erfordern meist ≥ 2:12 (4:12+ empfohlen).</string>
+    <string name="advisor_custom_gen_1">PlumbArc vor kritischen Schnitten mit 2-Punkt-180°-Umschlag kalibrieren.</string>
+    <string name="advisor_custom_gen_2">Tara (Relativ-Null) nutzen, um vorhandene Neigungen direkt zu übertragen.</string>
+    <string name="advisor_custom_gen_3">Aktiver Kontext: %1$s</string>
+    <string name="advisor_engine_foss">PlumbArc Offline-Heuristik (FOSS)</string>
+    <string name="advisor_engine_play_local">Lokale Werkstatt-Heuristik (Offline)</string>
+    <string name="advisor_engine_play_fallback">Offline-Fallback (Gemini nicht verfügbar)</string>
+    <string name="status_calibration_reset">Kalibrierung auf Werkswert 0.0° zurückgesetzt.</string>
+    <string name="status_tare_cleared">Relative Nullung aufgehoben.</string>
+    <string name="status_tare_locked">Relative Nullung (Tara) bei %1$s fixiert.</string>
+    <string name="status_cal_step1">Schritt 1/2 erfasst. Telefon auf derselben Fläche um 180° drehen und erneut tippen.</string>
+    <string name="status_cal_saved">2-Punkt-Kalibrierung gespeichert.</string>
+    <string name="status_log_saved">„%1$s“ (%2$s) gespeichert.</string>
+    <string name="status_log_deleted">Messung entfernt.</string>
+    <string name="status_cache_clean">Export-Cache ist bereits sauber.</string>
+    <string name="status_cache_cleared">%1$d zwischengespeicherte Exportdatei(en) gelöscht.</string>
+    <string name="status_export_failed">Export fehlgeschlagen: %1$s</string>
+    <string name="status_plan_switched">Tarif gewechselt zu %1$s.</string>
+    <string name="status_pro_active">PlumbArc Pro ist aktiv.</string>
+    <string name="status_foss_verified">FOSS-Version verifiziert — alle Offline-Tools bereit.</string>
+    <string name="status_play_no_sub">Google Play geprüft — kein aktives Abo gefunden.</string>
+    <string name="status_export_pdf">PDF-Datenblatt exportiert (%1$s, %2$d Flächen).</string>
+    <string name="status_export_png">PNG-Datenblatt exportiert (%1$s, %2$d Flächen).</string>
+    <string name="status_export_json">Lokales Backup exportiert (%1$s, %2$d Einträge).</string>
+    <string name="status_signed_in">Angemeldet als %1$s.</string>
+    <string name="status_signed_out">Abgemeldet. Lokale Logs und Kalibrierung bleiben sicher auf dem Gerät.</string>
+    <string name="status_cloud_synced">Cloud-Backup synchronisiert (%1$d Logs).</string>
+    <string name="status_account_deleted">Cloud-Konto gelöscht. Offline-Modus aktiv.</string>
 </resources>
+

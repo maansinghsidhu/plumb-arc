@@ -47,7 +47,7 @@
     <string name="slope_unit_percent_label">نسبة الميل</string>
     <string name="slope_unit_percent_short" formatted="false">% ميل</string>
     <string name="slope_unit_pitch_label">ميل السقف</string>
-    <string name="slope_unit_pitch_short">الميل</string>
+    <string name="slope_unit_pitch_short">ميل السقف</string>
     <string name="slope_unit_mm_label">مم / متر</string>
     <string name="slope_unit_mm_short">mm/m</string>
 
@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">مخطط عوارض الدرج IRC ومنحدرات ADA</string>
     <string name="plan_feat_ai">مستشار النجارة بالذكاء الاصطناعي</string>
     <string name="plan_feat_logbook">سجل زوايا الموقع + أوراق مواصفات PDF / PNG</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">قياس السطح</string>
+    <string name="miter_saw_label_simple">القطع المائل %1$.1f° · الشطف 0.0°</string>
+    <string name="miter_saw_label_compound">قطع مسطح: مائل %1$.1f° · شطف %2$.1f°</string>
+    <string name="miter_summary_simple">قطع مائل بسيط لركن جدار %1$.1f°: اضبط الطاولة على %2$.1f° (منصف %3$.1f°).</string>
+    <string name="miter_summary_compound">كرنيش (ميل %1$.0f°) على ركن %2$.1f° مسطح: مائل %3$.1f°، شطف %4$.1f°.</string>
+    <string name="note_stair_riser_exceeds">القائمة %1$.2f\" تتجاوز حد IRC البالغ 7.75\" — أضف درجة.</string>
+    <string name="note_stair_riser_below">القائمة %1$.2f\" أقل من الحد الأدنى 4.00\".</string>
+    <string name="note_stair_riser_pass">القائمة %1$.2f\" مطابقة لكود IRC (≤ 7.75\").</string>
+    <string name="note_stair_tread_below">النائمة %1$.2f\" أقل من حد IRC الأدنى 10.00\".</string>
+    <string name="note_stair_tread_pass">النائمة %1$.2f\" مطابقة لكود IRC (≥ 10.00\").</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (النطاق المريح المثالي 24–26\").</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (خارج نطاق الراحة المثالي 24–26\").</string>
+    <string name="note_ramp_slope_pass">الميل 1:%1$.1f مطابق للحد الأقصى ADA 1:12.</string>
+    <string name="note_ramp_slope_exceeds">الميل 1:%1$.1f يتجاوز حد ADA 1:12.</string>
+    <string name="note_ramp_landings_required">يتطلب %1$d استراحة وسطية مستوية 60\"×60\" (الارتفاع &gt; 30\").</string>
+    <string name="note_ramp_landings_single">مسار واحد ضمن حد ADA الأقصى 30\" بين الاستراحات.</string>
+    <string name="note_ramp_handrails_required">الدرابزين مطلوب على الجانبين (الارتفاع &gt; 6\").</string>
+    <string name="note_ramp_handrails_optional">الارتفاع ≤ 6\": الدرابزين اختياري وفق ADA 405.8.</string>
+    <string name="advisor_miter_empty_headline">دليل القطع المائل والكرانيش</string>
+    <string name="advisor_miter_empty_verdict">أدخل زاوية الجدار وزاوية الميل لتوليد إعدادات المنشار.</string>
+    <string name="advisor_miter_empty_step1">قس الزاوية الفعلية بميزان PlumbArc قبل القص.</string>
+    <string name="advisor_miter_crown_headline">إعداد منشار الكرنيش المركب</string>
+    <string name="advisor_miter_simple_headline">إعداد منشار القطع المائل البسيط</string>
+    <string name="advisor_miter_warn_nonsquare">تم رصد جدار غير قائم (%1$.1f°) — اختبر على قطعتين قبل القص النهائي.</string>
+    <string name="advisor_miter_warn_over45">الزاوية تتجاوز 45°: تحقق من نطاق توقف المنشار أو استخدم مسندًا إضافيًا.</string>
+    <string name="advisor_miter_crown_step1">ضع الكرنيش مسطحًا على الطاولة مع حافة السقف ملاصقة للمسند.</string>
+    <string name="advisor_miter_crown_step2">اضبط طاولة القطع على %1$.1f° وأمل الشفرة بزاوية شطف %2$.1f°.</string>
+    <string name="advisor_miter_crown_step3">للزوايا الداخلية، فكّر في تفريغ القطعة المقابلة بمنشار أركت لإحكام الوصلة.</string>
+    <string name="advisor_miter_crown_step4">ثبّت الخشب بالمشبك جيدًا — القطع المركب يسحب الكرنيش نحو المسند.</string>
+    <string name="advisor_miter_simple_step1">أسند الحلية عموديًا على المسند واضبط المائل على %1$.1f° (شطف 0.0°).</string>
+    <string name="advisor_miter_simple_step2">اقطع أطول قليلًا (+1/32\") في المرة الأولى ثم اقترب من خط العلامة.</string>
+    <string name="advisor_miter_simple_step3">طابق القطعتين جافتين على الركن للتحقق من عدم وجود فراغ.</string>
+    <string name="advisor_stair_empty_headline">تدقيق عوارض الدرج IRC</string>
+    <string name="advisor_stair_empty_verdict">أدخل الارتفاع الكلي وعمق الدرجة لفحص التوافق مع IRC R311.7.</string>
+    <string name="advisor_stair_empty_step1">قس الارتفاع من الأرضية المشطبة إلى الأرضية المشطبة قبل التخطيط.</string>
+    <string name="advisor_stair_headline">تدقيق كود وتخطيط الدرج IRC</string>
+    <string name="advisor_stair_verdict_pass">ناجح — مطابق لكود IRC R311.7 (%1$d قائمة، ميل %2$.1f°)</string>
+    <string name="advisor_stair_verdict_check">يتطلب مراجعة — خارج سماحيات IRC R311.7</string>
+    <string name="advisor_stair_warn_violation">التخطيط يخالف حدود IRC R311.7 — عدّل عدد القوائم أو عمق النائمة.</string>
+    <string name="advisor_stair_warn_steep">الميل %1$.1f° حاد — تحقق من خلوص الرأس الأدنى 6\'8\".</string>
+    <string name="advisor_stair_step1">استخدم خشب 2×12 (بطول ≥ %1$.1f\") وحدد %2$d قائمة بمقاس %3$.2f\" × %4$.2f\".</string>
+    <string name="advisor_stair_step2">اضبط الزاوية أو المنشار: القص العمودي %1$.1f°، قص القاعدة %2$.1f°.</string>
+    <string name="advisor_stair_step3">أنقص القائمة السفلية بمقدار سماكة درجة تشطيب واحدة لتتساوى الدرجة الأولى.</string>
+    <string name="advisor_stair_step4">اترك عمقًا لا يقل عن 3.5\" دون قص أسفل كل عارضة.</string>
+    <string name="advisor_ramp_empty_headline">تدقيق توافق منحدر ADA</string>
+    <string name="advisor_ramp_empty_verdict">أدخل الارتفاع الكلي والنسبة المستهدفة لفحص قواعد ADA 405.</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">استهدف نسبة 1:12 (8.33%) أو ألطف للمنحدرات الميسرة.</string>
+    <string name="advisor_ramp_headline">تدقيق منحدر ADA 405</string>
+    <string name="advisor_ramp_verdict_pass">ناجح — مطابق لمعيار ADA 1:12</string>
+    <string name="advisor_ramp_verdict_fail">غير مطابق — شديد الانحدار لمعيار ADA</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">الميل أشد من 1:12 — زد الامتداد الأفقي لاستيفاء ADA 405.2.</string>
+    <string name="advisor_ramp_warn_handrails">أضف درابزينًا متصلًا بارتفاع 34\"–38\" على الجانبين مع امتداد 12\".</string>
+    <string name="advisor_ramp_step1">الامتداد الأفقي الكلي: %1$.1f\" (%2$.1f قدم) بنسبة 1:%3$.1f (%4$.2f° / %5$.2f%%).</string>
+    <string name="advisor_ramp_step2" formatted="false">حافظ على عرض صافٍ لا يقل عن 36\" وميل عرضي ≤ 1:48 (2.08%).</string>
+    <string name="advisor_ramp_step3_landings">أضف %1$d استراحة وسطية مستوية 60\"×60\".</string>
+    <string name="advisor_ramp_step3_clear">وفّر استراحات مستوية 60\"×60\" في أعلى وأسفل المنحدر.</string>
+    <string name="advisor_custom_headline">مستشار النجارة في الموقع</string>
+    <string name="advisor_custom_verdict">تم توليد إرشادات دون اتصال لمعاملات التخطيط الحالية.</string>
+    <string name="advisor_custom_crown_1">قس زاوية ركن الجدار أولًا — الزوايا غالبًا ما تكون 88°–92°.</string>
+    <string name="advisor_custom_crown_2">تحقق من زاوية ميل الكرنيش (38° أو 45°) قبل قفل المائل والشطف.</string>
+    <string name="advisor_custom_crown_3">جرّب على قطعتي خردة 12\" وحدد اتجاه اليمين/اليسار قبل القص.</string>
+    <string name="advisor_custom_stair_1">حافظ على تساوي القوائم ضمن 3/8\" عبر الدرج كاملًا (IRC R311.7.5.1).</string>
+    <string name="advisor_custom_stair_2">استهدف 2R + T بين 24\" و26\" لخطوة مريحة.</string>
+    <string name="advisor_custom_stair_3">تذكر طرح سماكة الدرجة المشطبة من القائمة السفلية.</string>
+    <string name="advisor_custom_roof_1">استخدم ميل السقف (X:12) في PlumbArc على عارضة مستقيمة.</string>
+    <string name="advisor_custom_roof_2" formatted="false">تتطلب الأفنية والمصارف عادةً ميلًا بنسبة 1–2% (10–20 مم/م).</string>
+    <string name="advisor_custom_roof_3">تتطلب ألواح الأسفلت القياسية عادةً ميلًا ≥ 2:12 (يفضل 4:12+).</string>
+    <string name="advisor_custom_gen_1">عاير PlumbArc بقلب الجهاز 180° بنقطتين قبل القصات الحرجة.</string>
+    <string name="advisor_custom_gen_2">استخدم التصفير النسبي لنقل ميل عارضة أو سطح قائم مباشرة.</string>
+    <string name="advisor_custom_gen_3">سياق التخطيط النشط: %1$s</string>
+    <string name="advisor_engine_foss">محرك PlumbArc الاستدلالي دون اتصال (FOSS)</string>
+    <string name="advisor_engine_play_local">محرك الورشة المحلي (دون اتصال)</string>
+    <string name="advisor_engine_play_fallback">البديل دون اتصال (Gemini غير متاح)</string>
+    <string name="status_calibration_reset">تمت إعادة المعايرة إلى صفر المصنع 0.0°.</string>
+    <string name="status_tare_cleared">تم مسح التصفير النسبي.</string>
+    <string name="status_tare_locked">تم قفل التصفير النسبي عند %1$s.</string>
+    <string name="status_cal_step1">تم التقاط الخطوة 1/2. أدر الهاتف 180° على نفس السطح واضغط معايرة مجددًا.</string>
+    <string name="status_cal_saved">تم حفظ المعايرة بنقطتين.</string>
+    <string name="status_log_saved">تم تسجيل \"%1$s\" (%2$s).</string>
+    <string name="status_log_deleted">تم حذف القياس.</string>
+    <string name="status_cache_clean">ذاكرة التصدير المؤقتة نظيفة بالفعل.</string>
+    <string name="status_cache_cleared">تم مسح %1$d ملف(ات) تصدير مؤقتة.</string>
+    <string name="status_export_failed">فشل التصدير: %1$s</string>
+    <string name="status_plan_switched">تم التبديل إلى خطة %1$s.</string>
+    <string name="status_pro_active">PlumbArc Pro نشط.</string>
+    <string name="status_foss_verified">تم التحقق من إصدار FOSS — جميع الأدوات دون اتصال جاهزة.</string>
+    <string name="status_play_no_sub">تم فحص Google Play — لا يوجد اشتراك نشط.</string>
+    <string name="status_export_pdf">تم تصدير ورقة مواصفات PDF (%1$s، %2$d سطح).</string>
+    <string name="status_export_png">تم تصدير ورقة مواصفات PNG (%1$s، %2$d سطح).</string>
+    <string name="status_export_json">تم تصدير النسخ الاحتياطي المحلي (%1$s، %2$d سجل).</string>
+    <string name="status_signed_in">تم تسجيل الدخول باسم %1$s.</string>
+    <string name="status_signed_out">تم تسجيل الخروج. تبقى سجلاتك ومعايرتك بأمان على الجهاز.</string>
+    <string name="status_cloud_synced">تمت مزامنة النسخ الاحتياطي السحابي (%1$d سجل).</string>
+    <string name="status_account_deleted">تم حذف الحساب السحابي. الوضع دون اتصال نشط.</string>
 </resources>
+

@@ -56,6 +56,7 @@ data class PlumbArcUiState(
     val selectedLogTag: String = "All",
     val latestExportResult: SpecSheetExportResult? = null,
     val statusMessage: String? = null,
+    val statusUiText: UiText? = null,
 ) {
     val isPro: Boolean
         get() = tier == AppTier.PRO

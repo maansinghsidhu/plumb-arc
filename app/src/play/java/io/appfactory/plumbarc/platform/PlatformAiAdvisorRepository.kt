@@ -8,6 +8,7 @@ import com.google.firebase.ai.type.GenerativeBackend
 import io.appfactory.plumbarc.domain.engine.OfflineCarpentryAdvisor
 import io.appfactory.plumbarc.domain.model.AdvisorRequest
 import io.appfactory.plumbarc.domain.model.AdvisorResponse
+import io.appfactory.plumbarc.domain.model.AdvisorTextKey
 
 /**
  * Play-flavor AI Carpentry & Slope Troubleshooter backed by Firebase AI Logic (Gemini).
@@ -27,6 +28,7 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
             return OfflineCarpentryAdvisor.advise(
                 request = request,
                 engineLabel = "Local Workshop Heuristic (Offline)",
+                engineKey = AdvisorTextKey.ENGINE_PLAY_LOCAL,
             )
         }
 
@@ -34,6 +36,7 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
             OfflineCarpentryAdvisor.advise(
                 request = request,
                 engineLabel = "Offline Fallback (Gemini Unavailable)",
+                engineKey = AdvisorTextKey.ENGINE_PLAY_FALLBACK,
             )
 
         return runCatching {

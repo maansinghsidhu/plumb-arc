@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">IRC सीढ़ी स्ट्रिंगर व ADA रैंप कोड प्लानर</string>
     <string name="plan_feat_ai">AI बढ़ईगीरी समस्या-निवारक</string>
     <string name="plan_feat_logbook">कार्यस्थल कोण लॉगबुक + PDF / PNG स्पेक शीट</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">सतह माप</string>
+    <string name="miter_saw_label_simple">माइटर %1$.1f° · बेवल 0.0°</string>
+    <string name="miter_saw_label_compound">फ्लैट कट: माइटर %1$.1f° · बेवल %2$.1f°</string>
+    <string name="miter_summary_simple">%1$.1f° दीवार कोने के लिए सरल माइटर: आरा टेबल %2$.1f° पर सेट करें (अर्धक %3$.1f°)।</string>
+    <string name="miter_summary_compound">%2$.1f° कोने पर क्राउन मोल्डिंग (%1$.0f° स्प्रिंग) फ्लैट: माइटर %3$.1f°, बेवल %4$.1f°।</string>
+    <string name="note_stair_riser_exceeds">राइज़र %1$.2f\" IRC 7.75\" अधिकतम से अधिक है — 1 राइज़र जोड़ें।</string>
+    <string name="note_stair_riser_below">राइज़र %1$.2f\" न्यूनतम 4.00\" से कम है।</string>
+    <string name="note_stair_riser_pass">राइज़र %1$.2f\" IRC मानक पर खरा है (≤ 7.75\")।</string>
+    <string name="note_stair_tread_below">ट्रेड %1$.2f\" IRC न्यूनतम 10.00\" से कम है।</string>
+    <string name="note_stair_tread_pass">ट्रेड %1$.2f\" IRC मानक पर खरा है (≥ 10.00\")।</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (आदर्श आरामदायिका सीमा 24–26\")।</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (आदर्श 24–26\" सीमा से बाहर)।</string>
+    <string name="note_ramp_slope_pass">ढलान 1:%1$.1f ADA 1:12 अधिकतम के अनुरूप है।</string>
+    <string name="note_ramp_slope_exceeds">ढलान 1:%1$.1f ADA 1:12 सीमा से अधिक है।</string>
+    <string name="note_ramp_landings_required">ऊंचाई &gt; 30\" के लिए %1$d मध्यवर्ती 60\"×60\" समतल लैंडिंग आवश्यक।</string>
+    <string name="note_ramp_landings_single">एकल रैंप ADA 30\" अधिकतम ऊंचाई सीमा के भीतर है।</string>
+    <string name="note_ramp_handrails_required">दोनों तरफ रेलिंग आवश्यक है (ऊंचाई 6\" से अधिक)।</string>
+    <string name="note_ramp_handrails_optional">ऊंचाई ≤ 6\": ADA 405.8 के तहत रेलिंग वैकल्पिक।</string>
+    <string name="advisor_miter_empty_headline">माइटर व क्राउन सेटअप गाइड</string>
+    <string name="advisor_miter_empty_verdict">सटीक आरा सेटिंग्स के लिए दीवार कोण और स्प्रिंग कोण दर्ज करें।</string>
+    <string name="advisor_miter_empty_step1">काटने से पहले PlumbArc लेवल से वास्तविक कोना मापें।</string>
+    <string name="advisor_miter_crown_headline">कंपाउंड क्राउन आरा सेटअप</string>
+    <string name="advisor_miter_simple_headline">सरल माइटर आरा सेटअप</string>
+    <string name="advisor_miter_warn_nonsquare">गैर-समकोण %1$.1f° दीवार — अंतिम कट से पहले दो स्क्रैप पर परीक्षण करें।</string>
+    <string name="advisor_miter_warn_over45">माइटर कोण 45° से अधिक है: डिटेंट स्टॉप जांचें या सहायक फेंस उपयोग करें।</string>
+    <string name="advisor_miter_crown_step1">क्राउन मोल्डिंग को टेबल पर सपाट रखें, छत वाला किनारा फेंस के विरुद्ध हो।</string>
+    <string name="advisor_miter_crown_step2">माइटर टेबल %1$.1f° पर सेट करें और ब्लेड बेवल %2$.1f° झुकाएं।</string>
+    <string name="advisor_miter_crown_step3">भीतरी कोनों में कसे हुए जोड़ के लिए कोपिंग आरी से कटिंग करें।</string>
+    <string name="advisor_miter_crown_step4">लकड़ी को मजबूती से क्लैंप करें — कंपाउंड कट फेंस की ओर खिंचते हैं।</string>
+    <string name="advisor_miter_simple_step1">ट्रिम को फेंस के साथ लंबवत रखें और माइटर %1$.1f° (बेवल 0.0°) सेट करें।</string>
+    <string name="advisor_miter_simple_step2">पहले थोड़ा बड़ा (+1/32\") काटें फिर निशान तक मिलाएं।</string>
+    <string name="advisor_miter_simple_step3">बाहरी सिरे पर शून्य गैप जांचने के लिए दोनों हिस्सों को सूखा मिलाएं।</string>
+    <string name="advisor_stair_empty_headline">IRC सीढ़ी स्ट्रिंगर ऑडिट</string>
+    <string name="advisor_stair_empty_verdict">IRC R311.7 जांच के लिए कुल ऊंचाई और ट्रेड दर्ज करें।</string>
+    <string name="advisor_stair_empty_step1">स्ट्रिंगर मार्क करने से पहले तैयार फर्श से तैयार फर्श की ऊंचाई मापें।</string>
+    <string name="advisor_stair_headline">IRC सीढ़ी कोड व लेआउट ऑडिट</string>
+    <string name="advisor_stair_verdict_pass">उत्तीर्ण — IRC R311.7 अनुरूप (%1$d राइज़र, %2$.1f° ढलान)</string>
+    <string name="advisor_stair_verdict_check">जांच आवश्यक — IRC R311.7 सीमा से बाहर</string>
+    <string name="advisor_stair_warn_violation">लेआउट IRC R311.7 के विरुद्ध है — काटने से पहले राइज़र या ट्रेड बदलें।</string>
+    <string name="advisor_stair_warn_steep">ढलान %1$.1f° तीव्र है — न्यूनतम 6\'8\" हेडरूम जांचें।</string>
+    <string name="advisor_stair_step1">2×12 लकड़ी (≥ %1$.1f\" लंबी) लें और %2$d राइज़र (%3$.2f\" × %4$.2f\") अंकित करें।</string>
+    <string name="advisor_stair_step2">गुनिया या आरा सेट करें: प्लंब कट %1$.1f°, सीट/हील कट %2$.1f°।</string>
+    <string name="advisor_stair_step3">निचले राइज़र से एक फिनिश ट्रेड की मोटाई घटाएं ताकि पहला कदम बराबर रहे।</string>
+    <string name="advisor_stair_step4">प्रत्येक स्ट्रिंगर के निचले किनारे पर कम से कम 3.5\" अनकटी गहराई छोड़ें।</string>
+    <string name="advisor_ramp_empty_headline">ADA रैंप अनुपालन ऑडिट</string>
+    <string name="advisor_ramp_empty_verdict">ADA 405 नियम जांचने के लिए कुल ऊंचाई और लक्ष्य अनुपात दर्ज करें।</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">सुलभ रैंप के लिए 1:12 (8.33%) या कम ढलान रखें।</string>
+    <string name="advisor_ramp_headline">ADA 405 रैंप ऑडिट</string>
+    <string name="advisor_ramp_verdict_pass">उत्तीर्ण — ADA 1:12 अनुरूप</string>
+    <string name="advisor_ramp_verdict_fail">अनअनुरूप — ADA के लिए बहुत अधिक ढलान</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">ढलान 1:12 (8.33%) से अधिक — ADA 405.2 हेतु क्षैतिज लंबाई बढ़ाएं।</string>
+    <string name="advisor_ramp_warn_handrails">दोनों ओर 34\"–38\" ऊंची निरंतर रेलिंग और 12\" विस्तार लगाएं।</string>
+    <string name="advisor_ramp_step1">कुल क्षैतिज लंबाई: %1$.1f\" (%2$.1f ft), 1:%3$.1f (%4$.2f° / %5$.2f%%) पर।</string>
+    <string name="advisor_ramp_step2" formatted="false">रेलिंग के बीच न्यूनतम 36\" चौड़ाई और क्रॉस-स्लोप ≤ 1:48 (2.08%) रखें।</string>
+    <string name="advisor_ramp_step3_landings">%1$d समतल 60\"×60\" मध्यवर्ती विश्राम लैंडिंग शामिल करें।</string>
+    <string name="advisor_ramp_step3_clear">रैंप के ऊपर और नीचे 60\"×60\" समतल लैंडिंग दें।</string>
+    <string name="advisor_custom_headline">जॉबसाइट बढ़ईगीरी ट्रबलशूटर</string>
+    <string name="advisor_custom_verdict">आपके सक्रिय लेआउट पैरामीटर के लिए ऑफ़लाइन मार्गदर्शन तैयार।</string>
+    <string name="advisor_custom_crown_1">पहले दीवार कोण मापें — ड्राईवॉल कोने अक्सर 88°–92° होते हैं।</string>
+    <string name="advisor_custom_crown_2">बेवल और माइटर लॉक करने से पहले स्प्रिंग कोण (38° या 45°) जांचें।</string>
+    <string name="advisor_custom_crown_3">दो 12\" स्क्रैप टुकड़ों पर जांचें और बाएं/दाएं दिशा चिह्नित करें।</string>
+    <string name="advisor_custom_stair_1">पूरी सीढ़ी में राइज़र का अंतर 3/8\" के भीतर एकसमान रखें (IRC R311.7.5.1)।</string>
+    <string name="advisor_custom_stair_2">आरामदायक कदम के लिए 2R + T को 24\"–26\" के बीच रखें।</string>
+    <string name="advisor_custom_stair_3">निचले राइज़र से फिनिश ट्रेड मोटाई घटाना न भूलें।</string>
+    <string name="advisor_custom_roof_1">सीधे राफ्टर पर PlumbArc रूफ पिच (X:12) का उपयोग करें।</string>
+    <string name="advisor_custom_roof_2" formatted="false">बाहरी आँगन/ड्रेन के लिए सामान्यतः 1–2% ढलान (10–20 mm/m) चाहिए।</string>
+    <string name="advisor_custom_roof_3">मानक डामर शिंगल्स के लिए प्रायः ≥ 2:12 पिच (4:12+ बेहतर) आवश्यक है।</string>
+    <string name="advisor_custom_gen_1">महत्वपूर्ण कट से पहले 2-बिंदु 180° फ्लिप कैलिब्रेशन करें।</string>
+    <string name="advisor_custom_gen_2">मौजूदा राफ्टर का कोण सीधे स्थानांतरित करने हेतु सापेक्ष शून्य (टेयर) उपयोग करें।</string>
+    <string name="advisor_custom_gen_3">सक्रिय लेआउट संदर्भ: %1$s</string>
+    <string name="advisor_engine_foss">PlumbArc ऑफ़लाइन ह्यूरिस्टिक (FOSS)</string>
+    <string name="advisor_engine_play_local">स्थानीय कार्यशाला ह्यूरिस्टिक (ऑफ़लाइन)</string>
+    <string name="advisor_engine_play_fallback">ऑफ़लाइन फ़ॉलबैक (Gemini अनुपलब्ध)</string>
+    <string name="status_calibration_reset">कैलिब्रेशन फ़ैक्टरी 0.0° पर रीसेट किया गया।</string>
+    <string name="status_tare_cleared">सापेक्ष शून्य हटाया गया।</string>
+    <string name="status_tare_locked">सापेक्ष शून्य (टेयर) %1$s पर लॉक किया गया।</string>
+    <string name="status_cal_step1">चरण 1/2 कैप्चर। उसी सतह पर फ़ोन 180° घुमाएं और फिर कैलिब्रेट दबाएं।</string>
+    <string name="status_cal_saved">2-बिंदु कैलिब्रेशन सहेजा गया।</string>
+    <string name="status_log_saved">\"%1$s\" (%2$s) सहेजा गया।</string>
+    <string name="status_log_deleted">माप हटाया गया।</string>
+    <string name="status_cache_clean">निर्यात कैश पहले से साफ़ है।</string>
+    <string name="status_cache_cleared">%1$d कैश निर्यात फ़ाइलें साफ़ की गईं।</string>
+    <string name="status_export_failed">निर्यात विफल: %1$s</string>
+    <string name="status_plan_switched">प्लान %1$s में बदला गया।</string>
+    <string name="status_pro_active">PlumbArc Pro सक्रिय है।</string>
+    <string name="status_foss_verified">FOSS संस्करण सत्यापित — सभी ऑफ़लाइन टूल तैयार।</string>
+    <string name="status_play_no_sub">Google Play जांचा गया — कोई सक्रिय सदस्यता नहीं मिली।</string>
+    <string name="status_export_pdf">PDF स्पेक शीट निर्यातित (%1$s, %2$d सतहें)।</string>
+    <string name="status_export_png">PNG स्पेक शीट निर्यातित (%1$s, %2$d सतहें)।</string>
+    <string name="status_export_json">स्थानीय बैकअप निर्यातित (%1$s, %2$d लॉग)।</string>
+    <string name="status_signed_in">%1$s के रूप में साइन इन।</string>
+    <string name="status_signed_out">साइन आउट हो गया। आपके स्थानीय लॉग और कैलिब्रेशन डिवाइस पर सुरक्षित हैं।</string>
+    <string name="status_cloud_synced">क्लाउड बैकअप सिंक हो गया (%1$d लॉग)।</string>
+    <string name="status_account_deleted">क्लाउड खाता हटाया गया। ऑफ़लाइन मोड सक्रिय।</string>
 </resources>
+

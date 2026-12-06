@@ -1,0 +1,183 @@
+appId: io.appfactory.plumbarc
+---
+- launchApp:
+    clearState: true
+- assertVisible: "PlumbArc"
+- assertVisible:
+    id: "primary_angle_readout"
+- assertVisible:
+    id: "level_vial_canvas"
+- takeScreenshot: "01_level_launch"
+
+- tapOn:
+    id: "dismiss_onboarding_btn"
+- assertNotVisible:
+    id: "onboarding_card"
+- takeScreenshot: "02_level_onboarding_dismissed"
+
+- tapOn:
+    id: "mode_horizontal"
+- assertVisible:
+    id: "level_vial_canvas"
+- takeScreenshot: "03_level_mode_horizontal"
+
+- tapOn:
+    id: "mode_vertical"
+- assertVisible:
+    id: "level_vial_canvas"
+- takeScreenshot: "04_level_mode_vertical"
+
+- tapOn:
+    id: "mode_bullseye"
+- assertVisible:
+    id: "level_vial_canvas"
+- takeScreenshot: "05_level_mode_bullseye"
+
+- tapOn:
+    id: "btn_toggle_sim"
+- scrollUntilVisible:
+    element:
+      id: "simulation_bench_card"
+    direction: DOWN
+- assertVisible:
+    id: "simulation_bench_card"
+- takeScreenshot: "06_level_sim_enabled"
+
+- scrollUntilVisible:
+    element:
+      id: "sim_preset_roof"
+    direction: DOWN
+- tapOn:
+    id: "sim_preset_roof"
+- scrollUntilVisible:
+    element:
+      id: "primary_angle_readout"
+    direction: UP
+- assertVisible: "18.4°"
+- takeScreenshot: "07_level_sim_roof"
+
+- tapOn:
+    id: "unit_pitch"
+- assertVisible: ".*:12"
+- takeScreenshot: "08_level_unit_pitch"
+
+- tapOn:
+    id: "unit_percent"
+- assertVisible: ".*%"
+- takeScreenshot: "09_level_unit_percent"
+
+- tapOn:
+    id: "unit_mm"
+- assertVisible: ".*mm/m"
+- takeScreenshot: "10_level_unit_mm"
+
+- tapOn:
+    id: "unit_degrees"
+- assertVisible: ".*°"
+- takeScreenshot: "11_level_unit_degrees"
+
+- scrollUntilVisible:
+    element:
+      id: "sim_preset_45"
+    direction: DOWN
+- tapOn:
+    id: "sim_preset_45"
+- scrollUntilVisible:
+    element:
+      id: "detent_badge"
+    direction: UP
+- assertVisible: "LOCK 45°"
+- takeScreenshot: "12_level_sim_45_lock"
+
+- scrollUntilVisible:
+    element:
+      id: "sim_preset_90"
+    direction: DOWN
+- tapOn:
+    id: "sim_preset_90"
+- takeScreenshot: "13_level_sim_90"
+
+- tapOn:
+    id: "sim_preset_0"
+- scrollUntilVisible:
+    element:
+      id: "detent_badge"
+    direction: UP
+- assertVisible: "LOCK 0°"
+- takeScreenshot: "14_level_sim_0"
+
+- scrollUntilVisible:
+    element:
+      id: "sim_preset_roof"
+    direction: DOWN
+- tapOn:
+    id: "sim_preset_roof"
+- scrollUntilVisible:
+    element:
+      id: "btn_tare"
+    direction: UP
+- tapOn:
+    id: "btn_tare"
+- scrollUntilVisible:
+    element:
+      id: "tare_active_label"
+    direction: UP
+- assertVisible:
+    id: "tare_active_label"
+- takeScreenshot: "15_level_tare_active"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_tare"
+    direction: DOWN
+- tapOn:
+    id: "btn_tare"
+- assertNotVisible:
+    id: "tare_active_label"
+- takeScreenshot: "16_level_tare_cleared"
+
+- tapOn:
+    id: "btn_hold"
+- scrollUntilVisible:
+    element:
+      id: "detent_badge"
+    direction: UP
+- assertVisible: "HOLD"
+- takeScreenshot: "17_level_hold_active"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_hold"
+    direction: DOWN
+- tapOn:
+    id: "btn_hold"
+- takeScreenshot: "18_level_hold_released"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_calibrate"
+    direction: DOWN
+- tapOn:
+    id: "btn_calibrate"
+- assertVisible: "Flip 180.*"
+- takeScreenshot: "19_level_calibrate_step1"
+
+- tapOn:
+    id: "btn_calibrate"
+- scrollUntilVisible:
+    element:
+      text: "2-Point Calibrated.*"
+    direction: UP
+- assertVisible: "2-Point Calibrated.*"
+- takeScreenshot: "20_level_calibrate_step2"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_quick_log"
+    direction: DOWN
+- tapOn:
+    id: "btn_quick_log"
+- assertVisible: "Jobsite Angle Logbook"
+- assertVisible:
+    id: "logbook_unlock_pro_btn"
+- takeScreenshot: "21_level_quick_log_free_gate"

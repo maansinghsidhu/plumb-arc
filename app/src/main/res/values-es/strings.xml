@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">Planificador de escalera IRC y rampa ADA</string>
     <string name="plan_feat_ai">Asistente IA de carpintería</string>
     <string name="plan_feat_logbook">Registro de ángulos + fichas PDF / PNG</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">Medición de superficie</string>
+    <string name="miter_saw_label_simple">Inglete %1$.1f° · Bisel 0.0°</string>
+    <string name="miter_saw_label_compound">Corte plano: Inglete %1$.1f° · Bisel %2$.1f°</string>
+    <string name="miter_summary_simple">Inglete simple para esquina de %1$.1f°: ajusta la mesa a %2$.1f° (bisectriz %3$.1f°).</string>
+    <string name="miter_summary_compound">Moldura de corona (resorte %1$.0f°) en esquina de %2$.1f° plana: inglete %3$.1f°, bisel %4$.1f°.</string>
+    <string name="note_stair_riser_exceeds">Contrahuella %1$.2f\" supera el máx. IRC de 7.75\" — añade 1 peldaño.</string>
+    <string name="note_stair_riser_below">Contrahuella %1$.2f\" es menor al mínimo de 4.00\".</string>
+    <string name="note_stair_riser_pass">Contrahuella %1$.2f\" cumple IRC (≤ 7.75\").</string>
+    <string name="note_stair_tread_below">Huella %1$.2f\" es menor al mínimo IRC de 10.00\".</string>
+    <string name="note_stair_tread_pass">Huella %1$.2f\" cumple IRC (≥ 10.00\").</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (rango ergonómico ideal 24–26\").</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (fuera del rango cómodo ideal 24–26\").</string>
+    <string name="note_ramp_slope_pass">Pendiente 1:%1$.1f cumple el máx. ADA 1:12.</string>
+    <string name="note_ramp_slope_exceeds">Pendiente 1:%1$.1f supera el límite ADA 1:12.</string>
+    <string name="note_ramp_landings_required">Requiere %1$d descanso(s) nivelado(s) de 60\"×60\" (subida &gt; 30\").</string>
+    <string name="note_ramp_landings_single">Tramo único dentro del máximo ADA de 30\" entre descansos.</string>
+    <string name="note_ramp_handrails_required">Pasamanos obligatorios en ambos lados (subida &gt; 6\").</string>
+    <string name="note_ramp_handrails_optional">Subida ≤ 6\": pasamanos opcionales según ADA 405.8.</string>
+    <string name="advisor_miter_empty_headline">Guía de ingletes y molduras</string>
+    <string name="advisor_miter_empty_verdict">Ingresa el ángulo de pared y resorte para calcular la sierra.</string>
+    <string name="advisor_miter_empty_step1">Mide la esquina real con el nivel PlumbArc antes de cortar.</string>
+    <string name="advisor_miter_crown_headline">Ajuste compuesto para moldura de corona</string>
+    <string name="advisor_miter_simple_headline">Ajuste de inglete simple</string>
+    <string name="advisor_miter_warn_nonsquare">Pared no escuadra (%1$.1f°) — prueba con dos recortes antes del corte final.</string>
+    <string name="advisor_miter_warn_over45">Inglete mayor a 45°: verifica el tope de la sierra o usa una guía auxiliar.</string>
+    <string name="advisor_miter_crown_step1">Apoya la moldura plana en la mesa con el borde del techo contra la guía.</string>
+    <string name="advisor_miter_crown_step2">Ajusta la mesa de inglete a %1$.1f° e inclina el bisel a %2$.1f°.</string>
+    <string name="advisor_miter_crown_step3">En esquinas interiores, considera calar la pieza opuesta con sierra de calar.</string>
+    <string name="advisor_miter_crown_step4">Sujeta bien la pieza: los cortes compuestos tiran hacia la guía si quedan sueltos.</string>
+    <string name="advisor_miter_simple_step1">Coloca la moldura vertical contra la guía y ajusta el inglete a %1$.1f° (bisel 0.0°).</string>
+    <string name="advisor_miter_simple_step2">Corta ligeramente largo (+1/32\") primero y ajusta hasta la marca.</string>
+    <string name="advisor_miter_simple_step3">Presenta ambas piezas en seco en la esquina para verificar que no haya luz.</string>
+    <string name="advisor_stair_empty_headline">Auditoría de zanca IRC</string>
+    <string name="advisor_stair_empty_verdict">Indica subida total y huella para verificar la norma IRC R311.7.</string>
+    <string name="advisor_stair_empty_step1">Mide la altura de piso terminado a piso terminado antes de trazar.</string>
+    <string name="advisor_stair_headline">Auditoría de escalera y código IRC</string>
+    <string name="advisor_stair_verdict_pass">APROBADO — Cumple IRC R311.7 (%1$d contrahuellas, %2$.1f°)</string>
+    <string name="advisor_stair_verdict_check">REVISAR — Fuera de tolerancias IRC R311.7</string>
+    <string name="advisor_stair_warn_violation">El diseño infringe límites IRC R311.7 — ajusta peldaños o huella antes de cortar.</string>
+    <string name="advisor_stair_warn_steep">Pendiente de %1$.1f° pronunciada — verifica altura libre mínima de 6\'8\".</string>
+    <string name="advisor_stair_step1">Usa madera 2×12 (≥ %1$.1f\" largo) y traza %2$d contrahuellas de %3$.2f\" × %4$.2f\".</string>
+    <string name="advisor_stair_step2">Ajusta escuadra o sierra: corte vertical %1$.1f°, corte horizontal %2$.1f°.</string>
+    <string name="advisor_stair_step3">Descuenta el grosor de una huella en la base para igualar el primer peldaño.</string>
+    <string name="advisor_stair_step4">Deja al menos 3.5\" de garganta intacta en el borde inferior de cada zanca.</string>
+    <string name="advisor_ramp_empty_headline">Auditoría de rampa ADA</string>
+    <string name="advisor_ramp_empty_verdict">Ingresa subida total y relación objetivo para verificar ADA 405.</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">Apunta a 1:12 (8.33%) o más suave para rampas accesibles.</string>
+    <string name="advisor_ramp_headline">Auditoría de rampa ADA 405</string>
+    <string name="advisor_ramp_verdict_pass">APROBADO — Cumple ADA 1:12</string>
+    <string name="advisor_ramp_verdict_fail">NO CUMPLE — Demasiado empinada para ADA</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">Pendiente mayor a 1:12 (8.33%) — aumenta el recorrido horizontal (ADA 405.2).</string>
+    <string name="advisor_ramp_warn_handrails">Agrega pasamanos continuos de 34\"–38\" en ambos lados con extensiones de 12\".</string>
+    <string name="advisor_ramp_step1">Recorrido horizontal: %1$.1f\" (%2$.1f ft) a 1:%3$.1f (%4$.2f° / %5$.2f%%).</string>
+    <string name="advisor_ramp_step2" formatted="false">Mantén ancho libre mínimo de 36\" entre pasamanos y pendiente lateral ≤ 1:48 (2.08%).</string>
+    <string name="advisor_ramp_step3_landings">Incluye %1$d descanso(s) intermedio(s) nivelado(s) de 60\"×60\".</string>
+    <string name="advisor_ramp_step3_clear">Incluye descansos nivelados de 60\"×60\" arriba y abajo de la rampa.</string>
+    <string name="advisor_custom_headline">Asistente de carpintería en obra</string>
+    <string name="advisor_custom_verdict">Guía sin conexión generada para tus parámetros actuales.</string>
+    <string name="advisor_custom_crown_1">Mide primero el ángulo de la esquina: los muros suelen medir entre 88° y 92°.</string>
+    <string name="advisor_custom_crown_2">Verifica el ángulo de resorte (38° o 45°) antes de fijar bisel e inglete.</string>
+    <string name="advisor_custom_crown_3">Prueba en dos sobrantes de 12\" y marca izquierda/derecha antes del corte final.</string>
+    <string name="advisor_custom_stair_1">Mantén las contrahuellas uniformes dentro de 3/8\" en todo el tramo (IRC R311.7.5.1).</string>
+    <string name="advisor_custom_stair_2">Busca 2R + T entre 24\" y 26\" para un paso cómodo.</string>
+    <string name="advisor_custom_stair_3">Recuerda restar el grosor de la huella inferior en la base de la zanca.</string>
+    <string name="advisor_custom_roof_1">Usa Pendiente de techo (X:12) de PlumbArc sobre un cabio o tabla recta.</string>
+    <string name="advisor_custom_roof_2" formatted="false">Patios y desagües suelen requerir 1–2% de pendiente (10–20 mm/m).</string>
+    <string name="advisor_custom_roof_3">Tejas asfálticas estándar requieren generalmente ≥ 2:12 (4:12+ recomendado).</string>
+    <string name="advisor_custom_gen_1">Calibra PlumbArc con giro de 180° en 2 puntos antes de cortes críticos.</string>
+    <string name="advisor_custom_gen_2">Usa Cero relativo (Tara) para transferir la inclinación de una viga existente.</string>
+    <string name="advisor_custom_gen_3">Contexto activo: %1$s</string>
+    <string name="advisor_engine_foss">Heurística sin conexión PlumbArc (FOSS)</string>
+    <string name="advisor_engine_play_local">Heurística local de taller (sin conexión)</string>
+    <string name="advisor_engine_play_fallback">Respaldo sin conexión (Gemini no disponible)</string>
+    <string name="status_calibration_reset">Calibración restablecida al 0.0° de fábrica.</string>
+    <string name="status_tare_cleared">Cero relativo borrado.</string>
+    <string name="status_tare_locked">Cero relativo (Tara) fijado en %1$s.</string>
+    <string name="status_cal_step1">Paso 1/2 capturado. Gira el teléfono 180° en la misma superficie y pulsa Calibrar.</string>
+    <string name="status_cal_saved">Calibración de 2 puntos guardada.</string>
+    <string name="status_log_saved">Guardado «%1$s» (%2$s).</string>
+    <string name="status_log_deleted">Medición eliminada.</string>
+    <string name="status_cache_clean">La caché de exportación ya está limpia.</string>
+    <string name="status_cache_cleared">Se eliminaron %1$d archivo(s) de caché.</string>
+    <string name="status_export_failed">Error al exportar: %1$s</string>
+    <string name="status_plan_switched">Plan cambiado a %1$s.</string>
+    <string name="status_pro_active">PlumbArc Pro está activo.</string>
+    <string name="status_foss_verified">Edición FOSS verificada: herramientas sin conexión listas.</string>
+    <string name="status_play_no_sub">Google Play verificado — sin suscripción activa.</string>
+    <string name="status_export_pdf">Ficha PDF exportada (%1$s, %2$d superficies).</string>
+    <string name="status_export_png">Ficha PNG exportada (%1$s, %2$d superficies).</string>
+    <string name="status_export_json">Respaldo local exportado (%1$s, %2$d registros).</string>
+    <string name="status_signed_in">Sesión iniciada como %1$s.</string>
+    <string name="status_signed_out">Sesión cerrada. Tus registros y calibración siguen seguros en este dispositivo.</string>
+    <string name="status_cloud_synced">Respaldo en la nube sincronizado (%1$d registros).</string>
+    <string name="status_account_deleted">Cuenta en la nube eliminada. Modo sin conexión activo.</string>
 </resources>
+

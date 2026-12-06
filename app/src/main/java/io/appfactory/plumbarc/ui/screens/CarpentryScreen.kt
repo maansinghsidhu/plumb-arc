@@ -42,12 +42,21 @@ import io.appfactory.plumbarc.R
 import io.appfactory.plumbarc.domain.model.AdvisorQueryType
 import io.appfactory.plumbarc.domain.model.AdvisorResponse
 import io.appfactory.plumbarc.domain.model.MiterMode
+import io.appfactory.plumbarc.domain.model.MiterResult
 import io.appfactory.plumbarc.domain.model.StairRampMode
 import io.appfactory.plumbarc.platform.AppTier
 import io.appfactory.plumbarc.ui.PlumbArcAction
 import io.appfactory.plumbarc.ui.PlumbArcUiState
 import io.appfactory.plumbarc.ui.components.MiterCutDiagramCanvas
 import io.appfactory.plumbarc.ui.components.StairRampDiagramCanvas
+import io.appfactory.plumbarc.ui.localizedEngineLabel
+import io.appfactory.plumbarc.ui.localizedHeadline
+import io.appfactory.plumbarc.ui.localizedSawTableLabel
+import io.appfactory.plumbarc.ui.localizedSteps
+import io.appfactory.plumbarc.ui.localizedSummary
+import io.appfactory.plumbarc.ui.localizedText
+import io.appfactory.plumbarc.ui.localizedVerdict
+import io.appfactory.plumbarc.ui.localizedWarnings
 import kotlin.math.abs
 
 @Composable
@@ -132,7 +141,7 @@ fun ProFeatureGateCard(
                     onClick = onEnablePro,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(buttonTag),
                 ) {
-                    Text(stringResource(R.string.pro_gate_preview_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.pro_gate_preview_btn), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
             if (onComparePlans != null) {
@@ -140,7 +149,7 @@ fun ProFeatureGateCard(
                     onClick = onComparePlans,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${buttonTag}_plans"),
                 ) {
-                    Text(stringResource(R.string.pro_gate_compare_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.pro_gate_compare_btn), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -191,7 +200,7 @@ private fun MiterCalculatorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAct
             ) {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = result.sawTableSettingLabel,
+                        text = result.localizedSawTableLabel(),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         maxLines = 2,
@@ -199,7 +208,7 @@ private fun MiterCalculatorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAct
                         modifier = Modifier.testTag("miter_setting_readout"),
                     )
                     Text(
-                        text = result.summary,
+                        text = result.localizedSummary(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
@@ -307,6 +316,7 @@ private fun StairLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActi
         ),
         style = MaterialTheme.typography.labelLarge,
         color = if (stair.isIrcCompliant) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+        modifier = Modifier.testTag("stair_summary_text"),
     )
     Text(
         text =
@@ -327,6 +337,7 @@ private fun StairLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActi
         value = uiState.stairInput.totalRiseIn.toFloat(),
         onValueChange = { onAction(PlumbArcAction.UpdateStairRise(it.toDouble())) },
         valueRange = 24f..168f,
+        modifier = Modifier.testTag("stair_rise_slider"),
     )
     Text(
         text = stringResource(R.string.carpentry_tread_run_format, uiState.stairInput.desiredTreadRunIn),
@@ -336,9 +347,16 @@ private fun StairLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActi
         value = uiState.stairInput.desiredTreadRunIn.toFloat(),
         onValueChange = { onAction(PlumbArcAction.UpdateStairTread(it.toDouble())) },
         valueRange = 8.5f..14f,
+        modifier = Modifier.testTag("stair_tread_slider"),
     )
-    stair.complianceNotes.forEach { note ->
-        Text(text = "• $note", style = MaterialTheme.typography.bodySmall)
+    if (stair.noteSpecs.isNotEmpty()) {
+        stair.noteSpecs.forEach { spec ->
+            Text(text = "• ${spec.localizedText()}", style = MaterialTheme.typography.bodySmall)
+        }
+    } else {
+        stair.complianceNotes.forEach { note ->
+            Text(text = "• $note", style = MaterialTheme.typography.bodySmall)
+        }
     }
 }
 
@@ -358,6 +376,7 @@ private fun RampLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActio
         ),
         style = MaterialTheme.typography.labelLarge,
         color = if (ramp.isAdaCompliant) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+        modifier = Modifier.testTag("ramp_summary_text"),
     )
     Text(
         text = stringResource(R.string.carpentry_total_rise_format, uiState.rampInput.totalRiseIn),
@@ -367,6 +386,7 @@ private fun RampLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActio
         value = uiState.rampInput.totalRiseIn.toFloat(),
         onValueChange = { onAction(PlumbArcAction.UpdateRampRise(it.toDouble())) },
         valueRange = 4f..96f,
+        modifier = Modifier.testTag("ramp_rise_slider"),
     )
     Text(
         text = stringResource(R.string.carpentry_ramp_ratio_format, uiState.rampInput.targetRatioRunPerRise),
@@ -376,9 +396,16 @@ private fun RampLayoutSection(uiState: PlumbArcUiState, onAction: (PlumbArcActio
         value = uiState.rampInput.targetRatioRunPerRise.toFloat(),
         onValueChange = { onAction(PlumbArcAction.UpdateRampRatio(it.toDouble())) },
         valueRange = 6f..16f,
+        modifier = Modifier.testTag("ramp_ratio_slider"),
     )
-    ramp.complianceNotes.forEach { note ->
-        Text(text = "• $note", style = MaterialTheme.typography.bodySmall)
+    if (ramp.noteSpecs.isNotEmpty()) {
+        ramp.noteSpecs.forEach { spec ->
+            Text(text = "• ${spec.localizedText()}", style = MaterialTheme.typography.bodySmall)
+        }
+    } else {
+        ramp.complianceNotes.forEach { note ->
+            Text(text = "• $note", style = MaterialTheme.typography.bodySmall)
+        }
     }
 }
 
@@ -442,14 +469,14 @@ private fun AiAdvisorCard(uiState: PlumbArcUiState, onAction: (PlumbArcAction) -
             }
 
             uiState.advisorResponse?.let { response ->
-                AiAdvisorResponseCard(response = response)
+                AiAdvisorResponseCard(response = response, miterResult = uiState.miterResult)
             }
         }
     }
 }
 
 @Composable
-private fun AiAdvisorResponseCard(response: AdvisorResponse) {
+private fun AiAdvisorResponseCard(response: AdvisorResponse, miterResult: MiterResult) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
         shape = MaterialTheme.shapes.medium,
@@ -459,16 +486,16 @@ private fun AiAdvisorResponseCard(response: AdvisorResponse) {
             modifier = Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(text = response.headline, style = MaterialTheme.typography.titleMedium)
+            Text(text = response.localizedHeadline(), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = response.verdict,
+                text = response.localizedVerdict(miterResult),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
-            response.steps.forEachIndexed { index, step ->
+            response.localizedSteps(miterResult).forEachIndexed { index, step ->
                 Text(text = "${index + 1}. $step", style = MaterialTheme.typography.bodySmall)
             }
-            response.warnings.forEach { warn ->
+            response.localizedWarnings().forEach { warn ->
                 Text(
                     text = stringResource(R.string.carpentry_ai_warning_format, warn),
                     style = MaterialTheme.typography.bodySmall,
@@ -476,7 +503,7 @@ private fun AiAdvisorResponseCard(response: AdvisorResponse) {
                 )
             }
             Text(
-                text = stringResource(R.string.carpentry_ai_engine_format, response.engineLabel),
+                text = stringResource(R.string.carpentry_ai_engine_format, response.localizedEngineLabel()),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

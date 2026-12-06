@@ -1,7 +1,5 @@
 package io.appfactory.plumbarc.ui.screens
 
-import android.content.Intent
-import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -162,8 +160,11 @@ fun SubscriptionScreen(
             SubscriptionActionsCard(
                 onRestorePurchases = { onAction(PlumbArcAction.RefreshEntitlements) },
                 onManagePlaySubscription = {
-                    val uri = Uri.parse("https://play.google.com/store/account/subscriptions")
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                    openExternalUrl(
+                        context = context,
+                        url = "https://play.google.com/store/account/subscriptions",
+                        onError = { msg -> onAction(PlumbArcAction.ShowStatusMessage(msg)) },
+                    )
                 },
                 onOpenPrivacy = { activeLegalDoc = LegalDocumentType.PRIVACY_POLICY },
                 onOpenTerms = { activeLegalDoc = LegalDocumentType.TERMS_OF_SERVICE },
@@ -171,20 +172,44 @@ fun SubscriptionScreen(
             Spacer(modifier = Modifier.height(8.dp))
         }
     }
+    SubscriptionDialogsHost(
+        selectedPlan = selectedPlan,
+        showPreviewActivateDialog = showPreviewActivateDialog,
+        activeLegalDoc = activeLegalDoc,
+        onDismissPreview = { showPreviewActivateDialog = false },
+        onActivatePreview = {
+            onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO))
+            showPreviewActivateDialog = false
+        },
+        onDismissLegal = { activeLegalDoc = null },
+        onShowStatus = { onAction(PlumbArcAction.ShowStatusMessage(it)) },
+    )
+}
 
+@Composable
+private fun SubscriptionDialogsHost(
+    selectedPlan: BillingPlanOption,
+    showPreviewActivateDialog: Boolean,
+    activeLegalDoc: LegalDocumentType?,
+    onDismissPreview: () -> Unit,
+    onActivatePreview: () -> Unit,
+    onDismissLegal: () -> Unit,
+    onShowStatus: (String) -> Unit,
+) {
     if (BuildConfig.DEBUG && showPreviewActivateDialog) {
         PreBillingActivationDialog(
             planTitle = stringResource(selectedPlan.titleRes),
-            onDismiss = { showPreviewActivateDialog = false },
-            onActivatePreview = {
-                onAction(PlumbArcAction.SetPreviewTier(AppTier.PRO))
-                showPreviewActivateDialog = false
-            },
+            onDismiss = onDismissPreview,
+            onActivatePreview = onActivatePreview,
         )
     }
 
     activeLegalDoc?.let { doc ->
-        LegalDocumentDialog(type = doc, onDismiss = { activeLegalDoc = null })
+        LegalDocumentDialog(
+            type = doc,
+            onDismiss = onDismissLegal,
+            onShowStatus = onShowStatus,
+        )
     }
 }
 
@@ -496,7 +521,9 @@ private fun PreBillingActivationDialog(planTitle: String, onDismiss: () -> Unit,
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.sub_dialog_preview_dismiss)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_dismiss_activate_preview")) {
+                Text(stringResource(R.string.sub_dialog_preview_dismiss))
+            }
         },
     )
 }

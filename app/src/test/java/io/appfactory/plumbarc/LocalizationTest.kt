@@ -62,6 +62,19 @@ class LocalizationTest {
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
+
+            // Verify formatted strings with positional arguments resolve cleanly without format exceptions
+            val miterSimple = localized.getString(R.string.miter_saw_label_simple, 45.0)
+            val miterCompound = localized.getString(R.string.miter_saw_label_compound, 31.6, 33.9)
+            val stairNote = localized.getString(R.string.note_stair_riser_pass, 7.5)
+            val stairVerdict = localized.getString(R.string.advisor_stair_verdict_pass, 14, 36.2)
+            val rampStep = localized.getString(R.string.advisor_ramp_step1, 288.0, 24.0, 12.0, 4.76, 8.33)
+            val exportStatus = localized.getString(R.string.status_export_pdf, "spec.pdf", 3)
+            listOf(miterSimple, miterCompound, stairNote, stairVerdict, rampStep, exportStatus).forEach { resolved ->
+                assertFalse("Blank formatted string for ${locale.languageTag}", resolved.isBlank())
+                assertFalse("Unresolved placeholder in ${locale.languageTag}: $resolved", resolved.contains("%1" + "$"))
+            }
+            assertTrue(exportStatus.contains("spec.pdf"))
         }
     }
 }

@@ -54,6 +54,24 @@ data class StairInput(
     val maxRiserIn: Double = 7.75,
 )
 
+enum class ComplianceNoteKey {
+    STAIR_RISER_EXCEEDS_MAX,
+    STAIR_RISER_BELOW_MIN,
+    STAIR_RISER_PASS,
+    STAIR_TREAD_BELOW_MIN,
+    STAIR_TREAD_PASS,
+    STAIR_COMFORT_IDEAL,
+    STAIR_COMFORT_OUTSIDE,
+    RAMP_SLOPE_PASS,
+    RAMP_SLOPE_EXCEEDS,
+    RAMP_LANDINGS_REQUIRED,
+    RAMP_LANDINGS_SINGLE_RUN,
+    RAMP_HANDRAILS_REQUIRED,
+    RAMP_HANDRAILS_OPTIONAL,
+}
+
+data class ComplianceNote(val key: ComplianceNoteKey, val numberArg: Double? = null, val intArg: Int? = null)
+
 data class StairResult(
     val riserCount: Int,
     val treadCount: Int,
@@ -67,6 +85,7 @@ data class StairResult(
     val comfortIndex: Double,
     val isIrcCompliant: Boolean,
     val complianceNotes: List<String>,
+    val noteSpecs: List<ComplianceNote> = emptyList(),
 )
 
 data class RampInput(val totalRiseIn: Double = 24.0, val targetRatioRunPerRise: Double = 12.0)
@@ -82,4 +101,5 @@ data class RampResult(
     val handrailsRequired: Boolean,
     val isAdaCompliant: Boolean,
     val complianceNotes: List<String>,
+    val noteSpecs: List<ComplianceNote> = emptyList(),
 )

@@ -44,7 +44,7 @@
 
     <string name="slope_unit_degrees_label">Degrés</string>
     <string name="slope_unit_degrees_short">Deg</string>
-    <string name="slope_unit_percent_label">Pente en %</string>
+    <string name="slope_unit_percent_label" formatted="false">Pente en %</string>
     <string name="slope_unit_percent_short" formatted="false">% Pente</string>
     <string name="slope_unit_pitch_label">Pente de toit</string>
     <string name="slope_unit_pitch_short">Pente</string>
@@ -314,4 +314,100 @@
     <string name="plan_feat_stair_ramp">Planificateur escalier IRC et rampe ADA</string>
     <string name="plan_feat_ai">Assistant IA de menuiserie</string>
     <string name="plan_feat_logbook">Carnet d\'angles + fiches PDF / PNG</string>
+    <!-- Deep QA Localized Strings -->
+    <string name="logbook_default_title">Mesure de surface</string>
+    <string name="miter_saw_label_simple">Onglet %1$.1f° · Biseau 0.0°</string>
+    <string name="miter_saw_label_compound">Coupe à plat : Onglet %1$.1f° · Biseau %2$.1f°</string>
+    <string name="miter_summary_simple">Onglet simple pour angle de %1$.1f° : réglez la table à %2$.1f° (bissectrice %3$.1f°).</string>
+    <string name="miter_summary_compound">Corniche (%1$.0f° ressort) sur angle de %2$.1f° à plat : onglet %3$.1f°, biseau %4$.1f°.</string>
+    <string name="note_stair_riser_exceeds">Contremarche %1$.2f\" dépasse le max IRC 7.75\" — ajoutez 1 marche.</string>
+    <string name="note_stair_riser_below">Contremarche %1$.2f\" sous le minimum de 4.00\".</string>
+    <string name="note_stair_riser_pass">Contremarche %1$.2f\" conforme IRC (≤ 7.75\").</string>
+    <string name="note_stair_tread_below">Giron %1$.2f\" sous le minimum IRC 10.00\".</string>
+    <string name="note_stair_tread_pass">Giron %1$.2f\" conforme IRC (≥ 10.00\").</string>
+    <string name="note_stair_comfort_ideal">2R+T = %1$.2f\" (plage ergonomique idéale 24–26\").</string>
+    <string name="note_stair_comfort_outside">2R+T = %1$.2f\" (hors plage de confort idéale 24–26\").</string>
+    <string name="note_ramp_slope_pass">Pente 1:%1$.1f conforme au max ADA 1:12.</string>
+    <string name="note_ramp_slope_exceeds">Pente 1:%1$.1f dépasse la limite ADA 1:12.</string>
+    <string name="note_ramp_landings_required">Requiert %1$d palier(s) de repos 60\"×60\" (hauteur &gt; 30\").</string>
+    <string name="note_ramp_landings_single">Volée unique sous le max ADA de 30\" entre paliers.</string>
+    <string name="note_ramp_handrails_required">Mains courantes des deux côtés requises (hauteur &gt; 6\").</string>
+    <string name="note_ramp_handrails_optional">Hauteur ≤ 6\" : mains courantes optionnelles (ADA 405.8).</string>
+    <string name="advisor_miter_empty_headline">Guide onglet &amp; corniche</string>
+    <string name="advisor_miter_empty_verdict">Saisissez l\'angle du mur et du ressort pour calculer les réglages.</string>
+    <string name="advisor_miter_empty_step1">Mesurez l\'angle réel avec le niveau PlumbArc avant de couper.</string>
+    <string name="advisor_miter_crown_headline">Réglage composé pour corniche</string>
+    <string name="advisor_miter_simple_headline">Réglage d\'onglet simple</string>
+    <string name="advisor_miter_warn_nonsquare">Angle hors équerre (%1$.1f°) — testez sur deux chutes avant la coupe finale.</string>
+    <string name="advisor_miter_warn_over45">Onglet &gt; 45° : vérifiez la butée de la scie ou utilisez un guide auxiliaire.</string>
+    <string name="advisor_miter_crown_step1">Posez la corniche à plat sur la table, bord plafond contre le guide.</string>
+    <string name="advisor_miter_crown_step2">Réglez la table à %1$.1f° et inclinez le biseau à %2$.1f°.</string>
+    <string name="advisor_miter_crown_step3">Pour les angles rentrants, envisagez le chantournage avec une scie à chantourner.</string>
+    <string name="advisor_miter_crown_step4">Serrez solidement — les coupes composées tirent la moulure vers le guide.</string>
+    <string name="advisor_miter_simple_step1">Placez la moulure verticalement contre le guide et réglez l\'onglet à %1$.1f° (biseau 0.0°).</string>
+    <string name="advisor_miter_simple_step2">Coupez légèrement long (+1/32\") d\'abord puis ajustez au trait.</string>
+    <string name="advisor_miter_simple_step3">Faites un montage à blanc dans l\'angle pour vérifier l\'absence de jour.</string>
+    <string name="advisor_stair_empty_headline">Audit de limon IRC</string>
+    <string name="advisor_stair_empty_verdict">Indiquez la hauteur totale et le giron pour vérifier IRC R311.7.</string>
+    <string name="advisor_stair_empty_step1">Mesurez de sol fini à sol fini avant de tracer le limon.</string>
+    <string name="advisor_stair_headline">Audit de code et tracé d\'escalier IRC</string>
+    <string name="advisor_stair_verdict_pass">CONFORME — Norme IRC R311.7 (%1$d hauteurs, %2$.1f°)</string>
+    <string name="advisor_stair_verdict_check">VÉRIFIER — Hors tolérances IRC R311.7</string>
+    <string name="advisor_stair_warn_violation">Le tracé enfreint IRC R311.7 — ajustez le nombre de marches ou le giron.</string>
+    <string name="advisor_stair_warn_steep">Pente de %1$.1f° raide — vérifiez l\'échappée minimale de 6\'8\".</string>
+    <string name="advisor_stair_step1">Utilisez du 2×12 (≥ %1$.1f\" long) et tracez %2$d marches de %3$.2f\" × %4$.2f\".</string>
+    <string name="advisor_stair_step2">Réglez l\'équerre ou la scie : coupe d\'aplomb %1$.1f°, coupe d\'assise %2$.1f°.</string>
+    <string name="advisor_stair_step3">Retranchez l\'épaisseur d\'une marche finie sur la première contremarche du bas.</string>
+    <string name="advisor_stair_step4">Gardez au moins 3.5\" de collet plein sous les entailles de chaque limon.</string>
+    <string name="advisor_ramp_empty_headline">Audit de rampe ADA</string>
+    <string name="advisor_ramp_empty_verdict">Indiquez la hauteur totale et le ratio cible pour vérifier ADA 405.</string>
+    <string name="advisor_ramp_empty_step1" formatted="false">Visez 1:12 (8.33%) ou plus doux pour une rampe accessible.</string>
+    <string name="advisor_ramp_headline">Audit de rampe ADA 405</string>
+    <string name="advisor_ramp_verdict_pass">CONFORME — Norme ADA 1:12</string>
+    <string name="advisor_ramp_verdict_fail">NON CONFORME — Pente trop forte pour ADA</string>
+    <string name="advisor_ramp_warn_steep" formatted="false">Pente supérieure à 1:12 (8.33%) — allongez la projection (ADA 405.2).</string>
+    <string name="advisor_ramp_warn_handrails">Ajoutez des mains courantes continues (34\"–38\") des deux côtés (+12\" aux bouts).</string>
+    <string name="advisor_ramp_step1">Longueur horizontale : %1$.1f\" (%2$.1f ft) à 1:%3$.1f (%4$.2f° / %5$.2f%%).</string>
+    <string name="advisor_ramp_step2" formatted="false">Maintenez 36\" de largeur libre minimum et une pente transversale ≤ 1:48 (2.08%).</string>
+    <string name="advisor_ramp_step3_landings">Prévoyez %1$d palier(s) intermédiaire(s) de niveau 60\"×60\".</string>
+    <string name="advisor_ramp_step3_clear">Prévoyez des paliers de niveau 60\"×60\" en haut et en bas.</string>
+    <string name="advisor_custom_headline">Assistant menuiserie de chantier</string>
+    <string name="advisor_custom_verdict">Conseils hors ligne générés pour vos paramètres actuels.</string>
+    <string name="advisor_custom_crown_1">Mesurez d\'abord l\'angle du mur — les cloisons font souvent 88°–92°.</string>
+    <string name="advisor_custom_crown_2">Vérifiez l\'angle d\'appui (38° ou 45°) avant de verrouiller biseau et onglet.</string>
+    <string name="advisor_custom_crown_3">Testez sur deux chutes de 12\" et notez gauche/droite avant la coupe finale.</string>
+    <string name="advisor_custom_stair_1">Gardez des contremarches uniformes à 3/8\" près sur toute la volée (IRC R311.7.5.1).</string>
+    <string name="advisor_custom_stair_2">Visez 2R + T entre 24\" et 26\" pour un pas confortable.</string>
+    <string name="advisor_custom_stair_3">N\'oubliez pas de soustraire l\'épaisseur du revêtement de marche en bas.</string>
+    <string name="advisor_custom_roof_1">Utilisez Pente de toit (X:12) de PlumbArc sur un chevron ou une planche droite.</string>
+    <string name="advisor_custom_roof_2" formatted="false">Terrasses et drains demandent souvent 1–2% de pente (10–20 mm/m).</string>
+    <string name="advisor_custom_roof_3">Les bardeaux d\'asphalte requièrent généralement ≥ 2:12 (4:12+ conseillé).</string>
+    <string name="advisor_custom_gen_1">Calibrez PlumbArc par retournement à 180° (2 points) avant les coupes critiques.</string>
+    <string name="advisor_custom_gen_2">Utilisez le Zéro relatif (Tare) pour reporter directement une pente existante.</string>
+    <string name="advisor_custom_gen_3">Contexte actif : %1$s</string>
+    <string name="advisor_engine_foss">Heuristique hors ligne PlumbArc (FOSS)</string>
+    <string name="advisor_engine_play_local">Heuristique locale d\'atelier (hors ligne)</string>
+    <string name="advisor_engine_play_fallback">Secours hors ligne (Gemini indisponible)</string>
+    <string name="status_calibration_reset">Calibration réinitialisée à 0.0° usine.</string>
+    <string name="status_tare_cleared">Zéro relatif effacé.</string>
+    <string name="status_tare_locked">Zéro relatif (Tare) verrouillé à %1$s.</string>
+    <string name="status_cal_step1">Étape 1/2 capturée. Tournez le téléphone à 180° et appuyez sur Calibrer.</string>
+    <string name="status_cal_saved">Calibration en 2 points enregistrée.</string>
+    <string name="status_log_saved">« %1$s » enregistré (%2$s).</string>
+    <string name="status_log_deleted">Mesure supprimée.</string>
+    <string name="status_cache_clean">Le cache d\'exportation est déjà vide.</string>
+    <string name="status_cache_cleared">%1$d fichier(s) en cache supprimé(s).</string>
+    <string name="status_export_failed">Échec de l\'export : %1$s</string>
+    <string name="status_plan_switched">Forfait basculé vers %1$s.</string>
+    <string name="status_pro_active">PlumbArc Pro est actif.</string>
+    <string name="status_foss_verified">Édition FOSS vérifiée — outils hors ligne prêts.</string>
+    <string name="status_play_no_sub">Google Play vérifié — aucun abonnement actif trouvé.</string>
+    <string name="status_export_pdf">Fiche PDF exportée (%1$s, %2$d surfaces).</string>
+    <string name="status_export_png">Fiche PNG exportée (%1$s, %2$d surfaces).</string>
+    <string name="status_export_json">Sauvegarde locale exportée (%1$s, %2$d entrées).</string>
+    <string name="status_signed_in">Connecté en tant que %1$s.</string>
+    <string name="status_signed_out">Déconnecté. Vos relevés locaux et la calibration restent en sécurité.</string>
+    <string name="status_cloud_synced">Sauvegarde cloud synchronisée (%1$d relevés).</string>
+    <string name="status_account_deleted">Compte cloud supprimé. Mode hors ligne actif.</string>
 </resources>
+

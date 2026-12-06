@@ -1,0 +1,133 @@
+appId: io.appfactory.plumbarc
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_logbook"
+- assertVisible: "Jobsite Angle Logbook"
+- assertVisible:
+    id: "logbook_unlock_pro_btn"
+- takeScreenshot: "36_logbook_pro_gate"
+
+- tapOn:
+    id: "logbook_unlock_pro_btn"
+- assertVisible:
+    id: "logbook_empty_state"
+- takeScreenshot: "37_logbook_empty"
+- extendedWaitUntil:
+    notVisible: "Switched plan to PRO."
+    timeout: 7000
+
+- tapOn:
+    id: "nav_level"
+- tapOn:
+    id: "dismiss_onboarding_btn"
+    optional: true
+- tapOn:
+    id: "btn_toggle_sim"
+- scrollUntilVisible:
+    element:
+      id: "btn_quick_log"
+    direction: DOWN
+- assertVisible:
+    id: "btn_quick_log"
+- tapOn:
+    id: "btn_quick_log"
+- extendedWaitUntil:
+    visible: "Logged.*"
+    timeout: 5000
+- takeScreenshot: "38_level_quick_log_pro"
+
+- tapOn:
+    id: "nav_logbook"
+- scrollUntilVisible:
+    element:
+      id: "logbook_entry_card"
+    direction: DOWN
+- assertVisible:
+    id: "logbook_entry_card"
+- takeScreenshot: "39_logbook_quick_entry"
+
+- scrollUntilVisible:
+    element:
+      id: "logbook_title_input"
+    direction: UP
+- tapOn:
+    id: "logbook_title_input"
+- inputText: "North Rafter"
+- hideKeyboard
+- tapOn:
+    id: "logbook_save_tag_roof"
+- tapOn:
+    id: "logbook_notes_input"
+- inputText: "4:12 verified"
+- hideKeyboard
+- tapOn:
+    id: "logbook_save_btn"
+- scrollUntilVisible:
+    element:
+      text: "North Rafter.*"
+    direction: DOWN
+- assertVisible: "North Rafter.*"
+- takeScreenshot: "40_logbook_saved_custom"
+
+- scrollUntilVisible:
+    element:
+      id: "logbook_filter_stairs"
+    direction: UP
+- tapOn:
+    id: "logbook_filter_stairs"
+- scrollUntilVisible:
+    element:
+      id: "logbook_empty_state"
+    direction: DOWN
+- assertVisible:
+    id: "logbook_empty_state"
+- takeScreenshot: "41_logbook_filter_empty"
+
+- scrollUntilVisible:
+    element:
+      id: "logbook_filter_roof"
+    direction: UP
+- tapOn:
+    id: "logbook_filter_roof"
+- scrollUntilVisible:
+    element:
+      text: "North Rafter.*"
+    direction: DOWN
+- assertVisible: "North Rafter.*"
+- takeScreenshot: "42_logbook_filter_roof"
+
+- scrollUntilVisible:
+    element:
+      id: "logbook_filter_all"
+    direction: UP
+- tapOn:
+    id: "logbook_filter_all"
+- takeScreenshot: "43_logbook_filter_all"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_export_pdf"
+    direction: UP
+- tapOn:
+    id: "btn_export_pdf"
+- assertVisible: "Exported PDF.*"
+- takeScreenshot: "44_logbook_export_pdf"
+
+- tapOn:
+    id: "btn_export_png"
+- assertVisible: "Exported PNG.*"
+- takeScreenshot: "45_logbook_export_png"
+- extendedWaitUntil:
+    notVisible: "Exported PNG.*"
+    timeout: 7000
+
+- scrollUntilVisible:
+    element:
+      id: "logbook_delete_btn"
+    direction: DOWN
+- tapOn:
+    id: "logbook_delete_btn"
+- assertVisible: "Measurement removed."
+- takeScreenshot: "46_logbook_delete_entry"
