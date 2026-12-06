@@ -193,6 +193,9 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - tapOn:
     id: "dev_preview_section_toggle"
+- swipe:
+    start: "50%, 75%"
+    end: "50%, 35%"
 - scrollUntilVisible:
     element:
       id: "pro_preview_switch"

@@ -23,6 +23,8 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "dismiss_onboarding_btn"
     optional: true
+- tapOn:
+    id: "btn_toggle_sim"
 - scrollUntilVisible:
     element:
       id: "btn_quick_log"
