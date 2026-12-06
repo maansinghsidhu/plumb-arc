@@ -7,31 +7,31 @@ appId: io.appfactory.plumbarc
     id: "primary_angle_readout"
 - assertVisible:
     id: "level_vial_canvas"
-- takeScreenshot: "maestro-artifacts/buttons/01_level_launch"
+- takeScreenshot: "01_level_launch"
 
 - tapOn:
     id: "dismiss_onboarding_btn"
 - assertNotVisible:
     id: "onboarding_card"
-- takeScreenshot: "maestro-artifacts/buttons/02_level_onboarding_dismissed"
+- takeScreenshot: "02_level_onboarding_dismissed"
 
 - tapOn:
     id: "mode_horizontal"
 - assertVisible:
     id: "level_vial_canvas"
-- takeScreenshot: "maestro-artifacts/buttons/03_level_mode_horizontal"
+- takeScreenshot: "03_level_mode_horizontal"
 
 - tapOn:
     id: "mode_vertical"
 - assertVisible:
     id: "level_vial_canvas"
-- takeScreenshot: "maestro-artifacts/buttons/04_level_mode_vertical"
+- takeScreenshot: "04_level_mode_vertical"
 
 - tapOn:
     id: "mode_bullseye"
 - assertVisible:
     id: "level_vial_canvas"
-- takeScreenshot: "maestro-artifacts/buttons/05_level_mode_bullseye"
+- takeScreenshot: "05_level_mode_bullseye"
 
 - tapOn:
     id: "btn_toggle_sim"
@@ -41,7 +41,7 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - assertVisible:
     id: "simulation_bench_card"
-- takeScreenshot: "maestro-artifacts/buttons/06_level_sim_enabled"
+- takeScreenshot: "06_level_sim_enabled"
 
 - scrollUntilVisible:
     element:
@@ -54,27 +54,27 @@ appId: io.appfactory.plumbarc
       id: "primary_angle_readout"
     direction: UP
 - assertVisible: "18.4°"
-- takeScreenshot: "maestro-artifacts/buttons/07_level_sim_roof"
+- takeScreenshot: "07_level_sim_roof"
 
 - tapOn:
     id: "unit_pitch"
 - assertVisible: ".*:12"
-- takeScreenshot: "maestro-artifacts/buttons/08_level_unit_pitch"
+- takeScreenshot: "08_level_unit_pitch"
 
 - tapOn:
     id: "unit_percent"
 - assertVisible: ".*%"
-- takeScreenshot: "maestro-artifacts/buttons/09_level_unit_percent"
+- takeScreenshot: "09_level_unit_percent"
 
 - tapOn:
     id: "unit_mm"
 - assertVisible: ".*mm/m"
-- takeScreenshot: "maestro-artifacts/buttons/10_level_unit_mm"
+- takeScreenshot: "10_level_unit_mm"
 
 - tapOn:
     id: "unit_degrees"
 - assertVisible: ".*°"
-- takeScreenshot: "maestro-artifacts/buttons/11_level_unit_degrees"
+- takeScreenshot: "11_level_unit_degrees"
 
 - scrollUntilVisible:
     element:
@@ -87,7 +87,7 @@ appId: io.appfactory.plumbarc
       id: "detent_badge"
     direction: UP
 - assertVisible: "LOCK 45°"
-- takeScreenshot: "maestro-artifacts/buttons/12_level_sim_45_lock"
+- takeScreenshot: "12_level_sim_45_lock"
 
 - scrollUntilVisible:
     element:
@@ -95,7 +95,7 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - tapOn:
     id: "sim_preset_90"
-- takeScreenshot: "maestro-artifacts/buttons/13_level_sim_90"
+- takeScreenshot: "13_level_sim_90"
 
 - tapOn:
     id: "sim_preset_0"
@@ -104,7 +104,7 @@ appId: io.appfactory.plumbarc
       id: "detent_badge"
     direction: UP
 - assertVisible: "LOCK 0°"
-- takeScreenshot: "maestro-artifacts/buttons/14_level_sim_0"
+- takeScreenshot: "14_level_sim_0"
 
 - scrollUntilVisible:
     element:
@@ -124,7 +124,7 @@ appId: io.appfactory.plumbarc
     direction: UP
 - assertVisible:
     id: "tare_active_label"
-- takeScreenshot: "maestro-artifacts/buttons/15_level_tare_active"
+- takeScreenshot: "15_level_tare_active"
 
 - scrollUntilVisible:
     element:
@@ -134,7 +134,7 @@ appId: io.appfactory.plumbarc
     id: "btn_tare"
 - assertNotVisible:
     id: "tare_active_label"
-- takeScreenshot: "maestro-artifacts/buttons/16_level_tare_cleared"
+- takeScreenshot: "16_level_tare_cleared"
 
 - tapOn:
     id: "btn_hold"
@@ -143,7 +143,7 @@ appId: io.appfactory.plumbarc
       id: "detent_badge"
     direction: UP
 - assertVisible: "HOLD"
-- takeScreenshot: "maestro-artifacts/buttons/17_level_hold_active"
+- takeScreenshot: "17_level_hold_active"
 
 - scrollUntilVisible:
     element:
@@ -151,7 +151,7 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - tapOn:
     id: "btn_hold"
-- takeScreenshot: "maestro-artifacts/buttons/18_level_hold_released"
+- takeScreenshot: "18_level_hold_released"
 
 - scrollUntilVisible:
     element:
@@ -160,7 +160,7 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "btn_calibrate"
 - assertVisible: "Flip 180.*"
-- takeScreenshot: "maestro-artifacts/buttons/19_level_calibrate_step1"
+- takeScreenshot: "19_level_calibrate_step1"
 
 - tapOn:
     id: "btn_calibrate"
@@ -169,7 +169,7 @@ appId: io.appfactory.plumbarc
       text: "2-Point Calibrated.*"
     direction: UP
 - assertVisible: "2-Point Calibrated.*"
-- takeScreenshot: "maestro-artifacts/buttons/20_level_calibrate_step2"
+- takeScreenshot: "20_level_calibrate_step2"
 
 - scrollUntilVisible:
     element:
@@ -180,4 +180,4 @@ appId: io.appfactory.plumbarc
 - assertVisible: "Jobsite Angle Logbook"
 - assertVisible:
     id: "logbook_unlock_pro_btn"
-- takeScreenshot: "maestro-artifacts/buttons/21_level_quick_log_free_gate"
+- takeScreenshot: "21_level_quick_log_free_gate"

@@ -5,17 +5,17 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "nav_settings"
 - assertVisible: "Instrument Settings"
-- takeScreenshot: "maestro-artifacts/buttons/47_settings_top"
+- takeScreenshot: "47_settings_top"
 
 - tapOn:
     id: "btn_open_auth"
 - assertVisible: "100% Offline FOSS Edition"
-- takeScreenshot: "maestro-artifacts/buttons/48_auth_foss_offline"
+- takeScreenshot: "48_auth_foss_offline"
 
 - tapOn:
     id: "btn_auth_continue_offline"
 - assertVisible: "Instrument Settings"
-- takeScreenshot: "maestro-artifacts/buttons/49_settings_after_auth"
+- takeScreenshot: "49_settings_after_auth"
 
 - scrollUntilVisible:
     element:
@@ -24,7 +24,7 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "btn_open_subscription"
 - assertVisible: "PlumbArc Plans"
-- takeScreenshot: "maestro-artifacts/buttons/50_subscription_free"
+- takeScreenshot: "50_subscription_free"
 
 - scrollUntilVisible:
     element:
@@ -33,7 +33,7 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "plan_card_monthly"
 - assertVisible: "Unlock Pro \\(Monthly\\)"
-- takeScreenshot: "maestro-artifacts/buttons/51_subscription_monthly"
+- takeScreenshot: "51_subscription_monthly"
 
 - scrollUntilVisible:
     element:
@@ -42,7 +42,7 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "plan_card_lifetime"
 - assertVisible: "Unlock Pro \\(Lifetime\\)"
-- takeScreenshot: "maestro-artifacts/buttons/52_subscription_lifetime"
+- takeScreenshot: "52_subscription_lifetime"
 
 - scrollUntilVisible:
     element:
@@ -51,7 +51,7 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "plan_card_yearly"
 - assertVisible: "Unlock Pro \\(Yearly\\)"
-- takeScreenshot: "maestro-artifacts/buttons/53_subscription_yearly"
+- takeScreenshot: "53_subscription_yearly"
 
 - scrollUntilVisible:
     element:
@@ -60,7 +60,7 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "btn_subscription_upgrade"
 - assertVisible: "Try PlumbArc Pro Free"
-- takeScreenshot: "maestro-artifacts/buttons/54_subscription_preview_dialog"
+- takeScreenshot: "54_subscription_preview_dialog"
 
 - tapOn:
     id: "btn_confirm_activate_preview"
@@ -69,7 +69,7 @@ appId: io.appfactory.plumbarc
       text: "PLUMBARC PRO ACTIVE"
     direction: UP
 - assertVisible: "PLUMBARC PRO ACTIVE"
-- takeScreenshot: "maestro-artifacts/buttons/55_subscription_pro_active"
+- takeScreenshot: "55_subscription_pro_active"
 
 - scrollUntilVisible:
     element:
@@ -78,14 +78,14 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "btn_sub_terms"
 - assertVisible: "Terms of Service"
-- takeScreenshot: "maestro-artifacts/buttons/56_legal_terms_dialog"
+- takeScreenshot: "56_legal_terms_dialog"
 - tapOn:
     id: "btn_legal_close"
 
 - tapOn:
     id: "btn_sub_privacy"
 - assertVisible: "Privacy Policy"
-- takeScreenshot: "maestro-artifacts/buttons/57_legal_privacy_dialog"
+- takeScreenshot: "57_legal_privacy_dialog"
 - tapOn:
     id: "btn_legal_close"
 
@@ -100,7 +100,7 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "btn_reset_calibration"
 - assertVisible: "Calibration reset.*"
-- takeScreenshot: "maestro-artifacts/buttons/58_settings_reset_cal"
+- takeScreenshot: "58_settings_reset_cal"
 
 - scrollUntilVisible:
     element:
@@ -108,7 +108,7 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - tapOn:
     id: "settings_unit_roof_pitch"
-- takeScreenshot: "maestro-artifacts/buttons/59_settings_default_unit"
+- takeScreenshot: "59_settings_default_unit"
 
 - scrollUntilVisible:
     element:
@@ -120,7 +120,7 @@ appId: io.appfactory.plumbarc
     id: "audio_switch"
 - tapOn:
     id: "sim_mode_switch"
-- takeScreenshot: "maestro-artifacts/buttons/60_settings_toggles"
+- takeScreenshot: "60_settings_toggles"
 
 - scrollUntilVisible:
     element:
@@ -128,15 +128,15 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - tapOn:
     id: "theme_dark"
-- takeScreenshot: "maestro-artifacts/buttons/61_settings_theme_dark"
+- takeScreenshot: "61_settings_theme_dark"
 
 - tapOn:
     id: "theme_light"
-- takeScreenshot: "maestro-artifacts/buttons/62_settings_theme_light"
+- takeScreenshot: "62_settings_theme_light"
 
 - tapOn:
     id: "theme_system"
-- takeScreenshot: "maestro-artifacts/buttons/63_settings_theme_system"
+- takeScreenshot: "63_settings_theme_system"
 
 - scrollUntilVisible:
     element:
@@ -144,7 +144,7 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - tapOn:
     id: "dynamic_color_switch"
-- takeScreenshot: "maestro-artifacts/buttons/64_settings_dynamic_color"
+- takeScreenshot: "64_settings_dynamic_color"
 
 - scrollUntilVisible:
     element:
@@ -153,7 +153,7 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "language_settings_card"
 - assertVisible: "Choose Language"
-- takeScreenshot: "maestro-artifacts/buttons/65_settings_language_dialog"
+- takeScreenshot: "65_settings_language_dialog"
 - tapOn:
     id: "btn_lang_cancel"
 
@@ -164,17 +164,17 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "btn_export_json_backup"
 - assertVisible: "Exported local backup.*"
-- takeScreenshot: "maestro-artifacts/buttons/66_settings_json_backup"
+- takeScreenshot: "66_settings_json_backup"
 
 - tapOn:
     id: "btn_clear_cache"
 - assertVisible: "Clear Export Cache?"
-- takeScreenshot: "maestro-artifacts/buttons/67_settings_clear_cache_dialog"
+- takeScreenshot: "67_settings_clear_cache_dialog"
 
 - tapOn:
     id: "btn_confirm_clear_cache"
 - assertVisible: "Cleared.*"
-- takeScreenshot: "maestro-artifacts/buttons/68_settings_cache_cleared"
+- takeScreenshot: "68_settings_cache_cleared"
 
 - scrollUntilVisible:
     element:
@@ -183,7 +183,7 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "btn_oss_licenses"
 - assertVisible: "Open-Source & Font Licenses"
-- takeScreenshot: "maestro-artifacts/buttons/69_settings_oss_licenses"
+- takeScreenshot: "69_settings_oss_licenses"
 - tapOn:
     id: "btn_legal_close"
 
@@ -198,9 +198,9 @@ appId: io.appfactory.plumbarc
       id: "pro_preview_switch"
     direction: DOWN
 - assertVisible: "Active tier: PRO"
-- takeScreenshot: "maestro-artifacts/buttons/70_settings_dev_preview"
+- takeScreenshot: "70_settings_dev_preview"
 
 - tapOn:
     id: "pro_preview_switch"
 - assertVisible: "Active tier: FREE"
-- takeScreenshot: "maestro-artifacts/buttons/71_settings_tier_free"
+- takeScreenshot: "71_settings_tier_free"

@@ -7,13 +7,13 @@ appId: io.appfactory.plumbarc
 - assertVisible: "Jobsite Angle Logbook"
 - assertVisible:
     id: "logbook_unlock_pro_btn"
-- takeScreenshot: "maestro-artifacts/buttons/36_logbook_pro_gate"
+- takeScreenshot: "36_logbook_pro_gate"
 
 - tapOn:
     id: "logbook_unlock_pro_btn"
 - assertVisible:
     id: "logbook_empty_state"
-- takeScreenshot: "maestro-artifacts/buttons/37_logbook_empty"
+- takeScreenshot: "37_logbook_empty"
 
 - tapOn:
     id: "nav_level"
@@ -34,7 +34,7 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - assertVisible:
     id: "logbook_entry_card"
-- takeScreenshot: "maestro-artifacts/buttons/39_logbook_quick_entry"
+- takeScreenshot: "39_logbook_quick_entry"
 
 - scrollUntilVisible:
     element:
@@ -57,7 +57,7 @@ appId: io.appfactory.plumbarc
       text: "North Rafter.*"
     direction: DOWN
 - assertVisible: "North Rafter.*"
-- takeScreenshot: "maestro-artifacts/buttons/40_logbook_saved_custom"
+- takeScreenshot: "40_logbook_saved_custom"
 
 - scrollUntilVisible:
     element:
@@ -71,7 +71,7 @@ appId: io.appfactory.plumbarc
     direction: DOWN
 - assertVisible:
     id: "logbook_empty_state"
-- takeScreenshot: "maestro-artifacts/buttons/41_logbook_filter_empty"
+- takeScreenshot: "41_logbook_filter_empty"
 
 - scrollUntilVisible:
     element:
@@ -84,7 +84,7 @@ appId: io.appfactory.plumbarc
       text: "North Rafter.*"
     direction: DOWN
 - assertVisible: "North Rafter.*"
-- takeScreenshot: "maestro-artifacts/buttons/42_logbook_filter_roof"
+- takeScreenshot: "42_logbook_filter_roof"
 
 - scrollUntilVisible:
     element:
@@ -92,7 +92,7 @@ appId: io.appfactory.plumbarc
     direction: UP
 - tapOn:
     id: "logbook_filter_all"
-- takeScreenshot: "maestro-artifacts/buttons/43_logbook_filter_all"
+- takeScreenshot: "43_logbook_filter_all"
 
 - scrollUntilVisible:
     element:
@@ -101,12 +101,12 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "btn_export_pdf"
 - assertVisible: "Exported PDF.*"
-- takeScreenshot: "maestro-artifacts/buttons/44_logbook_export_pdf"
+- takeScreenshot: "44_logbook_export_pdf"
 
 - tapOn:
     id: "btn_export_png"
 - assertVisible: "Exported PNG.*"
-- takeScreenshot: "maestro-artifacts/buttons/45_logbook_export_png"
+- takeScreenshot: "45_logbook_export_png"
 
 - scrollUntilVisible:
     element:
@@ -115,4 +115,4 @@ appId: io.appfactory.plumbarc
 - tapOn:
     id: "logbook_delete_btn"
 - assertVisible: "Measurement removed."
-- takeScreenshot: "maestro-artifacts/buttons/46_logbook_delete_entry"
+- takeScreenshot: "46_logbook_delete_entry"
