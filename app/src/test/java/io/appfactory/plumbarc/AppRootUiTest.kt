@@ -13,9 +13,11 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToString
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.SavedStateHandle
 import androidx.room.Room
@@ -321,8 +323,19 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("logbook_title_input").performScrollTo().performTextInput("North Rafter")
         composeRule.onNodeWithTag("logbook_save_tag_roof").performScrollTo().performClick()
         composeRule.onNodeWithTag("logbook_save_btn").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty()
+        runCatching {
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty()
+            }
+        }.getOrElse { err ->
+            val st = harness.viewModel.uiState.value
+            val btnBounds = composeRule.onNodeWithTag("logbook_save_btn").fetchSemanticsNode().boundsInRoot
+            val tree = composeRule.onRoot().printToString().take(800)
+            throw AssertionError(
+                "Save timeout: logs=${st.logs.size}, tier=${st.tier}, status=${st.statusMessage}, " +
+                    "btnBounds=$btnBounds, tree=$tree",
+                err,
+            )
         }
         harness.viewModel.onAction(PlumbArcAction.ClearStatusMessage)
         composeRule.waitForIdle()
@@ -383,9 +396,11 @@ class AppRootUiTest {
             }
         }.getOrElse { err ->
             val st = harness.viewModel.uiState.value
-            val bounds = composeRule.onNodeWithTag("settings_unit_roof_pitch").fetchSemanticsNode().boundsInRoot
+            val node = composeRule.onNodeWithTag("settings_unit_roof_pitch").fetchSemanticsNode()
+            val tree = composeRule.onRoot().printToString().take(800)
             throw AssertionError(
-                "Settings unit timeout: unit=${st.preferences.selectedUnit}, bounds=$bounds",
+                "Settings unit timeout: unit=${st.preferences.selectedUnit}, " +
+                    "bounds=${node.boundsInRoot}, win=${node.boundsInWindow}, tree=$tree",
                 err,
             )
         }
