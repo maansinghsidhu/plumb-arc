@@ -320,6 +320,8 @@ class AppRootUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("logbook_title_input").fetchSemanticsNodes().isNotEmpty()
         }
+        harness.viewModel.onAction(PlumbArcAction.ClearStatusMessage)
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("logbook_title_input").performScrollTo().performTextInput("North Rafter")
         composeRule.onNodeWithTag("logbook_save_tag_roof").performScrollTo().performClick()
         composeRule.onNodeWithTag("logbook_save_btn").performScrollTo().performClick()
@@ -330,7 +332,7 @@ class AppRootUiTest {
         }.getOrElse { err ->
             val st = harness.viewModel.uiState.value
             val btnBounds = composeRule.onNodeWithTag("logbook_save_btn").fetchSemanticsNode().boundsInRoot
-            val tree = composeRule.onRoot().printToString().take(800)
+            val tree = composeRule.onRoot().printToString().take(2500)
             throw AssertionError(
                 "Save timeout: logs=${st.logs.size}, tier=${st.tier}, status=${st.statusMessage}, " +
                     "btnBounds=$btnBounds, tree=$tree",
@@ -388,7 +390,7 @@ class AppRootUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("settings_unit_roof_pitch").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("haptic_switch").performScrollTo()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("settings_unit_roof_pitch").performScrollTo().performClick()
         runCatching {
             composeRule.waitUntil(timeoutMillis = 5_000) {
@@ -397,7 +399,7 @@ class AppRootUiTest {
         }.getOrElse { err ->
             val st = harness.viewModel.uiState.value
             val node = composeRule.onNodeWithTag("settings_unit_roof_pitch").fetchSemanticsNode()
-            val tree = composeRule.onRoot().printToString().take(800)
+            val tree = composeRule.onRoot().printToString().take(2500)
             throw AssertionError(
                 "Settings unit timeout: unit=${st.preferences.selectedUnit}, " +
                     "bounds=${node.boundsInRoot}, win=${node.boundsInWindow}, tree=$tree",
