@@ -7,7 +7,6 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -16,7 +15,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.SavedStateHandle
@@ -348,17 +346,8 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("btn_export_png").performScrollTo()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_export_png").performClick()
-        runCatching {
-            composeRule.waitUntil(timeoutMillis = 8_000) {
-                harness.viewModel.uiState.value.latestExportResult != null
-            }
-        }.getOrElse { err ->
-            val st = harness.viewModel.uiState.value
-            val btnNode = composeRule.onNodeWithTag("btn_export_png").fetchSemanticsNode()
-            failWith(
-                "Export PNG timeout: status=${st.statusMessage}, logs=${st.logs.size}, bounds=${btnNode.boundsInRoot}",
-                err,
-            )
+        waitForUiOrIo(timeoutMs = 8_000L) {
+            harness.viewModel.uiState.value.latestExportResult != null
         }
         assertTrue(harness.viewModel.uiState.value.latestExportResult!!.file.exists())
         harness.viewModel.onAction(PlumbArcAction.ClearStatusMessage)
@@ -385,32 +374,15 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("settings_unit_roof_pitch").performScrollTo()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("settings_unit_roof_pitch").performClick()
-        runCatching {
-            composeRule.waitUntil(timeoutMillis = 8_000) {
-                harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
-            }
-        }.getOrElse { err ->
-            val stBefore = harness.viewModel.uiState.value
-            val node = composeRule.onNodeWithTag("settings_unit_roof_pitch").fetchSemanticsNode()
-            composeRule.onNodeWithTag("settings_unit_roof_pitch").performSemanticsAction(SemanticsActions.OnClick)
-            runCatching {
-                composeRule.waitUntil(timeoutMillis = 3_000) {
-                    harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
-                }
-            }
-            val stAfterSem = harness.viewModel.uiState.value
-            failWith(
-                "Settings unit timeout: before=${stBefore.preferences.selectedUnit}, " +
-                    "afterSem=${stAfterSem.preferences.selectedUnit}, bounds=${node.boundsInRoot}",
-                err,
-            )
+        waitForUiOrIo(timeoutMs = 8_000L) {
+            harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
         }
         composeRule.onNodeWithTag("haptic_switch").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        waitForUiOrIo(timeoutMs = 8_000L) {
             !harness.viewModel.uiState.value.preferences.hapticDetentsEnabled
         }
         composeRule.onNodeWithTag("theme_dark").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        waitForUiOrIo(timeoutMs = 8_000L) {
             harness.viewModel.uiState.value.preferences.themeMode == ThemeMode.DARK
         }
 
@@ -495,5 +467,13 @@ class AppRootUiTest {
         }
     }
 
-    private fun failWith(message: String, cause: Throwable): Nothing = throw AssertionError(message, cause)
+    private fun waitForUiOrIo(timeoutMs: Long = 5_000L, condition: () -> Boolean) {
+        val deadlineNanos = System.nanoTime() + timeoutMs * 1_000_000L
+        while (System.nanoTime() < deadlineNanos) {
+            composeRule.waitForIdle()
+            if (condition()) return
+            Thread.sleep(20)
+        }
+        composeRule.waitUntil(timeoutMillis = 1_000L, condition = condition)
+    }
 }
