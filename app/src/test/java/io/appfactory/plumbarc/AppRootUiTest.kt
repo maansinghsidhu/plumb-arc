@@ -334,9 +334,20 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag("btn_export_pdf").performScrollTo()
         composeRule.onNodeWithTag("logbook_filter_all").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty() &&
-                composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().isNotEmpty()
+        runCatching {
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().isNotEmpty() &&
+                    composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().isNotEmpty()
+            }
+        }.getOrElse { err ->
+            val st = harness.viewModel.uiState.value
+            val cards = composeRule.onAllNodesWithTag("logbook_entry_card").fetchSemanticsNodes().size
+            val dels = composeRule.onAllNodesWithTag("logbook_delete_btn").fetchSemanticsNodes().size
+            throw AssertionError(
+                "Filter All timeout: tag=${st.selectedLogTag}, logs=${st.logs.size}, " +
+                    "filtered=${st.filteredLogs.size}, cards=$cards, dels=$dels",
+                err,
+            )
         }
 
         composeRule.onNodeWithTag("btn_export_png").performScrollTo().performClick()
@@ -366,8 +377,17 @@ class AppRootUiTest {
         }
         composeRule.onNodeWithTag("haptic_switch").performScrollTo()
         composeRule.onNodeWithTag("settings_unit_roof_pitch").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
+        runCatching {
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                harness.viewModel.uiState.value.preferences.selectedUnit == SlopeUnit.ROOF_PITCH
+            }
+        }.getOrElse { err ->
+            val st = harness.viewModel.uiState.value
+            val bounds = composeRule.onNodeWithTag("settings_unit_roof_pitch").fetchSemanticsNode().boundsInRoot
+            throw AssertionError(
+                "Settings unit timeout: unit=${st.preferences.selectedUnit}, bounds=$bounds",
+                err,
+            )
         }
         composeRule.onNodeWithTag("haptic_switch").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
