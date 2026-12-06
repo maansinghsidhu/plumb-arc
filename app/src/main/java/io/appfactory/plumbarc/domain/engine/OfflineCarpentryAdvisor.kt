@@ -18,22 +18,15 @@ import java.util.Locale
  * local preview fallback in `src/play/` when Firebase AI Logic is unprovisioned or offline.
  */
 object OfflineCarpentryAdvisor {
-    fun advise(
-        request: AdvisorRequest,
-        engineLabel: String,
-        engineKey: AdvisorTextKey? = null,
-    ): AdvisorResponse = when (request.queryType) {
-        AdvisorQueryType.CROWN_MITER_SETUP -> adviseMiter(request.miterResult, engineLabel, engineKey)
-        AdvisorQueryType.STAIR_CODE_AUDIT -> adviseStair(request.stairResult, engineLabel, engineKey)
-        AdvisorQueryType.ADA_RAMP_AUDIT -> adviseRamp(request.rampResult, engineLabel, engineKey)
-        AdvisorQueryType.CUSTOM_QUESTION -> adviseCustom(request, engineLabel, engineKey)
-    }
+    fun advise(request: AdvisorRequest, engineLabel: String, engineKey: AdvisorTextKey? = null): AdvisorResponse =
+        when (request.queryType) {
+            AdvisorQueryType.CROWN_MITER_SETUP -> adviseMiter(request.miterResult, engineLabel, engineKey)
+            AdvisorQueryType.STAIR_CODE_AUDIT -> adviseStair(request.stairResult, engineLabel, engineKey)
+            AdvisorQueryType.ADA_RAMP_AUDIT -> adviseRamp(request.rampResult, engineLabel, engineKey)
+            AdvisorQueryType.CUSTOM_QUESTION -> adviseCustom(request, engineLabel, engineKey)
+        }
 
-    private fun adviseMiter(
-        result: MiterResult?,
-        engineLabel: String,
-        engineKey: AdvisorTextKey?,
-    ): AdvisorResponse {
+    private fun adviseMiter(result: MiterResult?, engineLabel: String, engineKey: AdvisorTextKey?): AdvisorResponse {
         val engineSpec = engineKey?.let { AdvisorTextSpec(it) }
         if (result == null) {
             return AdvisorResponse(
@@ -75,11 +68,7 @@ object OfflineCarpentryAdvisor {
         )
     }
 
-    private fun adviseStair(
-        stair: StairResult?,
-        engineLabel: String,
-        engineKey: AdvisorTextKey?,
-    ): AdvisorResponse {
+    private fun adviseStair(stair: StairResult?, engineLabel: String, engineKey: AdvisorTextKey?): AdvisorResponse {
         val engineSpec = engineKey?.let { AdvisorTextSpec(it) }
         if (stair == null) {
             return AdvisorResponse(
@@ -131,11 +120,7 @@ object OfflineCarpentryAdvisor {
         )
     }
 
-    private fun adviseRamp(
-        ramp: RampResult?,
-        engineLabel: String,
-        engineKey: AdvisorTextKey?,
-    ): AdvisorResponse {
+    private fun adviseRamp(ramp: RampResult?, engineLabel: String, engineKey: AdvisorTextKey?): AdvisorResponse {
         val engineSpec = engineKey?.let { AdvisorTextSpec(it) }
         if (ramp == null) {
             return AdvisorResponse(
@@ -178,11 +163,7 @@ object OfflineCarpentryAdvisor {
         )
     }
 
-    private fun adviseCustom(
-        request: AdvisorRequest,
-        engineLabel: String,
-        engineKey: AdvisorTextKey?,
-    ): AdvisorResponse {
+    private fun adviseCustom(request: AdvisorRequest, engineLabel: String, engineKey: AdvisorTextKey?): AdvisorResponse {
         val q = request.userQuestion.lowercase(Locale.US)
         val engineSpec = engineKey?.let { AdvisorTextSpec(it) }
         val (steps, stepSpecs) = customStepsForQuery(q, request.summaryContext)
@@ -223,46 +204,44 @@ private fun buildMiterWarnings(result: MiterResult): Pair<List<String>, List<Adv
     return warnings to warnSpecs
 }
 
-private fun buildMiterSteps(
-    result: MiterResult,
-    isCompound: Boolean,
-): Pair<List<String>, List<AdvisorTextSpec>> = if (isCompound) {
-    listOf(
-        "Lay crown molding flat on the saw table with the ceiling edge against the fence.",
-        String.format(
-            Locale.US,
-            "Set miter table to %.1f° and tilt blade bevel to %.1f°.",
-            result.miterAngleDeg,
-            result.bevelAngleDeg,
-        ),
-        "For inside corners, consider coping the mating piece with a coping saw for tighter joints.",
-        "Clamp stock securely — compound bevel cuts pull molding toward the fence if unclamped.",
-    ) to
+private fun buildMiterSteps(result: MiterResult, isCompound: Boolean): Pair<List<String>, List<AdvisorTextSpec>> =
+    if (isCompound) {
         listOf(
-            AdvisorTextSpec(AdvisorTextKey.MITER_CROWN_STEP_1),
-            AdvisorTextSpec(
-                AdvisorTextKey.MITER_CROWN_STEP_2,
-                listOf(result.miterAngleDeg, result.bevelAngleDeg),
+            "Lay crown molding flat on the saw table with the ceiling edge against the fence.",
+            String.format(
+                Locale.US,
+                "Set miter table to %.1f° and tilt blade bevel to %.1f°.",
+                result.miterAngleDeg,
+                result.bevelAngleDeg,
             ),
-            AdvisorTextSpec(AdvisorTextKey.MITER_CROWN_STEP_3),
-            AdvisorTextSpec(AdvisorTextKey.MITER_CROWN_STEP_4),
-        )
-} else {
-    listOf(
-        String.format(
-            Locale.US,
-            "Stand trim vertically against the fence and set miter saw to %.1f° (bevel 0.0°).",
-            result.miterAngleDeg,
-        ),
-        "Cut slightly proud (+1/32\") on the first pass and sneak up to the scribe line.",
-        "Dry-fit both halves against the corner to verify zero gap at the outer point.",
-    ) to
+            "For inside corners, consider coping the mating piece with a coping saw for tighter joints.",
+            "Clamp stock securely — compound bevel cuts pull molding toward the fence if unclamped.",
+        ) to
+            listOf(
+                AdvisorTextSpec(AdvisorTextKey.MITER_CROWN_STEP_1),
+                AdvisorTextSpec(
+                    AdvisorTextKey.MITER_CROWN_STEP_2,
+                    listOf(result.miterAngleDeg, result.bevelAngleDeg),
+                ),
+                AdvisorTextSpec(AdvisorTextKey.MITER_CROWN_STEP_3),
+                AdvisorTextSpec(AdvisorTextKey.MITER_CROWN_STEP_4),
+            )
+    } else {
         listOf(
-            AdvisorTextSpec(AdvisorTextKey.MITER_SIMPLE_STEP_1, listOf(result.miterAngleDeg)),
-            AdvisorTextSpec(AdvisorTextKey.MITER_SIMPLE_STEP_2),
-            AdvisorTextSpec(AdvisorTextKey.MITER_SIMPLE_STEP_3),
-        )
-}
+            String.format(
+                Locale.US,
+                "Stand trim vertically against the fence and set miter saw to %.1f° (bevel 0.0°).",
+                result.miterAngleDeg,
+            ),
+            "Cut slightly proud (+1/32\") on the first pass and sneak up to the scribe line.",
+            "Dry-fit both halves against the corner to verify zero gap at the outer point.",
+        ) to
+            listOf(
+                AdvisorTextSpec(AdvisorTextKey.MITER_SIMPLE_STEP_1, listOf(result.miterAngleDeg)),
+                AdvisorTextSpec(AdvisorTextKey.MITER_SIMPLE_STEP_2),
+                AdvisorTextSpec(AdvisorTextKey.MITER_SIMPLE_STEP_3),
+            )
+    }
 
 private fun buildStairWarnings(stair: StairResult): Pair<List<String>, List<AdvisorTextSpec>> {
     val warnings = mutableListOf<String>()
@@ -355,10 +334,7 @@ private fun buildRampSteps(ramp: RampResult): Pair<List<String>, List<AdvisorTex
         },
     )
 
-private fun customStepsForQuery(
-    q: String,
-    summaryContext: String,
-): Pair<List<String>, List<AdvisorTextSpec>> = when {
+private fun customStepsForQuery(q: String, summaryContext: String): Pair<List<String>, List<AdvisorTextSpec>> = when {
     q.contains("crown") || q.contains("miter") || q.contains("bevel") ->
         listOf(
             "Measure the wall corner angle first — old drywall corners are often 88°–92°.",
