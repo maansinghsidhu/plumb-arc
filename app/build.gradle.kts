@@ -125,8 +125,13 @@ android {
             isReturnDefaultValues = true
             all {
                 it.maxHeapSize = "1536m"
-                it.forkEvery = 1L
                 it.jvmArgs("-XX:+UseG1GC")
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    System.getenv("ROBOLECTRIC_DEPENDENCY_REPO_URL")
+                        ?.takeIf { url -> url.isNotBlank() }
+                        ?: "https://maven-central.storage-download.googleapis.com/maven2",
+                )
                 it.testLogging {
                     exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
                     showExceptions = true
