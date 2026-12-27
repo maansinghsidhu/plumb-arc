@@ -63,7 +63,7 @@ class LocalPreviewEntitlementRepository(
     override val source: StateFlow<EntitlementSource> = _source.asStateFlow()
     override val selectedPlan: StateFlow<BillingPlanOption> = _selectedPlan.asStateFlow()
     override val billingCatalog: StateFlow<BillingCatalogState> = _billingCatalog.asStateFlow()
-    override val isBillingLive: Boolean = BuildConfig.BILLING_ENABLED
+    override val isBillingLive: Boolean = false
 
     init {
         scope.launch { refreshInternal(expectedEpoch = 0L) }

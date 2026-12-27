@@ -555,67 +555,25 @@ class PlumbArcViewModel(
                 }
             is PlumbArcAction.SelectPlan ->
                 viewModelScope.launch { entitlementRepository.selectPlan(action.plan) }
-            is PlumbArcAction.PurchasePlan -> handlePurchasePlan(action)
+            is PlumbArcAction.PurchasePlan ->
+                handlePurchasePlan(
+                    scope = viewModelScope,
+                    entitlementRepository = entitlementRepository,
+                    action = action,
+                    onStatus = ::postStatus,
+                )
             PlumbArcAction.SilentRefreshEntitlements ->
                 viewModelScope.launch { entitlementRepository.refreshEntitlements() }
-            PlumbArcAction.RefreshEntitlements -> handleRefreshEntitlements()
+            PlumbArcAction.RefreshEntitlements ->
+                handleRefreshEntitlements(
+                    scope = viewModelScope,
+                    entitlementRepository = entitlementRepository,
+                    onStatus = ::postStatus,
+                )
             is PlumbArcAction.ShowStatusMessage -> postStatus(action.message)
             PlumbArcAction.ClearStatusMessage ->
                 localState.update { it.copy(statusMessage = null, statusUiText = null) }
             else -> Unit
-        }
-    }
-
-    private fun handlePurchasePlan(action: PlumbArcAction.PurchasePlan) {
-        viewModelScope.launch {
-            val result = entitlementRepository.purchaseOrPreviewUpgrade(action.plan, action.activity)
-            result.fold(
-                onSuccess = { newTier ->
-                    if (newTier == AppTier.PRO) {
-                        postStatus(
-                            message = "PlumbArc Pro is active.",
-                            uiText = UiText.Resource(R.string.status_pro_active),
-                        )
-                    }
-                },
-                onFailure = { err ->
-                    val msg = err.message
-                    if (!msg.isNullOrBlank()) {
-                        postStatus(message = msg)
-                    }
-                },
-            )
-        }
-    }
-
-    private fun handleRefreshEntitlements() {
-        viewModelScope.launch {
-            val result = entitlementRepository.restorePurchases()
-            result.onFailure { err ->
-                val msg = err.message
-                if (!msg.isNullOrBlank()) {
-                    postStatus(message = msg)
-                    return@launch
-                }
-            }
-            val currentTier = entitlementRepository.tier.value
-            when {
-                currentTier == AppTier.PRO ->
-                    postStatus(
-                        message = "PlumbArc Pro is active.",
-                        uiText = UiText.Resource(R.string.status_pro_active),
-                    )
-                DistributionInfo.IS_FOSS ->
-                    postStatus(
-                        message = "FOSS edition verified — all offline tools ready.",
-                        uiText = UiText.Resource(R.string.status_foss_verified),
-                    )
-                else ->
-                    postStatus(
-                        message = "Checked Google Play — no active subscription found.",
-                        uiText = UiText.Resource(R.string.status_play_no_sub),
-                    )
-            }
         }
     }
 
@@ -668,6 +626,62 @@ class PlumbArcViewModel(
                 deps = createDependencies(),
                 savedStateHandle = extras.createSavedStateHandle(),
             ) as T
+        }
+    }
+}
+
+private fun handlePurchasePlan(
+    scope: CoroutineScope,
+    entitlementRepository: EntitlementRepository,
+    action: PlumbArcAction.PurchasePlan,
+    onStatus: (String, UiText?) -> Unit,
+) {
+    scope.launch {
+        val result = entitlementRepository.purchaseOrPreviewUpgrade(action.plan, action.activity)
+        result.fold(
+            onSuccess = { newTier ->
+                if (newTier == AppTier.PRO) {
+                    onStatus("PlumbArc Pro is active.", UiText.Resource(R.string.status_pro_active))
+                }
+            },
+            onFailure = { err ->
+                val msg = err.message
+                if (!msg.isNullOrBlank()) {
+                    onStatus(msg, null)
+                }
+            },
+        )
+    }
+}
+
+private fun handleRefreshEntitlements(
+    scope: CoroutineScope,
+    entitlementRepository: EntitlementRepository,
+    onStatus: (String, UiText?) -> Unit,
+) {
+    scope.launch {
+        val result = entitlementRepository.restorePurchases()
+        result.onFailure { err ->
+            val msg = err.message
+            if (!msg.isNullOrBlank()) {
+                onStatus(msg, null)
+                return@launch
+            }
+        }
+        val currentTier = entitlementRepository.tier.value
+        when {
+            currentTier == AppTier.PRO ->
+                onStatus("PlumbArc Pro is active.", UiText.Resource(R.string.status_pro_active))
+            DistributionInfo.IS_FOSS ->
+                onStatus(
+                    "FOSS edition verified — all offline tools ready.",
+                    UiText.Resource(R.string.status_foss_verified),
+                )
+            else ->
+                onStatus(
+                    "Checked Google Play — no active subscription found.",
+                    UiText.Resource(R.string.status_play_no_sub),
+                )
         }
     }
 }
