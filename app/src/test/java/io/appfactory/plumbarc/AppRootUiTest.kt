@@ -316,8 +316,12 @@ class AppRootUiTest {
             AppRoot(viewModel = harness.viewModel)
         }
 
+        waitForUiOrIo(timeoutMs = 10_000L) {
+            harness.viewModel.uiState.value.isPro
+        }
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("nav_logbook").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("logbook_title_input").fetchSemanticsNodes().isNotEmpty()
         }
         harness.viewModel.onAction(PlumbArcAction.ClearStatusMessage)

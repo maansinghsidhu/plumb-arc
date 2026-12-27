@@ -71,8 +71,9 @@ class LocalPreviewEntitlementRepository(
 
     override suspend fun setPreviewTier(tier: AppTier) {
         if (!allowLocalPreview) return
+        val targetEpoch = manualUpdateEpoch.incrementAndGet()
         stateMutex.withLock {
-            manualUpdateEpoch.incrementAndGet()
+            if (manualUpdateEpoch.get() != targetEpoch) return
             runCatching {
                 dataStore.edit { prefs ->
                     prefs[tierKey] = tier.name
@@ -112,24 +113,25 @@ class LocalPreviewEntitlementRepository(
     }
 
     private suspend fun refreshInternal(expectedEpoch: Long) {
-        val prefs =
-            try {
-                dataStore.data
-                    .catch { exception ->
-                        if (exception is IOException) {
-                            emit(emptyPreferences())
-                        } else {
-                            throw exception
-                        }
-                    }.first()
-            } catch (ce: CancellationException) {
-                throw ce
-            } catch (_: IOException) {
-                null
-            } catch (_: CorruptionException) {
-                null
-            }
         stateMutex.withLock {
+            if (manualUpdateEpoch.get() != expectedEpoch) return
+            val prefs =
+                try {
+                    dataStore.data
+                        .catch { exception ->
+                            if (exception is IOException) {
+                                emit(emptyPreferences())
+                            } else {
+                                throw exception
+                            }
+                        }.first()
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (_: IOException) {
+                    null
+                } catch (_: CorruptionException) {
+                    null
+                }
             if (manualUpdateEpoch.get() != expectedEpoch) return
             val savedPlan = prefs?.get(planKey)
             if (savedPlan != null) {
