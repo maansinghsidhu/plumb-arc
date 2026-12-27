@@ -128,7 +128,8 @@ android {
                 it.jvmArgs("-XX:+UseG1GC")
                 it.systemProperty(
                     "robolectric.dependency.repo.url",
-                    System.getenv("ROBOLECTRIC_DEPENDENCY_REPO_URL")
+                    System
+                        .getenv("ROBOLECTRIC_DEPENDENCY_REPO_URL")
                         ?.takeIf { url -> url.isNotBlank() }
                         ?: "https://maven-central.storage-download.googleapis.com/maven2",
                 )
