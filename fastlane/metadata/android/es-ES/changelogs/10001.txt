@@ -1,0 +1,1 @@
+Lanzamiento inicial v1.0.0 de PlumbArc. Incluye nivel de burbuja calibrado, inclinómetro, calculadora de pendiente de techo, ángulos de ingletes, registro de superficies y diseño Material 3 sin anuncios y con garantía de privacidad FOSS.

@@ -1,0 +1,1 @@
+Version initiale v1.0.0 de PlumbArc. Comprend niveau à bulle calibré, inclinomètre, calculateur de pente de toit, angles de coupe d'onglet, carnet de mesures et interface Material 3 sans publicité avec garantie FOSS.

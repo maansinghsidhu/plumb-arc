@@ -1,0 +1,1 @@
+Lançamento inicial v1.0.0 do PlumbArc. Inclui nível de bolha calibrado, inclinômetro, calculadora de inclinação de telhado, ângulos de meia-esquadria, diário de superfícies e design Material 3 sem anúncios com garantia de privacidade FOSS.

@@ -2,6 +2,11 @@ appId: io.appfactory.plumbarc
 ---
 - launchApp:
     clearState: true
+- runFlow:
+    when:
+      visible: ".*isn't responding.*"
+    commands:
+      - tapOn: "Close app"
 - tapOn:
     id: "nav_logbook"
 - assertVisible: "Jobsite Angle Logbook"

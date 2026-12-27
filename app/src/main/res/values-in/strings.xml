@@ -409,5 +409,11 @@
     <string name="status_signed_out">Keluar. Catatan lokal dan kalibrasi tetap aman di perangkat.</string>
     <string name="status_cloud_synced">Cadangan cloud disinkronkan (%1$d catatan).</string>
     <string name="status_account_deleted">Akun cloud dihapus. Mode offline aktif.</string>
+    <string name="cta_start_intro_7d">Mulai 7 hari seharga %1$s</string>
+    <string name="plan_intro_then_cycle">7 hari %1$s, lalu %2$s</string>
+    <string name="sub_disclosure_renewal">Promo 7 hari %1$s, lalu %2$s. Diperpanjang otomatis kecuali dibatalkan di Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Ditagih %1$s. Diperpanjang otomatis kecuali dibatalkan di Google Play.</string>
+    <string name="sub_pending_notice">Pembelian Google Play Anda menunggu konfirmasi. Pro otomatis terbuka setelah selesai.</string>
+    <string name="cycle_short_monthly">/bln</string>
+    <string name="cycle_short_yearly">/thn</string>
 </resources>
-

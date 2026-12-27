@@ -1,0 +1,1 @@
+Erste Version v1.0.0 von PlumbArc. Mit kalibrierter Wasserwaage, Neigungsmesser, Dachneigungsrechner, Gehrungsschnittwinkeln, Flächenlogbuch und Material-3-Design ohne Werbung und mit FOSS-Datenschutzgarantie.

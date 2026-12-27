@@ -32,6 +32,8 @@ import io.appfactory.plumbarc.platform.AccountAuthRepository
 import io.appfactory.plumbarc.platform.AccountState
 import io.appfactory.plumbarc.platform.AiAdvisorRepository
 import io.appfactory.plumbarc.platform.AppTier
+import io.appfactory.plumbarc.platform.BillingCatalogState
+import io.appfactory.plumbarc.platform.BillingPlanOption
 import io.appfactory.plumbarc.platform.CloudSyncRepository
 import io.appfactory.plumbarc.platform.CloudSyncState
 import io.appfactory.plumbarc.platform.DistributionInfo
@@ -65,6 +67,13 @@ data class PlumbArcDependencies(
 )
 
 private enum class ExportKind { PDF, PNG, JSON_BACKUP }
+
+private data class EntitlementStateSnapshot(
+    val tier: AppTier,
+    val source: EntitlementSource,
+    val selectedPlan: BillingPlanOption,
+    val catalog: BillingCatalogState,
+)
 
 class PlumbArcViewModel(
     private val deps: PlumbArcDependencies,
@@ -120,12 +129,21 @@ class PlumbArcViewModel(
             postStatus = ::postStatus,
         )
 
+    private val entitlementFlow =
+        combine(
+            entitlementRepository.tier,
+            entitlementRepository.source,
+            entitlementRepository.selectedPlan,
+            entitlementRepository.billingCatalog,
+        ) { tier, source, selectedPlan, catalog ->
+            EntitlementStateSnapshot(tier, source, selectedPlan, catalog)
+        }
+
     val uiState: StateFlow<PlumbArcUiState> =
         combine(
             preferencesRepository.preferences,
             hardwareSampleFlow,
-            entitlementRepository.tier,
-            entitlementRepository.source,
+            entitlementFlow,
             accountAuthRepository.accountState,
             cloudSyncRepository.syncState,
             surfaceLogDao.observeAll(),
@@ -135,16 +153,15 @@ class PlumbArcViewModel(
         ) { values ->
             val prefs = values[0] as UserPreferences
             val hwSample = values[1] as TiltSample
-            val tier = values[2] as AppTier
-            val source = values[3] as EntitlementSource
-            val account = values[4] as AccountState
-            val syncState = values[5] as CloudSyncState
+            val entitlement = values[2] as EntitlementStateSnapshot
+            val account = values[3] as AccountState
+            val syncState = values[4] as CloudSyncState
 
             @Suppress("UNCHECKED_CAST")
-            val logs = values[6] as List<SurfaceLogEntity>
-            val state = values[7] as PlumbArcUiState
-            val tare = values[8] as RelativeTare
-            val held = values[9] as LevelReading?
+            val logs = values[5] as List<SurfaceLogEntity>
+            val state = values[6] as PlumbArcUiState
+            val tare = values[7] as RelativeTare
+            val held = values[8] as LevelReading?
 
             val activeSample =
                 if (prefs.simulationModeEnabled) {
@@ -171,8 +188,10 @@ class PlumbArcViewModel(
             state.copy(
                 preferences = prefs,
                 reading = displayedReading,
-                tier = tier,
-                entitlementSource = source,
+                tier = entitlement.tier,
+                entitlementSource = entitlement.source,
+                selectedBillingPlan = entitlement.selectedPlan,
+                billingCatalog = entitlement.catalog,
                 isBillingLive = entitlementRepository.isBillingLive,
                 accountState = account,
                 cloudSyncState = syncState,
@@ -237,6 +256,9 @@ class PlumbArcViewModel(
             is PlumbArcAction.SetThemeMode,
             is PlumbArcAction.SetDynamicColor,
             is PlumbArcAction.SetPreviewTier,
+            is PlumbArcAction.SelectPlan,
+            is PlumbArcAction.PurchasePlan,
+            PlumbArcAction.SilentRefreshEntitlements,
             PlumbArcAction.RefreshEntitlements,
             is PlumbArcAction.ShowStatusMessage,
             PlumbArcAction.ClearStatusMessage,
@@ -531,9 +553,40 @@ class PlumbArcViewModel(
                         uiText = UiText.Resource(R.string.status_plan_switched, action.tier.name),
                     )
                 }
+            is PlumbArcAction.SelectPlan ->
+                viewModelScope.launch { entitlementRepository.selectPlan(action.plan) }
+            is PlumbArcAction.PurchasePlan ->
+                viewModelScope.launch {
+                    val result = entitlementRepository.purchaseOrPreviewUpgrade(action.plan, action.activity)
+                    result.fold(
+                        onSuccess = { newTier ->
+                            if (newTier == AppTier.PRO) {
+                                postStatus(
+                                    message = "PlumbArc Pro is active.",
+                                    uiText = UiText.Resource(R.string.status_pro_active),
+                                )
+                            }
+                        },
+                        onFailure = { err ->
+                            val msg = err.message
+                            if (!msg.isNullOrBlank()) {
+                                postStatus(message = msg)
+                            }
+                        },
+                    )
+                }
+            PlumbArcAction.SilentRefreshEntitlements ->
+                viewModelScope.launch { entitlementRepository.refreshEntitlements() }
             PlumbArcAction.RefreshEntitlements ->
                 viewModelScope.launch {
-                    entitlementRepository.refreshEntitlements()
+                    val result = entitlementRepository.restorePurchases()
+                    result.onFailure { err ->
+                        val msg = err.message
+                        if (!msg.isNullOrBlank()) {
+                            postStatus(message = msg)
+                            return@launch
+                        }
+                    }
                     val currentTier = entitlementRepository.tier.value
                     when {
                         currentTier == AppTier.PRO ->

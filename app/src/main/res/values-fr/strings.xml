@@ -409,5 +409,11 @@
     <string name="status_signed_out">Déconnecté. Vos relevés locaux et la calibration restent en sécurité.</string>
     <string name="status_cloud_synced">Sauvegarde cloud synchronisée (%1$d relevés).</string>
     <string name="status_account_deleted">Compte cloud supprimé. Mode hors ligne actif.</string>
+    <string name="cta_start_intro_7d">Essayer 7 jours pour %1$s</string>
+    <string name="plan_intro_then_cycle">7 jours à %1$s, puis %2$s</string>
+    <string name="sub_disclosure_renewal">Offre de 7 jours à %1$s, puis %2$s. Renouvellement automatique sauf résiliation dans Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Facturé %1$s. Renouvellement automatique sauf résiliation dans Google Play.</string>
+    <string name="sub_pending_notice">Votre achat Google Play est en attente de confirmation. Pro se débloque automatiquement dès validation.</string>
+    <string name="cycle_short_monthly">/mois</string>
+    <string name="cycle_short_yearly">/an</string>
 </resources>
-

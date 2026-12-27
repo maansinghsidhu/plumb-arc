@@ -1,0 +1,1 @@
+PlumbArc ilk v1.0.0 sürümü. Kalibreli su terazisi, eğimölçer, çatı eğimi hesaplayıcı, gönye testere açıları, yüzey kayıt defteri ve reklamsız, FOSS gizlilik garantili Material 3 tasarımını içerir.

@@ -409,5 +409,11 @@
     <string name="status_signed_out">Disconnesso. I tuoi registri e la calibrazione restano al sicuro.</string>
     <string name="status_cloud_synced">Backup cloud sincronizzato (%1$d voci).</string>
     <string name="status_account_deleted">Account cloud eliminato. Modalità offline attiva.</string>
+    <string name="cta_start_intro_7d">Inizia 7 giorni a %1$s</string>
+    <string name="plan_intro_then_cycle">7 giorni a %1$s, poi %2$s</string>
+    <string name="sub_disclosure_renewal">Offerta iniziale di 7 giorni a %1$s, poi %2$s. Rinnovo automatico salvo disdetta su Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Addebito di %1$s. Rinnovo automatico salvo disdetta su Google Play.</string>
+    <string name="sub_pending_notice">Il tuo acquisto su Google Play è in attesa di conferma. Pro si sbloccherà automaticamente al completamento.</string>
+    <string name="cycle_short_monthly">/mese</string>
+    <string name="cycle_short_yearly">/anno</string>
 </resources>
-

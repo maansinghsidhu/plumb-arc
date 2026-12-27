@@ -21,6 +21,8 @@ import io.appfactory.plumbarc.domain.model.StairRampMode
 import io.appfactory.plumbarc.domain.model.StairResult
 import io.appfactory.plumbarc.platform.AccountState
 import io.appfactory.plumbarc.platform.AppTier
+import io.appfactory.plumbarc.platform.BillingCatalogState
+import io.appfactory.plumbarc.platform.BillingPlanOption
 import io.appfactory.plumbarc.platform.CloudSyncState
 import io.appfactory.plumbarc.platform.DeleteAccountResult
 import io.appfactory.plumbarc.platform.EntitlementSource
@@ -30,6 +32,8 @@ data class PlumbArcUiState(
     val reading: LevelReading = LevelReading(),
     val tier: AppTier = AppTier.FREE,
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
+    val selectedBillingPlan: BillingPlanOption = BillingPlanOption.YEARLY,
+    val billingCatalog: BillingCatalogState = BillingCatalogState(),
     val isBillingLive: Boolean = false,
     val accountState: AccountState = AccountState.SignedOut,
     val cloudSyncState: CloudSyncState = CloudSyncState(),
@@ -98,6 +102,12 @@ sealed interface PlumbArcAction {
     data class SetDynamicColor(val enabled: Boolean) : PlumbArcAction
 
     data class SetPreviewTier(val tier: AppTier) : PlumbArcAction
+
+    data class SelectPlan(val plan: BillingPlanOption) : PlumbArcAction
+
+    data class PurchasePlan(val plan: BillingPlanOption, val activity: Activity?) : PlumbArcAction
+
+    data object SilentRefreshEntitlements : PlumbArcAction
 
     data object RefreshEntitlements : PlumbArcAction
 
