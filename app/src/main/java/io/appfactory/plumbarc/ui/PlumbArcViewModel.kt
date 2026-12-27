@@ -39,6 +39,7 @@ import io.appfactory.plumbarc.platform.CloudSyncState
 import io.appfactory.plumbarc.platform.DistributionInfo
 import io.appfactory.plumbarc.platform.EntitlementRepository
 import io.appfactory.plumbarc.platform.EntitlementSource
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

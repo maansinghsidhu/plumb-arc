@@ -517,11 +517,7 @@ private fun PlanOptionCard(
 }
 
 @Composable
-private fun PlanOptionLabelColumn(
-    option: BillingPlanOption,
-    subtitleText: String,
-    modifier: Modifier = Modifier,
-) {
+private fun PlanOptionLabelColumn(option: BillingPlanOption, subtitleText: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
